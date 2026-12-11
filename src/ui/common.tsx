@@ -1,4 +1,4 @@
-import { useOptionalRoom } from '../room/RoomContext';
+import { useOptionalRoom } from '../room/context';
 import { termsFor } from '../game/terms';
 import { ReactNode } from 'react';
 import { Box, IconButton, Paper, Stack, Typography } from '@mui/material';
