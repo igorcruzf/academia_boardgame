@@ -75,7 +75,7 @@ As palavras ficam em [`src/data/palavras.json`](src/data/palavras.json), no form
 - O arquivo é carregado só quando necessário, então pode ter milhares de palavras.
 - `npm test` valida o arquivo: aponta entradas sem palavra/definição, repetidas ou longas demais
   (palavra até 60 caracteres, definição até 600).
-- Hoje o baralho tem as 25 palavras das 5 primeiras cartas do jogo; acrescente as demais no mesmo formato.
+- O baralho tem as 250 palavras das 50 cartas do jogo físico.
 
 ## Arquitetura: o front é a fonte da verdade
 
