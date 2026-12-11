@@ -38,6 +38,9 @@ export type GameEvent =
         correct: boolean;
       })
   | (EventBase & RoundScoped & { type: 'phase_set'; phase: Phase; order: string[] })
+  /** Voto de `voter` (o próprio jogador, ou o moderador registrando por ele). */
+  | (EventBase & RoundScoped & { type: 'vote_cast'; voter: string; choice: string })
+  | (EventBase & { type: 'settings_set'; settings: Partial<RoomSettings> })
   | (EventBase & RoundScoped & { type: 'round_closed'; scores: Record<string, number> })
   | (EventBase & RoundScoped & { type: 'scores_corrected'; scores: Record<string, number> })
   | (EventBase & { type: 'game_reset'; game: number });
@@ -48,7 +51,28 @@ type DistributiveOmit<T, K extends keyof any> = T extends unknown ? Omit<T, K> :
 /** Evento ainda sem id/ts/by (preenchidos ao despachar). */
 export type NewEvent = DistributiveOmit<GameEvent, 'id' | 'ts' | 'by'>;
 
-export type Phase = 'writing' | 'reading';
+/** writing: recebendo definições · reading: leitura e votação · revealed: resultado à mostra */
+export type Phase = 'writing' | 'reading' | 'revealed';
+
+export interface PointRules {
+  /** Pontos para quem vota na definição verdadeira. */
+  correct: number;
+  /** Pontos para o autor de um blefe, por voto recebido. */
+  perVote: number;
+  /** Pontos para o moderador quando ninguém acerta. */
+  moderatorNobody: number;
+}
+
+export interface RoomSettings {
+  /** De onde vêm as palavras: baralho embutido no app ou dicionário/tabuleiro físico. */
+  deck: 'app' | 'board';
+  points: PointRules;
+}
+
+export const DEFAULT_SETTINGS: RoomSettings = {
+  deck: 'app',
+  points: { correct: 2, perVote: 1, moderatorNobody: 3 },
+};
 
 export interface Player {
   id: string;
@@ -79,6 +103,8 @@ export interface CurrentRound {
   phase: Phase;
   /** Ordem de leitura: ids de jogador e CORRECT_KEY. */
   order: string[];
+  /** Votos: id do votante -> chave da carta escolhida. */
+  votes: Record<string, string>;
 }
 
 export interface ClosedRound {
@@ -87,6 +113,8 @@ export interface ClosedRound {
   word: string;
   scores: Record<string, number>;
   closedAt: number;
+  /** Como a rodada estava ao ser encerrada (definições, autores, votos). */
+  details: CurrentRound;
 }
 
 export interface RoomState {
@@ -99,5 +127,8 @@ export interface RoomState {
   totals: Record<string, number>;
   /** Sugestão de próximo moderador (rodízio pela ordem de entrada). */
   suggestedModeratorId?: string;
+  settings: RoomSettings;
+  /** Palavras já anunciadas nesta sala (normalizadas), para o sorteio não repetir. */
+  usedWords: string[];
   eventCount: number;
 }

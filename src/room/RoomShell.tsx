@@ -25,7 +25,7 @@ import { colors } from '../theme';
 import RoundScreen from '../screens/RoundScreen';
 import ScoreScreen from '../screens/ScoreScreen';
 import PlayersScreen from '../screens/PlayersScreen';
-import { useRoomNotifications, useWakeLock } from './effects';
+import { useRoomNotifications, useTyping, useWakeLock } from './effects';
 import { shareRoom } from './share';
 
 export default function RoomShell({
@@ -55,6 +55,7 @@ export default function RoomShell({
 
   useWakeLock();
   useRoomNotifications();
+  const typing = useTyping();
 
   const leave = async () => {
     setMenuAnchor(null);
@@ -185,7 +186,16 @@ export default function RoomShell({
 
       <Paper
         elevation={8}
-        sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, pb: 'env(safe-area-inset-bottom)', zIndex: 10 }}
+        sx={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          pb: 'env(safe-area-inset-bottom)',
+          zIndex: 10,
+          // Some enquanto o teclado está aberto, para não cobrir o campo de texto.
+          display: typing ? 'none' : 'block',
+        }}
       >
         <BottomNavigation
           showLabels
@@ -199,7 +209,7 @@ export default function RoomShell({
             icon={<StyleIcon />}
           />
           <BottomNavigationAction value="placar" label="Placar" icon={<EmojiEventsIcon />} />
-          <BottomNavigationAction value="jogadores" label={`Jogadores (${state.players.length})`} icon={<GroupIcon />} />
+          <BottomNavigationAction value="jogadores" label={`Sala (${state.players.length})`} icon={<GroupIcon />} />
         </BottomNavigation>
       </Paper>
     </Box>

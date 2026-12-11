@@ -11,11 +11,14 @@ import {
   IconButton,
   Stack,
   TextField,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from '@mui/material';
 import { PersonRemove as PersonRemoveIcon, Edit as EditIcon, IosShare as ShareIcon } from '@mui/icons-material';
 import { useRoom } from '../room/RoomContext';
-import { Page, Section } from '../ui/common';
+import { Page, ScoreStepper, Section } from '../ui/common';
+import { PointRules } from '../game/types';
 import { useFeedback } from '../ui/feedback';
 import { Session } from '../storage';
 import { LIMITS } from '../game/validate';
@@ -28,7 +31,7 @@ export default function PlayersScreen({
   session: Session;
   onSessionChange: (s: Session) => void;
 }) {
-  const { state, playerId, dispatch, code } = useRoom();
+  const { state, playerId, dispatch, code, isOnline, presenceReady } = useRoom();
   const { confirm, toast } = useFeedback();
   const [renaming, setRenaming] = useState(false);
   const [newName, setNewName] = useState(session.name);
@@ -64,13 +67,25 @@ export default function PlayersScreen({
   return (
     <Page bottomPadding={4}>
       <Typography variant="h2" sx={{ mt: 1 }}>
-        Jogadores
+        Sala {code}
       </Typography>
 
       <Section>
         <Stack divider={<Divider flexItem />} gap={1}>
           {state.players.map((p) => (
             <Stack key={p.id} direction="row" alignItems="center" gap={1} sx={{ minHeight: 44 }}>
+              <Box
+                aria-label={isOnline(p.id) ? 'online' : 'offline'}
+                title={isOnline(p.id) ? 'Com o app aberto' : 'Sem sinal recente'}
+                sx={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: '50%',
+                  flexShrink: 0,
+                  bgcolor: isOnline(p.id) ? '#2e7d32' : presenceReady ? '#bdbdbd' : 'transparent',
+                  border: presenceReady || isOnline(p.id) ? 'none' : '1px dashed #bdbdbd',
+                }}
+              />
               <Typography fontWeight={700} noWrap sx={{ flex: 1, minWidth: 0 }}>
                 {p.name}
               </Typography>
@@ -91,6 +106,14 @@ export default function PlayersScreen({
           ))}
         </Stack>
       </Section>
+
+      {presenceReady && (
+        <Typography variant="body2" color="text.secondary" sx={{ mt: -1 }}>
+          Bolinha verde: está com o app aberto agora.
+        </Typography>
+      )}
+
+      <RoomSettingsSection />
 
       <Section title="Chamar mais gente">
         <Typography sx={{ mb: 1 }}>
@@ -135,5 +158,56 @@ export default function PlayersScreen({
         </DialogActions>
       </Dialog>
     </Page>
+  );
+}
+
+function RoomSettingsSection() {
+  const { state, dispatch } = useRoom();
+  const { settings } = state;
+  const setPoints = (key: keyof PointRules, value: number) =>
+    dispatch({
+      type: 'settings_set',
+      settings: { points: { ...settings.points, [key]: Math.max(0, Math.min(20, value)) } },
+    });
+
+  const rules: { key: keyof PointRules; label: string }[] = [
+    { key: 'correct', label: 'Acertou a definição verdadeira' },
+    { key: 'perVote', label: 'Por voto recebido no seu blefe' },
+    { key: 'moderatorNobody', label: 'Moderador, se ninguém acertar' },
+  ];
+
+  return (
+    <Section title="Regras da sala">
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+        Palavras
+      </Typography>
+      <ToggleButtonGroup
+        exclusive
+        fullWidth
+        color="primary"
+        value={settings.deck}
+        onChange={(_, v) => v && v !== settings.deck && dispatch({ type: 'settings_set', settings: { deck: v } })}
+        aria-label="Origem das palavras"
+      >
+        <ToggleButton value="app" sx={{ textTransform: 'none', fontSize: '1rem' }}>
+          Baralho do app
+        </ToggleButton>
+        <ToggleButton value="board" sx={{ textTransform: 'none', fontSize: '1rem' }}>
+          Dicionário / tabuleiro
+        </ToggleButton>
+      </ToggleButtonGroup>
+
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 2.5, mb: 1 }}>
+        Pontuação automática (o moderador ainda pode ajustar em cada rodada)
+      </Typography>
+      <Stack divider={<Divider flexItem />} gap={1}>
+        {rules.map((r) => (
+          <Stack key={r.key} direction="row" alignItems="center" justifyContent="space-between" gap={1}>
+            <Typography sx={{ minWidth: 0 }}>{r.label}</Typography>
+            <ScoreStepper label={r.label} value={settings.points[r.key]} onChange={(v) => setPoints(r.key, v)} />
+          </Stack>
+        ))}
+      </Stack>
+    </Section>
   );
 }

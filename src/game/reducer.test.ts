@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { deriveState, readingOrder } from './reducer';
-import { CORRECT_KEY, GameEvent, NewEvent } from './types';
+import { computeScores, deriveState, readingOrder } from './reducer';
+import { CORRECT_KEY, DEFAULT_SETTINGS, GameEvent, NewEvent } from './types';
 import { isValidEvent } from './validate';
 
 let seq = 0;
@@ -157,5 +157,107 @@ describe('isValidEvent', () => {
     expect(
       isValidEvent({ id: 'x', ts: 1, by: 'a', type: 'round_closed', game: 1, round: 1, scores: { a: 'x' } }),
     ).toBe(false);
+  });
+});
+
+describe('votação e pontuação automática', () => {
+  function readingRound() {
+    return [
+      ...baseRoom(),
+      join('d', 'Duda'),
+      ev('a', { type: 'moderator_claimed', game: 1, round: 1, takeover: false }),
+      ev('a', { type: 'word_set', game: 1, round: 1, word: 'Lhano' }),
+      ev('a', { type: 'card_submitted', game: 1, round: 1, word: 'Lhano', definition: 'v', correct: true }),
+      ev('b', { type: 'card_submitted', game: 1, round: 1, word: 'Lhano', definition: 'x', correct: false }),
+      ev('c', { type: 'card_submitted', game: 1, round: 1, word: 'Lhano', definition: 'y', correct: false }),
+      ev('a', { type: 'phase_set', game: 1, round: 1, phase: 'reading', order: ['b', CORRECT_KEY, 'c'] }),
+    ];
+  }
+  const vote = (by: string, voter: string, choice: string) =>
+    ev(by, { type: 'vote_cast', game: 1, round: 1, voter, choice });
+
+  it('aceita voto do próprio jogador, troca de voto e voto registrado pelo moderador', () => {
+    const events = [
+      ...readingRound(),
+      vote('b', 'b', 'c'),
+      vote('b', 'b', CORRECT_KEY), // trocou
+      vote('c', 'c', 'b'),
+      vote('a', 'd', 'b'), // moderador registra o voto da Duda
+    ];
+    expect(deriveState(events).current.votes).toEqual({ b: CORRECT_KEY, c: 'b', d: 'b' });
+  });
+
+  it('recusa voto na própria definição, do moderador, de terceiros e fora da leitura', () => {
+    const events = [
+      ...readingRound(),
+      vote('b', 'b', 'b'), // na própria
+      vote('a', 'a', CORRECT_KEY), // moderador votando
+      vote('c', 'b', 'c'), // Caio votando pela Bia
+      vote('d', 'd', 'nao-existe'),
+    ];
+    expect(deriveState(events).current.votes).toEqual({});
+  });
+
+  it('depois de revelado só o moderador mexe nos votos; reabrir envios zera os votos', () => {
+    const events = [
+      ...readingRound(),
+      vote('b', 'b', 'c'),
+      ev('a', { type: 'phase_set', game: 1, round: 1, phase: 'revealed', order: ['b', CORRECT_KEY, 'c'] }),
+      vote('c', 'c', 'b'),
+      vote('a', 'c', CORRECT_KEY),
+    ];
+    let s = deriveState(events);
+    expect(s.current.phase).toBe('revealed');
+    expect(s.current.order).toEqual(['b', CORRECT_KEY, 'c']);
+    expect(s.current.votes).toEqual({ b: 'c', c: CORRECT_KEY });
+
+    events.push(ev('a', { type: 'phase_set', game: 1, round: 1, phase: 'writing', order: [] }));
+    s = deriveState(events);
+    expect(s.current.votes).toEqual({});
+  });
+
+  it('calcula pontos: acerto, votos no blefe e moderador quando ninguém acerta', () => {
+    const points = DEFAULT_SETTINGS.points; // 2 / 1 / 3
+    let s = deriveState([...readingRound(), vote('b', 'b', CORRECT_KEY), vote('c', 'c', 'b'), vote('d', 'd', 'b')]);
+    expect(computeScores(s.current, ['a', 'b', 'c', 'd'], points)).toEqual({ a: 0, b: 2 + 2, c: 0, d: 0 });
+
+    s = deriveState([...readingRound(), vote('b', 'b', 'c'), vote('c', 'c', 'b')]);
+    expect(computeScores(s.current, ['a', 'b', 'c', 'd'], points)).toEqual({ a: 3, b: 1, c: 1, d: 0 });
+  });
+
+  it('guarda votos e autores no histórico da rodada encerrada', () => {
+    const events = [
+      ...readingRound(),
+      vote('b', 'b', CORRECT_KEY),
+      ev('a', { type: 'round_closed', game: 1, round: 1, scores: { b: 2 } }),
+    ];
+    const s = deriveState(events);
+    expect(s.rounds[0].details.votes).toEqual({ b: CORRECT_KEY });
+    expect(s.rounds[0].details.correct?.definition).toBe('v');
+    expect(s.current.votes).toEqual({});
+  });
+});
+
+describe('configurações e palavras usadas', () => {
+  it('última configuração vence, campo a campo', () => {
+    const events = [
+      ...baseRoom(),
+      ev('a', { type: 'settings_set', settings: { deck: 'board' } }),
+      ev('b', { type: 'settings_set', settings: { points: { correct: 3, perVote: 1, moderatorNobody: 2 } } }),
+    ];
+    const s = deriveState(events);
+    expect(s.settings).toEqual({ deck: 'board', points: { correct: 3, perVote: 1, moderatorNobody: 2 } });
+    expect(deriveState(baseRoom()).settings).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it('lembra palavras já anunciadas, mesmo após nova partida', () => {
+    const events = [
+      ...baseRoom(),
+      ev('a', { type: 'moderator_claimed', game: 1, round: 1, takeover: false }),
+      ev('a', { type: 'word_set', game: 1, round: 1, word: 'Ábaco ' }),
+      ev('a', { type: 'round_closed', game: 1, round: 1, scores: {} }),
+      ev('a', { type: 'game_reset', game: 2 }),
+    ];
+    expect(deriveState(events).usedWords).toEqual(['abaco']);
   });
 });

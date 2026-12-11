@@ -111,6 +111,7 @@ export function WordBanner({ word, placeholder }: { word: string; placeholder: s
         Palavra da rodada
       </Typography>
       <Typography
+        data-testid="word"
         sx={{
           fontWeight: 700,
           fontSize: word ? '2rem' : '1.2rem',

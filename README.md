@@ -7,14 +7,18 @@ Publicado em: https://igorcruzf.github.io/academia_boardgame
 
 ## Como se joga com o app
 
-1. Alguém toca em **Criar sala nova** e compartilha o código (ou o link) com a mesa.
+1. Alguém toca em **Criar sala nova**, escolhe de onde vêm as palavras (**baralho do app** ou
+   **dicionário/tabuleiro**) e compartilha o código (ou o link) com a mesa.
 2. Os outros entram pelo link ou digitando o código.
 3. A cada rodada, uma pessoa toca em **Eu vou moderar** (o app sugere o próximo pelo rodízio).
-4. O moderador **anuncia a palavra** (aparece no celular de todos) e guarda a **definição verdadeira**.
+4. O moderador **sorteia a palavra** do baralho do app — a definição verdadeira já vem junto, e dá
+   para sortear outra se ele conhecer a palavra — ou digita uma palavra do dicionário. A palavra
+   aparece no celular de todos.
 5. Os jogadores enviam suas definições (podem editar até a leitura começar).
-6. O moderador **começa a leitura**: as definições aparecem numeradas, em ordem sorteada, no
-   celular do moderador e no de todos os jogadores (sem autores), para facilitar a votação.
-7. O moderador **pontua e encerra a rodada**. O placar atualiza para todos.
+6. O moderador **começa a leitura**: as definições aparecem numeradas, em ordem sorteada, e cada
+   jogador **vota tocando na definição** que acha verdadeira (dá para trocar o voto).
+7. O moderador **revela o resultado** (todos veem autores e votos), confere a **pontuação
+   calculada pelos votos**, ajusta se precisar e **encerra a rodada**.
 
 Detalhes que evitam confusão:
 
@@ -23,8 +27,45 @@ Detalhes que evitam confusão:
   moderador precisa largar a moderação (com confirmação), e qualquer um pode **assumir a
   moderação** se o moderador sumir.
 - Entrou em outro aparelho? Na tela da sala, toque no seu nome para continuar com a sua pontuação.
-- Pontuação errada? **Placar → Corrigir**. **Nova partida** zera o placar mantendo os jogadores.
+- Pontuação errada? **Placar → Corrigir**. **Placar → Ver** mostra o resultado de cada rodada.
+  **Nova partida** zera o placar mantendo os jogadores.
+- A aba **Sala** mostra quem está com o app aberto (bolinha verde); se o moderador ficar offline,
+  os jogadores recebem a sugestão de assumir a moderação.
+- Depois da primeira visita o app abre mesmo sem internet (service worker); o que for feito
+  offline é sincronizado quando a conexão voltar.
 - Rascunhos de definição e a pontuação em andamento também sobrevivem a recarregar a página.
+
+## Pontuação automática
+
+Com os votos feitos pelo app, a pontuação de cada rodada é calculada assim (valores padrão,
+ajustáveis em **Sala → Regras da sala**):
+
+| Situação | Pontos |
+| --- | --- |
+| Votou na definição verdadeira | +2 |
+| Por voto recebido no seu blefe | +1 |
+| Moderador, se ninguém acertou | +3 |
+
+Quem votou fora do app (levantando a mão) pode ter o voto registrado pelo moderador na tela de
+resultado, e qualquer pontuação pode ser ajustada antes de encerrar a rodada.
+
+## Baralho de palavras do app
+
+As palavras ficam em [`src/data/palavras.json`](src/data/palavras.json), no formato:
+
+```json
+[
+  { "palavra": "Abstruso", "definicao": "Difícil de compreender; obscuro, confuso." },
+  { "palavra": "Bazófia", "definicao": "Vaidade exagerada; fanfarronice, gabolice." }
+]
+```
+
+- O sorteio não repete palavras que já saíram na sala (nem entre partidas). Quando todas saírem,
+  o baralho recomeça.
+- O arquivo é carregado só quando necessário, então pode ter milhares de palavras.
+- `npm test` valida o arquivo: aponta entradas sem palavra/definição, repetidas ou longas demais
+  (palavra até 60 caracteres, definição até 600).
+- As entradas atuais são só exemplos; substitua pela lista completa.
 
 ## Arquitetura: o front é a fonte da verdade
 
@@ -54,14 +95,17 @@ de ambiente:
 VITE_MQTT_BROKERS="wss://broker.emqx.io:8084/mqtt,wss://broker.hivemq.com:8884/mqtt" npm run build
 ```
 
-Limitações conhecidas: brokers públicos não têm garantia de disponibilidade (por isso usamos
+Limitações conhecidas: como o jogo roda inteiro nos aparelhos, alguém que abrir as ferramentas
+de desenvolvedor do navegador consegue ver a definição verdadeira e os votos antes da hora — não
+há como esconder isso sem um servidor que guarde segredos. Brokers públicos não têm garantia de disponibilidade (por isso usamos
 mais de um); a Web Crypto exige `https` ou `localhost` (abrir o dev server pelo IP da rede local
 não funciona — use `npm run build && npm run preview -- --host` com um túnel https, ou teste
 no navegador do computador).
 
 ```
 src/
-  game/      eventos, validação e derivação do estado (puro, com testes)
+  data/      baralho de palavras (palavras.json)
+  game/      eventos, validação, derivação do estado, pontuação e sorteio (puro, com testes)
   sync/      sincronização: MQTT, criptografia, merge do log
   room/      contexto da sala, casca com navegação, notificações, wake lock
   screens/   Início, Entrar, Rodada (jogador/moderador), Placar, Jogadores
@@ -96,8 +140,9 @@ VITE_MQTT_BROKERS=ws://localhost:3901/mqtt npm run dev
 npm test
 ```
 
-Teste ponta a ponta (Playwright, vários "celulares" jogando uma rodada completa, recarregando
-a página e com o servidor reiniciando no meio):
+Teste ponta a ponta (Playwright, vários "celulares" jogando uma rodada completa — sorteio do
+baralho, votação, revelação e pontuação — recarregando a página e com o servidor reiniciando no
+meio):
 
 ```bash
 npm run e2e

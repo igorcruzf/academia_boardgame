@@ -2,11 +2,24 @@ import {
   ClosedRound,
   CORRECT_KEY,
   CurrentRound,
+  DEFAULT_SETTINGS,
   GameEvent,
   Player,
+  PointRules,
+  RoomSettings,
   RoomState,
   Submission,
 } from './types';
+
+/** Normaliza uma palavra para comparação (sem acento, minúscula, sem espaços extras). */
+export function normalizeWord(word: string): string {
+  return word
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('pt-BR')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export function compareEvents(a: GameEvent, b: GameEvent): number {
   return a.ts - b.ts || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -39,6 +52,18 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
     .filter((p) => !p.removed)
     .sort((a, b) => a.joinedAt - b.joinedAt || (a.id < b.id ? -1 : 1));
 
+  // Configurações da sala (última escrita vence, campo a campo)
+  const settings: RoomSettings = { ...DEFAULT_SETTINGS, points: { ...DEFAULT_SETTINGS.points } };
+  const usedWords = new Set<string>();
+  for (const ev of sorted) {
+    if (ev.type === 'settings_set') {
+      if (ev.settings.deck) settings.deck = ev.settings.deck;
+      if (ev.settings.points) settings.points = { ...settings.points, ...ev.settings.points };
+    } else if (ev.type === 'word_set' && ev.word) {
+      usedWords.add(normalizeWord(ev.word));
+    }
+  }
+
   // 2) Partida atual
   let game = 1;
   for (const ev of sorted) {
@@ -58,6 +83,7 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
         scores: { ...ev.scores },
         closedAt: ev.ts,
         word: '',
+        details: emptyRound(game, ev.round),
       });
     }
   }
@@ -76,6 +102,7 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
     );
     round.moderatorId = summary.moderatorId;
     round.word = summary.word;
+    round.details = summary;
   }
 
   const rounds = Array.from(closed.values()).sort((a, b) => a.number - b.number);
@@ -119,12 +146,14 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
     current,
     totals,
     suggestedModeratorId,
+    settings,
+    usedWords: [...usedWords],
     eventCount: sorted.length,
   };
 }
 
 function emptyRound(game: number, number: number): CurrentRound {
-  return { game, number, word: '', submissions: {}, phase: 'writing', order: [] };
+  return { game, number, word: '', submissions: {}, phase: 'writing', order: [], votes: {} };
 }
 
 function replayRound(
@@ -138,6 +167,7 @@ function replayRound(
     round.correct = undefined;
     round.phase = 'writing';
     round.order = [];
+    round.votes = {};
   };
 
   for (const ev of events) {
@@ -170,20 +200,35 @@ function replayRound(
             word: ev.word,
             ts: ev.ts,
             stale: false,
-            late: round.phase === 'reading',
+            late: round.phase !== 'writing',
           };
           round.submissions[ev.by] = sub;
         }
         break;
       case 'phase_set':
         if (round.moderatorId === ev.by) {
-          round.phase = ev.phase;
-          round.order = ev.phase === 'reading' ? [...ev.order] : [];
-          if (ev.phase === 'reading') {
-            for (const sub of Object.values(round.submissions)) sub.late = false;
+          if (ev.phase === 'writing') {
+            round.order = [];
+            round.votes = {};
+          } else {
+            if (round.phase === 'writing') {
+              for (const sub of Object.values(round.submissions)) sub.late = false;
+            }
+            if (ev.order.length || ev.phase === 'reading') round.order = [...ev.order];
           }
+          round.phase = ev.phase;
         }
         break;
+      case 'vote_cast': {
+        const byModerator = ev.by === round.moderatorId;
+        const allowed =
+          (round.phase === 'reading' && (ev.by === ev.voter || byModerator)) ||
+          (round.phase === 'revealed' && byModerator);
+        if (!allowed || ev.voter === round.moderatorId || ev.choice === ev.voter) break;
+        if (ev.choice === '') delete round.votes[ev.voter];
+        else if (ev.choice === CORRECT_KEY || round.submissions[ev.choice]) round.votes[ev.voter] = ev.choice;
+        break;
+      }
       default:
         break;
     }
@@ -210,6 +255,42 @@ export function readingOrder(round: CurrentRound): string[] {
   const ordered = round.order.filter((k) => available.has(k));
   for (const k of available) if (!ordered.includes(k)) ordered.push(k);
   return ordered;
+}
+
+/** Votos recebidos por carta. */
+export function voteCounts(round: CurrentRound): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const choice of Object.values(round.votes)) counts[choice] = (counts[choice] ?? 0) + 1;
+  return counts;
+}
+
+/**
+ * Pontuação sugerida a partir dos votos:
+ * - quem votou na verdadeira ganha `correct`;
+ * - o autor de um blefe ganha `perVote` por voto recebido;
+ * - se ninguém acertou (e houve votos), o moderador ganha `moderatorNobody`.
+ */
+export function computeScores(
+  round: CurrentRound,
+  playerIds: string[],
+  points: PointRules,
+): Record<string, number> {
+  const scores: Record<string, number> = {};
+  for (const id of playerIds) scores[id] = 0;
+  let anyCorrect = false;
+  const voters = Object.entries(round.votes);
+  for (const [voter, choice] of voters) {
+    if (choice === CORRECT_KEY) {
+      anyCorrect = true;
+      if (voter in scores) scores[voter] += points.correct;
+    } else if (choice !== voter && choice in scores) {
+      scores[choice] += points.perVote;
+    }
+  }
+  if (!anyCorrect && voters.length && round.moderatorId && round.moderatorId in scores) {
+    scores[round.moderatorId] += points.moderatorNobody;
+  }
+  return scores;
 }
 
 export function shuffle<T>(items: T[], random: () => number = Math.random): T[] {

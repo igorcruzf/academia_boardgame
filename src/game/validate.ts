@@ -18,6 +18,22 @@ function isScores(v: unknown): v is Record<string, number> {
   );
 }
 
+const isPoint = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 20;
+
+function isSettings(v: unknown): boolean {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+  const s = v as Record<string, unknown>;
+  if (s.deck !== undefined && s.deck !== 'app' && s.deck !== 'board') return false;
+  if (s.points !== undefined) {
+    if (!s.points || typeof s.points !== 'object') return false;
+    const p = s.points as Record<string, unknown>;
+    for (const key of ['correct', 'perVote', 'moderatorNobody']) {
+      if (p[key] !== undefined && !isPoint(p[key])) return false;
+    }
+  }
+  return true;
+}
+
 /** Valida um evento recebido da rede. Eventos inválidos são descartados. */
 export function isValidEvent(v: unknown): v is GameEvent {
   if (!v || typeof v !== 'object') return false;
@@ -46,11 +62,15 @@ export function isValidEvent(v: unknown): v is GameEvent {
     case 'phase_set':
       return (
         roundOk &&
-        (e.phase === 'writing' || e.phase === 'reading') &&
+        (e.phase === 'writing' || e.phase === 'reading' || e.phase === 'revealed') &&
         Array.isArray(e.order) &&
         e.order.length <= 100 &&
         e.order.every(isId)
       );
+    case 'vote_cast':
+      return roundOk && isId(e.voter) && isStr(e.choice, 64);
+    case 'settings_set':
+      return isSettings(e.settings);
     case 'round_closed':
     case 'scores_corrected':
       return roundOk && isScores(e.scores);

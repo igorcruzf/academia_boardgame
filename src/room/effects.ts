@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { RoomState } from '../game/types';
+import { useEffect, useRef, useState } from 'react';
+import { CORRECT_KEY, RoomState } from '../game/types';
 import { useFeedback } from '../ui/feedback';
 import { useRoom } from './RoomContext';
 
@@ -69,10 +69,40 @@ export function useRoomNotifications() {
       if (cur.word && cur.word !== old.word) {
         toast(`Palavra da rodada: ${cur.word}`, 'info');
         buzz();
-      } else if (cur.phase === 'reading' && old.phase !== 'reading') {
-        toast('Hora da leitura! Escolha a definição verdadeira.', 'info');
+      } else if (cur.phase === 'reading' && old.phase === 'writing') {
+        toast('Hora da leitura! Toque na definição que você acha verdadeira.', 'info');
+        buzz();
+      } else if (cur.phase === 'revealed' && old.phase !== 'revealed') {
+        const myVote = cur.votes[playerId];
+        toast(
+          myVote === undefined
+            ? 'Resultado revelado!'
+            : myVote === CORRECT_KEY
+              ? 'Você acertou a verdadeira! 🎉'
+              : 'Resultado revelado — não foi dessa vez.',
+          'info',
+        );
         buzz();
       }
     }
   }, [state, playerId, name, toast]);
+}
+
+/** true enquanto um campo de texto está em foco (teclado aberto no celular). */
+export function useTyping() {
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    const isField = (el: EventTarget | null) =>
+      el instanceof HTMLElement && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'text'));
+    const onIn = (e: FocusEvent) => isField(e.target) && setTyping(true);
+    const onOut = () => setTyping(false);
+    document.addEventListener('focusin', onIn);
+    document.addEventListener('focusout', onOut);
+    return () => {
+      document.removeEventListener('focusin', onIn);
+      document.removeEventListener('focusout', onOut);
+    };
+  }, []);
+  // Só faz sentido em tela de toque (no desktop o teclado não cobre nada).
+  return typing && window.matchMedia('(pointer: coarse)').matches;
 }

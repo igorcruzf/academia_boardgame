@@ -91,18 +91,22 @@ async function main() {
     const bia = await join('Bia');
     await shot(bia, '02-join-done');
     const caio = await join('Caio');
-    await waitFor(() => visible(ana, 'Jogadores (3)'), 'Ana vê 3 jogadores');
+    await waitFor(() => visible(ana, 'Sala (3)'), 'Ana vê 3 jogadores');
 
-    // --- Ana modera
+    // --- Ana modera sorteando do baralho do app
     await ana.getByRole('button', { name: 'Eu vou moderar' }).click();
-    await ana.getByLabel('Palavra sorteada no dicionário').fill('Abstruso');
-    await ana.getByRole('button', { name: 'Anunciar para todos' }).click();
-    await ana.getByLabel('Definição verdadeira').fill('Difícil de compreender.');
-    await ana.getByRole('button', { name: /Guardar/ }).click();
-    await shot(ana, '03-moderator-writing');
+    await ana.getByRole('button', { name: 'Sortear palavra' }).click();
+    const first = await ana.getByTestId('word').first().innerText();
+    await ana.getByRole('button', { name: 'Sortear outra' }).click();
+    const word = await ana.getByTestId('word').first().innerText();
+    if (word === first) throw new Error('"Sortear outra" repetiu a palavra');
+    await shot(ana, '03-moderator-draw');
+    await ana.getByRole('button', { name: 'Usar e anunciar' }).click();
+    await waitFor(() => visible(ana, 'Só você vê').then(() => visible(ana, '2. Definição verdadeira')), 'definição preenchida');
+    console.log(`✓ palavra sorteada do baralho do app: ${word}`);
 
     // --- Bia escreve, recarrega a página e continua na sala
-    await waitFor(() => visible(bia, 'Abstruso'), 'Bia vê a palavra');
+    await waitFor(async () => (await bia.getByTestId('word').first().innerText()) === word, 'Bia vê a palavra');
     await bia.getByLabel('Sua definição').fill('Peixe raro da Amazônia.');
     await bia.getByRole('button', { name: 'Enviar definição' }).click();
     await waitFor(() => visible(bia, 'Definição enviada'), 'Bia enviou');
@@ -120,25 +124,34 @@ async function main() {
     await caio.getByRole('button', { name: 'Enviar definição' }).click();
     await waitFor(() => visible(ana, 'Enviaram: 2 de 2'), 'Ana vê 2 de 2');
 
-    // --- Leitura
-    await ana.getByRole('button', { name: '3. Começar a leitura' }).click();
+    // --- Leitura e votação pelo celular
+    await ana.getByRole('button', { name: 'Começar a leitura' }).click();
     await waitFor(() => visible(bia, 'Definição 3'), 'Bia vê as 3 definições numeradas');
+    await bia.getByRole('radio', { name: /Instrumento musical antigo/ }).click();
+    await caio.getByRole('radio', { name: /Peixe raro/ }).click();
+    await waitFor(() => visible(ana, 'Votaram: 2 de 2'), 'Ana vê os votos chegando');
     await shot(ana, '05-moderator-reading');
-    await shot(bia, '06-player-reading');
+    await shot(bia, '06-player-voting');
+    console.log('✓ jogadores votam pelo celular');
 
-    // --- Pontuação
-    await ana.getByRole('button', { name: 'Pontuar e encerrar rodada' }).click();
-    for (let i = 0; i < 3; i++) await ana.getByRole('button', { name: 'Aumentar pontos de Bia' }).click();
-    await ana.getByRole('button', { name: 'Aumentar pontos de Ana' }).click();
-    await shot(ana, '07-scoring');
+    // --- Revelação e pontuação automática (ninguém acertou: moderador +3, cada blefe +1)
+    await ana.getByRole('button', { name: 'Revelar resultado' }).click();
+    await waitFor(() => visible(bia, 'Resultado revelado'), 'Bia vê o resultado');
+    await waitFor(() => ana.getByLabel('Ana: 3 pontos').isVisible(), 'Ana +3');
+    await waitFor(() => ana.getByLabel('Bia: 1 pontos').isVisible(), 'Bia +1');
+    await waitFor(() => ana.getByLabel('Caio: 1 pontos').isVisible(), 'Caio +1');
+    await shot(ana, '07-reveal-scoring');
+    await shot(bia, '07b-player-reveal');
+    console.log('✓ pontuação calculada pelos votos');
     await ana.getByRole('button', { name: 'Encerrar rodada 1' }).click();
     await ana.getByRole('dialog').getByRole('button', { name: 'Encerrar rodada' }).click();
     await waitFor(() => visible(bia, 'Rodada 2'), 'Bia na rodada 2');
     await waitFor(() => visible(bia, 'é a vez de você'), 'rodízio sugere a Bia');
-    console.log('✓ rodada encerrada para todos e rodízio sugere o próximo');
+    await waitFor(() => visible(bia, 'Você fez +1 ponto'), 'resumo da rodada anterior');
+    console.log('✓ rodada encerrada para todos, com resumo e rodízio');
 
     await bia.getByRole('button', { name: /Placar/ }).click();
-    await waitFor(() => visible(bia, 'Rodada 1 · Abstruso'), 'histórico no placar');
+    await waitFor(() => visible(bia, `Rodada 1 · ${word}`), 'histórico no placar');
     await shot(bia, '08-score');
 
     // --- O servidor reinicia e perde tudo; os aparelhos restauram o estado
@@ -151,7 +164,7 @@ async function main() {
     await duda.getByLabel('Seu nome').fill('Duda');
     await duda.getByRole('button', { name: 'Entrar na sala' }).click();
     await waitFor(() => visible(duda, 'Rodada 2'), 'Duda vê a rodada 2');
-    await waitFor(() => visible(ana, 'Jogadores (4)'), 'Ana vê a Duda');
+    await waitFor(() => visible(ana, 'Sala (4)'), 'Ana vê a Duda');
     console.log('✓ servidor reiniciado sem dados: estado restaurado pelos aparelhos');
 
     // --- Duda abre de novo com o mesmo nome em outro "aparelho": é reconhecida
@@ -160,19 +173,28 @@ async function main() {
     await waitFor(() => visible(duda2, 'Duda'), 'lista de jogadores');
     await duda2.getByRole('button', { name: 'Duda' }).click();
     await waitFor(() => visible(duda2, 'Rodada 2'), 'Duda retoma a sessão');
-    await waitFor(() => visible(ana, 'Jogadores (4)'), 'sem jogador duplicado');
+    await waitFor(() => visible(ana, 'Sala (4)'), 'sem jogador duplicado');
     console.log('✓ retomar sessão em outro aparelho sem duplicar jogador');
 
     // --- Bia assume a moderação; Ana tenta sair e vê o aviso adequado
     await bia.getByRole('button', { name: /Rodada 2/ }).click();
     await bia.getByRole('button', { name: 'Eu vou moderar' }).click();
     await waitFor(() => visible(ana, 'Moderador: Bia'), 'Ana vê a Bia moderando');
+    await bia.getByRole('button', { name: 'Prefiro digitar uma palavra do dicionário' }).click();
+    await bia.getByLabel('Palavra sorteada no dicionário').fill('Zarabatana');
+    await bia.getByRole('button', { name: 'Anunciar para todos' }).click();
+    await waitFor(async () => (await ana.getByTestId('word').first().innerText()) === 'Zarabatana', 'palavra manual');
+    console.log('✓ modo manual (dicionário/tabuleiro) continua disponível');
     await bia.getByRole('button', { name: 'Mais opções' }).click();
     await bia.getByRole('menuitem', { name: 'Sair da sala' }).click();
     await waitFor(() => visible(bia, 'Largar moderação e sair'), 'aviso ao moderador que tenta sair');
     await shot(bia, '09-moderator-leave-warning');
     await bia.getByRole('button', { name: 'Cancelar' }).click();
     console.log('✓ moderador não sai sem decidir o que fazer com a rodada');
+
+    await ana.getByRole('button', { name: /Sala \(/ }).click();
+    await waitFor(() => visible(ana, 'Regras da sala'), 'aba Sala');
+    await shot(ana, '10-room-tab');
 
     if (errors.length) throw new Error('Erros no navegador:\n' + errors.join('\n'));
     console.log('\nE2E OK');

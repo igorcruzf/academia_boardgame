@@ -9,7 +9,12 @@ import { MqttTransport } from './transport';
 
 type WireMessage =
   | { t: 'ev'; from: string; events: GameEvent[] }
-  | { t: 'hello'; from: string; have: string[] };
+  | { t: 'hello'; from: string; have: string[] }
+  /** Sinal de presença efêmero (não entra no log). */
+  | { t: 'here'; from: string; playerId: string };
+
+const PRESENCE_EVERY_MS = 20_000;
+const PRESENCE_TTL_MS = 50_000;
 
 export type SyncStatus = 'connecting' | 'online' | 'offline';
 
@@ -42,6 +47,12 @@ export class RoomSync {
   private lastHelloAt = 0;
   private stopped = false;
   private run = 0;
+  private readonly lastSeen = new Map<string, number>();
+  private online: string[] = [];
+  private presenceTimer?: number;
+  private firstOnlineAt = 0;
+  /** Já houve tempo de receber os sinais de presença dos outros (evita falso "offline"). */
+  presenceReady = false;
 
   status: SyncStatus = 'connecting';
   /** Recebeu algum dado de outro aparelho/broker nesta sessão. */
@@ -56,6 +67,8 @@ export class RoomSync {
   }
 
   getState = () => this.state;
+  /** Ids dos jogadores vistos recentemente (referência estável até mudar). */
+  getOnline = () => this.online;
 
   subscribe = (listener: () => void) => {
     this.listeners.add(listener);
@@ -84,6 +97,11 @@ export class RoomSync {
       return link;
     });
     this.links.forEach((l) => l.transport.start());
+    this.presenceTimer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') this.announce();
+      this.refreshOnline();
+    }, PRESENCE_EVERY_MS / 2);
+    this.refreshOnline();
 
     document.addEventListener('visibilitychange', this.handleWake);
     window.addEventListener('online', this.handleWake);
@@ -95,6 +113,7 @@ export class RoomSync {
     this.run++;
     this.flush();
     window.clearTimeout(this.snapshotTimer);
+    window.clearInterval(this.presenceTimer);
     this.links.forEach((l) => l.transport.stop());
     this.links = [];
     document.removeEventListener('visibilitychange', this.handleWake);
@@ -129,6 +148,7 @@ export class RoomSync {
       this.state = deriveState(this.events.values());
       this.scheduleSave();
       this.emit();
+      this.refreshOnline();
     }
     return changed;
   }
@@ -150,8 +170,36 @@ export class RoomSync {
     }
   }
 
+  private lastAnnounce = 0;
+
+  /** Avisa aos outros que este jogador está com o app aberto. */
+  private announce(force = false) {
+    // Quem só está espiando a sala (tela de entrada) não aparece como online.
+    if (!this.state.playersById[this.playerId]) return;
+    if (!force && Date.now() - this.lastAnnounce < PRESENCE_EVERY_MS - 1000) return;
+    this.lastAnnounce = Date.now();
+    void this.broadcast({ t: 'here', from: this.clientId, playerId: this.playerId });
+  }
+
+  private refreshOnline() {
+    const now = Date.now();
+    const ids = [...this.lastSeen.entries()]
+      .filter(([id, at]) => id !== this.playerId && now - at < PRESENCE_TTL_MS)
+      .map(([id]) => id);
+    if (this.state.playersById[this.playerId]) ids.push(this.playerId);
+    ids.sort();
+    const ready = !!this.firstOnlineAt && now - this.firstOnlineAt > PRESENCE_TTL_MS;
+    if (ids.join() !== this.online.join() || ready !== this.presenceReady) {
+      this.online = ids;
+      this.presenceReady = ready;
+      this.emit();
+    }
+  }
+
   private handleConnect(link: Link) {
+    if (!this.firstOnlineAt) this.firstOnlineAt = Date.now();
     this.updateStatus();
+    this.announce(true);
     void this.sendTo(link, { t: 'hello', from: this.clientId, have: [...this.events.keys()] });
     if (this.events.size) {
       void this.sendTo(link, { t: 'ev', from: this.clientId, events: [...this.events.values()] });
@@ -175,6 +223,12 @@ export class RoomSync {
       // Alguém trouxe novidade ou o snapshot está desatualizado: atualiza (com atraso aleatório
       // para que vários aparelhos não republiquem ao mesmo tempo).
       if (changed || topic === this.topicSnap) this.scheduleSnapshot(1500 + Math.random() * 2500);
+      return;
+    }
+
+    if (msg.t === 'here' && typeof msg.playerId === 'string' && msg.from !== this.clientId) {
+      this.lastSeen.set(msg.playerId, Date.now());
+      this.refreshOnline();
       return;
     }
 
@@ -235,6 +289,7 @@ export class RoomSync {
       return;
     }
     // Celular voltou do bloqueio: reconecta já e pede o que perdeu.
+    this.announce(true);
     this.links.forEach((l) => {
       l.transport.nudge();
       if (l.transport.status === 'online') this.handleConnect(l);

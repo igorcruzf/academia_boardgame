@@ -17,11 +17,13 @@ import { useFeedback } from '../ui/feedback';
 import { ClosedRound } from '../game/types';
 import { colors } from '../theme';
 import crownIcon from '../assets/crown.png';
+import RevealList from './RevealList';
 
 export default function ScoreScreen() {
   const { state, playerId, name, dispatch } = useRoom();
   const { confirm, toast } = useFeedback();
   const [editing, setEditing] = useState<ClosedRound | null>(null);
+  const [viewing, setViewing] = useState<ClosedRound | null>(null);
 
   const ranking = [...state.players].sort(
     (a, b) => (state.totals[b.id] ?? 0) - (state.totals[a.id] ?? 0) || a.joinedAt - b.joinedAt,
@@ -132,9 +134,16 @@ export default function ScoreScreen() {
                     Moderador: {name(r.moderatorId)}
                   </Typography>
                 </Box>
-                <Button size="small" startIcon={<EditIcon />} onClick={() => setEditing(r)}>
-                  Corrigir
-                </Button>
+                <Stack direction="row" gap={0.5}>
+                  {(r.details.correct || Object.keys(r.details.submissions).length > 0) && (
+                    <Button size="small" onClick={() => setViewing(r)}>
+                      Ver
+                    </Button>
+                  )}
+                  <Button size="small" startIcon={<EditIcon />} onClick={() => setEditing(r)}>
+                    Corrigir
+                  </Button>
+                </Stack>
               </Stack>
             ))}
           </Stack>
@@ -148,6 +157,20 @@ export default function ScoreScreen() {
       )}
 
       {editing && <CorrectScoresDialog round={editing} onClose={() => setEditing(null)} />}
+      {viewing && (
+        <Dialog open onClose={() => setViewing(null)} scroll="paper">
+          <DialogTitle sx={{ fontWeight: 700 }}>
+            Rodada {viewing.number}
+            {viewing.word ? ` · ${viewing.word}` : ''}
+          </DialogTitle>
+          <DialogContent dividers>
+            <RevealList round={viewing.details} name={name} me={playerId} />
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setViewing(null)}>Fechar</Button>
+          </DialogActions>
+        </Dialog>
+      )}
     </Page>
   );
 }

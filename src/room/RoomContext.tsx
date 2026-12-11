@@ -10,6 +10,10 @@ export interface RoomApi {
   receivedRemote: boolean;
   me?: Player;
   isModerator: boolean;
+  /** O jogador está com o app aberto agora (sinal de presença recente). */
+  isOnline(playerId?: string): boolean;
+  /** false nos primeiros segundos, enquanto ainda não dá para saber quem está offline. */
+  presenceReady: boolean;
   dispatch(event: NewEvent): void;
   name(playerId?: string): string;
 }
@@ -42,6 +46,8 @@ export function RoomProvider({
   const snapshot = useSyncExternalStore(sync.subscribe, () => sync.getState());
   const status = useSyncExternalStore(sync.subscribe, () => sync.status);
   const receivedRemote = useSyncExternalStore(sync.subscribe, () => sync.receivedRemote);
+  const online = useSyncExternalStore(sync.subscribe, sync.getOnline);
+  const presenceReady = useSyncExternalStore(sync.subscribe, () => sync.presenceReady);
 
   const api: RoomApi = {
     code,
@@ -51,6 +57,8 @@ export function RoomProvider({
     receivedRemote,
     me: snapshot.playersById[playerId],
     isModerator: snapshot.current.moderatorId === playerId,
+    isOnline: (id) => !!id && online.includes(id),
+    presenceReady,
     dispatch: (event) => sync.dispatch(event),
     name: (id) => (id ? (snapshot.playersById[id]?.name ?? 'Jogador') : 'Ninguém'),
   };

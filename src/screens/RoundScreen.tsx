@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
+import { Alert, Box, Button, Chip, Collapse, Link, Stack, TextField, Typography } from '@mui/material';
 import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  Link,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material';
-import { CheckCircle as CheckCircleIcon, HourglassEmpty as HourglassEmptyIcon, RecordVoiceOver as RecordVoiceOverIcon, Edit as EditIcon } from '@mui/icons-material';
+  CheckCircle as CheckCircleIcon,
+  HourglassEmpty as HourglassEmptyIcon,
+  RecordVoiceOver as RecordVoiceOverIcon,
+  Edit as EditIcon,
+  HowToVote as HowToVoteIcon,
+  ExpandMore as ExpandMoreIcon,
+  ExpandLess as ExpandLessIcon,
+} from '@mui/icons-material';
 import { useRoom } from '../room/RoomContext';
 import { CardBack, Page, Section, WordBanner } from '../ui/common';
 import { useFeedback } from '../ui/feedback';
@@ -17,11 +16,17 @@ import { LIMITS } from '../game/validate';
 import { readingOrder } from '../game/reducer';
 import { CORRECT_KEY } from '../game/types';
 import ModeratorFlow from './ModeratorFlow';
+import RevealList from './RevealList';
 import { colors } from '../theme';
 
 export default function RoundScreen() {
-  const { isModerator } = useRoom();
-  return <Page bottomPadding={4}>{isModerator ? <ModeratorFlow /> : <PlayerFlow />}</Page>;
+  const { isModerator, state } = useRoom();
+  return (
+    <Page bottomPadding={4}>
+      {state.current.phase === 'writing' && <LastRoundResult />}
+      {isModerator ? <ModeratorFlow /> : <PlayerFlow />}
+    </Page>
+  );
 }
 
 /** Cabeçalho comum: número da rodada + quem modera. */
@@ -47,11 +52,52 @@ export function RoundHeader() {
   );
 }
 
+/** Resumo da rodada anterior (fica no topo até a próxima leitura começar). */
+function LastRoundResult() {
+  const { state, playerId, name } = useRoom();
+  const [open, setOpen] = useState(false);
+  const last = state.rounds[state.rounds.length - 1];
+  if (!last) return null;
+  const mine = last.scores[playerId] ?? 0;
+  const hasDetails = !!last.details.correct || Object.keys(last.details.submissions).length > 0;
+  return (
+    <Box sx={{ p: 1.5, borderRadius: 3, bgcolor: colors.block }}>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography variant="body2" color="text.secondary">
+            Rodada {last.number}
+            {last.word ? ` · ${last.word}` : ''}
+          </Typography>
+          <Typography fontWeight={700}>
+            Você fez {mine > 0 ? '+' : ''}
+            {mine} {Math.abs(mine) === 1 ? 'ponto' : 'pontos'}
+          </Typography>
+        </Box>
+        {hasDetails && (
+          <Button
+            size="small"
+            onClick={() => setOpen((v) => !v)}
+            endIcon={open ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+          >
+            {open ? 'Fechar' : 'Ver resultado'}
+          </Button>
+        )}
+      </Stack>
+      <Collapse in={open} unmountOnExit>
+        <Box sx={{ mt: 1.5 }}>
+          <RevealList round={last.details} name={name} me={playerId} />
+        </Box>
+      </Collapse>
+    </Box>
+  );
+}
+
 function PlayerFlow() {
-  const { state, playerId, dispatch, name } = useRoom();
+  const { state, playerId, dispatch, name, isOnline, presenceReady } = useRoom();
   const { confirm } = useFeedback();
   const { current } = state;
   const mySubmission = current.submissions[playerId];
+  const moderatorAway = !!current.moderatorId && presenceReady && !isOnline(current.moderatorId);
 
   const claim = async (takeover: boolean) => {
     if (takeover) {
@@ -82,8 +128,9 @@ function PlayerFlow() {
       {!current.moderatorId && (
         <Section highlight title="Quem vai moderar?">
           <Typography sx={{ mb: 2 }}>
-            O moderador escolhe a palavra, escreve a definição verdadeira e lê todas as definições
-            em voz alta.
+            {state.settings.deck === 'app'
+              ? 'O moderador sorteia a palavra no app e lê todas as definições em voz alta.'
+              : 'O moderador escolhe a palavra no dicionário, escreve a definição verdadeira e lê todas as definições em voz alta.'}
             {suggested && (
               <>
                 {' '}
@@ -102,20 +149,43 @@ function PlayerFlow() {
         </Section>
       )}
 
+      {moderatorAway && (
+        <Alert
+          severity="warning"
+          action={
+            <Button color="inherit" size="small" onClick={() => claim(true)}>
+              Assumir
+            </Button>
+          }
+        >
+          {name(current.moderatorId)} parece estar offline.
+        </Alert>
+      )}
+
       {current.phase === 'reading' ? (
-        <ReadingForPlayers />
+        <VotingForPlayers />
+      ) : current.phase === 'revealed' ? (
+        <>
+          <WordBanner word={current.word} placeholder="—" />
+          <Alert severity="success">
+            Resultado revelado! {name(current.moderatorId)} vai confirmar a pontuação.
+          </Alert>
+          <RevealList round={current} name={name} me={playerId} />
+        </>
       ) : (
         <>
           <WordBanner
             word={current.word}
-            placeholder={current.moderatorId ? `Aguardando ${name(current.moderatorId)} anunciar…` : 'Ainda não definida'}
+            placeholder={
+              current.moderatorId ? `Aguardando ${name(current.moderatorId)} sortear…` : 'Ainda não definida'
+            }
           />
           <DefinitionEditor key={`${state.game}-${current.number}`} />
           <SubmissionStatus />
         </>
       )}
 
-      {current.moderatorId && (
+      {current.moderatorId && !moderatorAway && (
         <Typography variant="body2" color="text.secondary" textAlign="center" sx={{ mt: 1 }}>
           {name(current.moderatorId)} saiu do jogo?{' '}
           <Link component="button" variant="body2" onClick={() => claim(true)}>
@@ -133,17 +203,19 @@ function DefinitionEditor() {
   const { current } = state;
   const mine = current.submissions[playerId];
   const draftKey = `academia:v2:draft:${state.game}:${current.number}`;
-  const [editing, setEditing] = useState(!mine);
-  const [text, setText] = useState(() => sessionStorage.getItem(draftKey) ?? mine?.definition ?? '');
+  const [editRequested, setEditRequested] = useState(false);
+  const [text, setText] = useState(() => sessionStorage.getItem(draftKey) ?? '');
+  // Editando quando ainda não enviou, quando pediu para editar ou quando a palavra mudou.
+  const editing = !mine || editRequested || mine.stale;
 
-  // Rascunho sobrevive a recarregar a página.
   useEffect(() => {
     sessionStorage.setItem(draftKey, text);
   }, [draftKey, text]);
 
-  useEffect(() => {
-    if (mine?.stale) setEditing(true);
-  }, [mine?.stale]);
+  const startEditing = () => {
+    if (mine && !text.trim()) setText(mine.definition);
+    setEditRequested(true);
+  };
 
   const submit = () => {
     const definition = text.trim();
@@ -156,7 +228,7 @@ function DefinitionEditor() {
       definition,
       correct: false,
     });
-    setEditing(false);
+    setEditRequested(false);
     toast(mine ? 'Definição atualizada!' : 'Definição enviada. Boa sorte!');
   };
 
@@ -170,7 +242,7 @@ function DefinitionEditor() {
         <Typography sx={{ mt: 1.5, fontStyle: 'italic', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
           “{mine.definition}”
         </Typography>
-        <Button startIcon={<EditIcon />} sx={{ mt: 2 }} onClick={() => setEditing(true)}>
+        <Button startIcon={<EditIcon />} sx={{ mt: 2 }} onClick={startEditing}>
           Editar
         </Button>
       </CardBack>
@@ -195,9 +267,7 @@ function DefinitionEditor() {
         FormHelperTextProps={{ sx: { textAlign: 'right' } }}
       />
       <Stack direction="row" gap={1} sx={{ mt: 1 }}>
-        {mine && !mine.stale && (
-          <Button onClick={() => (setEditing(false), setText(mine.definition))}>Cancelar</Button>
-        )}
+        {mine && !mine.stale && <Button onClick={() => setEditRequested(false)}>Cancelar</Button>}
         <Button fullWidth size="large" variant="contained" disabled={!text.trim()} onClick={submit}>
           {mine ? 'Atualizar definição' : 'Enviar definição'}
         </Button>
@@ -206,18 +276,20 @@ function DefinitionEditor() {
   );
 }
 
-/** Quem já enviou (sem mostrar o conteúdo). */
-export function SubmissionStatus() {
+/** Quem já enviou definição (writing) ou votou (reading), sem mostrar o conteúdo. */
+export function SubmissionStatus({ mode = 'submissions' }: { mode?: 'submissions' | 'votes' }) {
   const { state, playerId } = useRoom();
   const { current } = state;
   const others = state.players.filter((p) => p.id !== current.moderatorId);
   if (!others.length) return null;
-  const sent = others.filter((p) => current.submissions[p.id] && !current.submissions[p.id].stale).length;
+  const done = (id: string) =>
+    mode === 'votes' ? !!current.votes[id] : !!current.submissions[id] && !current.submissions[id].stale;
+  const count = others.filter((p) => done(p.id)).length;
   return (
-    <Section title={`Enviaram: ${sent} de ${others.length}`}>
+    <Section title={`${mode === 'votes' ? 'Votaram' : 'Enviaram'}: ${count} de ${others.length}`}>
       <Stack direction="row" flexWrap="wrap" gap={1}>
         {others.map((p) => {
-          const ok = current.submissions[p.id] && !current.submissions[p.id].stale;
+          const ok = done(p.id);
           return (
             <Chip
               key={p.id}
@@ -233,51 +305,82 @@ export function SubmissionStatus() {
   );
 }
 
-/** Durante a leitura, os jogadores veem as definições numeradas (sem autores) para votar. */
-function ReadingForPlayers() {
-  const { state, playerId, name } = useRoom();
+/** Durante a leitura, os jogadores veem as definições numeradas e votam tocando nelas. */
+function VotingForPlayers() {
+  const { state, playerId, name, dispatch } = useRoom();
   const { current } = state;
   const order = readingOrder(current);
-  const [showMine, setShowMine] = useState(false);
-  const mine = current.submissions[playerId];
+  const myVote = current.votes[playerId];
+
+  const vote = (key: string) => {
+    dispatch({
+      type: 'vote_cast',
+      game: state.game,
+      round: current.number,
+      voter: playerId,
+      choice: myVote === key ? '' : key,
+    });
+  };
 
   return (
     <>
       <WordBanner word={current.word} placeholder="—" />
-      <Alert severity="info" icon={<RecordVoiceOverIcon />}>
-        {name(current.moderatorId)} está lendo as definições. Qual é a verdadeira?
+      <Alert severity="info" icon={<HowToVoteIcon />}>
+        {name(current.moderatorId)} está lendo. <strong>Toque na definição que você acha verdadeira</strong> —
+        dá para trocar até o resultado ser revelado.
       </Alert>
-      <Stack gap={1.5}>
+      <Stack gap={1.5} role="radiogroup" aria-label="Votação">
         {order.map((key, idx) => {
           const definition =
             key === CORRECT_KEY ? current.correct?.definition : current.submissions[key]?.definition;
           const isMine = key === playerId;
+          const selected = myVote === key;
           return (
             <Box
               key={key}
+              component="button"
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              disabled={isMine}
+              onClick={() => vote(key)}
               sx={{
+                all: 'unset',
+                boxSizing: 'border-box',
+                display: 'block',
+                width: '100%',
+                cursor: isMine ? 'default' : 'pointer',
                 p: 2,
                 borderRadius: 3,
-                bgcolor: 'background.paper',
-                border: `1px solid ${isMine && showMine ? colors.primary : 'rgba(7,27,207,0.18)'}`,
+                bgcolor: selected ? colors.yellow : isMine ? colors.block : 'background.paper',
+                border: `${selected ? 2 : 1}px solid ${selected ? colors.primaryStrong : 'rgba(7,27,207,0.18)'}`,
+                transition: 'background-color .15s, border-color .15s',
+                '&:focus-visible': { outline: `3px solid ${colors.primaryWeak}` },
               }}
             >
-              <Typography variant="overline" color="primary">
-                Definição {idx + 1}
-                {isMine && showMine ? ' · sua' : ''}
-              </Typography>
+              <Stack direction="row" justifyContent="space-between">
+                <Typography variant="overline" color="primary">
+                  Definição {idx + 1}
+                </Typography>
+                {selected && (
+                  <Typography variant="overline" sx={{ color: colors.primaryStrong }}>
+                    ✓ seu voto
+                  </Typography>
+                )}
+                {isMine && (
+                  <Typography variant="overline" color="text.secondary">
+                    sua definição
+                  </Typography>
+                )}
+              </Stack>
               <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{definition}</Typography>
             </Box>
           );
         })}
       </Stack>
-      {mine ? (
-        <Button size="small" onClick={() => setShowMine((v) => !v)}>
-          {showMine ? 'Esconder qual é a minha' : 'Mostrar qual é a minha'}
-        </Button>
-      ) : (
+      {!current.submissions[playerId] && (
         <Typography variant="body2" color="text.secondary" textAlign="center">
-          Você não enviou definição nesta rodada.
+          Você não enviou definição nesta rodada, mas pode votar.
         </Typography>
       )}
     </>
