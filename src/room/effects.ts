@@ -57,7 +57,12 @@ export function useRoomNotifications() {
       const last = state.rounds[state.rounds.length - 1];
       if (last && last.moderatorId !== playerId) {
         const mine = last.scores[playerId] ?? 0;
-        toast(`Rodada ${last.number} encerrada — você fez ${mine} ${mine === 1 ? 'ponto' : 'pontos'}.`, 'info');
+        toast(
+          last.annulled
+            ? `Rodada ${last.number} anulada (mais de um acertou a definição) — você fez ${mine} ${mine === 1 ? 'ponto' : 'pontos'}.`
+            : `Rodada ${last.number} encerrada — você fez ${mine} ${mine === 1 ? 'ponto' : 'pontos'}.`,
+          'info',
+        );
         buzz();
       }
       return;
@@ -70,7 +75,12 @@ export function useRoomNotifications() {
         toast(`Palavra da rodada: ${cur.word}`, 'info');
         buzz();
       } else if (cur.phase === 'reading' && old.phase === 'writing') {
-        toast('Hora da leitura! Toque na definição que você acha verdadeira.', 'info');
+        toast(
+          state.settings.showTexts
+            ? 'Hora da leitura! Toque na definição que você acha verdadeira.'
+            : 'Hora da leitura! Ouça as definições e vote pela letra.',
+          'info',
+        );
         buzz();
       } else if (cur.phase === 'revealed' && old.phase !== 'revealed') {
         const myVote = cur.votes[playerId];

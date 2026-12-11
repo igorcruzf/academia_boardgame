@@ -129,6 +129,7 @@ export default function ScoreScreen() {
                   <Typography fontWeight={700}>
                     Rodada {r.number}
                     {r.word ? ` · ${r.word}` : ''}
+                    {r.annulled ? ' (anulada)' : ''}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
                     Moderador: {name(r.moderatorId)}

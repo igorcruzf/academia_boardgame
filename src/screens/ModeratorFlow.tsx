@@ -28,12 +28,22 @@ import {
   Casino as CasinoIcon,
   Visibility as VisibilityIcon,
   Replay as ReplayIcon,
+  ExpandMore as ExpandMoreIcon,
+  ExpandLess as ExpandLessIcon,
 } from '@mui/icons-material';
 import { useRoom } from '../room/RoomContext';
 import { Section, ScoreStepper, WordBanner } from '../ui/common';
 import { useFeedback } from '../ui/feedback';
 import { LIMITS } from '../game/validate';
-import { computeScores, normalizeWord, readableKeys, readingOrder, shuffle } from '../game/reducer';
+import {
+  closeAuthors,
+  computeScores,
+  letter,
+  normalizeWord,
+  readableKeys,
+  readingOrder,
+  shuffle,
+} from '../game/reducer';
 import { DeckEntry, drawWord, loadDeck, remainingCount } from '../game/deck';
 import { CORRECT_KEY } from '../game/types';
 import { colors } from '../theme';
@@ -102,7 +112,7 @@ export default function ModeratorFlow() {
 // 1) Palavra + definição verdadeira, coletando definições
 
 function WritingPhase({ uiKey }: { uiKey: string }) {
-  const { state, dispatch } = useRoom();
+  const { state, dispatch, code, name } = useRoom();
   const { confirm, toast } = useFeedback();
   const { current } = state;
   const deck = useDeck();
@@ -119,7 +129,10 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
   const [wordText, setWordText] = useState('');
   const [correctText, setCorrectText] = useState('');
 
-  const validSubs = Object.values(current.submissions).filter((s) => !s.stale);
+  const validSubs = Object.values(current.submissions).filter((s) => !s.stale && !s.leader);
+  const readableSubs = validSubs.filter((s) => !s.close);
+  const closeIds = closeAuthors(current);
+  const { points } = state.settings;
   const pending = state.players.filter((p) => p.id !== current.moderatorId && !current.submissions[p.id]);
 
   /** Confirma troca de palavra se alguém já escreveu para a atual. */
@@ -182,14 +195,29 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
     if (ok) dispatch({ type: 'moderator_released', ...round });
   };
 
-  const canStart = !!current.word && !!current.correct && validSubs.length > 0;
+  const annul = async () => {
+    const ok = await confirm({
+      title: 'Anular a rodada?',
+      message: `Pela regra, quando mais de uma pessoa acerta a definição a rodada é anulada: ${closeIds.map((id) => name(id)).join(', ')} ganham +${points.close} cada, e você sorteia outra palavra.`,
+      confirmText: 'Anular e sortear outra',
+    });
+    if (!ok) return;
+    const scores: Record<string, number> = {};
+    for (const id of closeIds) scores[id] = points.close;
+    dispatch({ type: 'round_closed', ...round, scores, annulled: true });
+    dispatch({ type: 'moderator_claimed', game: state.game, round: current.number + 1, takeover: false });
+    clearRoundUi(code);
+    toast('Rodada anulada. Sorteie outra palavra!');
+  };
+
+  const canStart = !!current.word && !!current.correct && readableSubs.length > 0;
   const blocker = !current.word
     ? useApp
       ? 'Sorteie a palavra para começar.'
       : 'Anuncie a palavra para começar.'
     : !current.correct
       ? 'Escreva a definição verdadeira para começar.'
-      : !validSubs.length
+      : !readableSubs.length
         ? 'Aguardando as definições dos jogadores…'
         : '';
 
@@ -309,7 +337,27 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
         </Section>
       )}
 
+      {current.word && current.correct && (state.players.length <= 4 || current.submissions[current.moderatorId!]) && (
+        <LeaderBluff />
+      )}
+
       <SubmissionStatus />
+
+      {current.correct && validSubs.length > 0 && <ReviewSubmissions />}
+
+      {closeIds.length >= 2 && (
+        <Alert
+          severity="warning"
+          action={
+            <Button color="inherit" size="small" onClick={() => void annul()}>
+              Anular
+            </Button>
+          }
+        >
+          Mais de uma pessoa acertou a definição. Pela regra, anule a rodada e sorteie outra palavra (+
+          {points.close} para cada uma).
+        </Alert>
+      )}
 
       <Box>
         <Button fullWidth size="large" variant="contained" disabled={!canStart} onClick={() => void startReading()}>
@@ -327,6 +375,131 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
         Deixar de moderar
       </Button>
     </>
+  );
+}
+
+/** Regra para 3 ou 4 jogadores: o moderador também escreve uma definição falsa. */
+function LeaderBluff() {
+  const { state, playerId, dispatch } = useRoom();
+  const { toast } = useFeedback();
+  const { current } = state;
+  const mine = current.submissions[playerId];
+  const [editRequested, setEditRequested] = useState(false);
+  const [text, setText] = useState('');
+  const editing = !mine || editRequested || mine.stale;
+
+  const save = () => {
+    const definition = text.trim();
+    if (!definition) return;
+    dispatch({
+      type: 'card_submitted',
+      game: state.game,
+      round: current.number,
+      word: current.word,
+      definition,
+      correct: false,
+    });
+    setEditRequested(false);
+    toast('Sua definição falsa entra na leitura.');
+  };
+
+  return (
+    <Section
+      title="3. Sua definição falsa"
+      action={
+        !editing && (
+          <IconButton
+            aria-label="Editar sua definição falsa"
+            onClick={() => {
+              setText(mine?.definition ?? '');
+              setEditRequested(true);
+            }}
+          >
+            <EditIcon />
+          </IconButton>
+        )
+      }
+    >
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+        Com 3 ou 4 jogadores, o moderador também inventa uma definição, que é lida junto com as outras. Votos nela
+        não dão ponto por voto: você só pontua se ninguém acertar a verdadeira.
+      </Typography>
+      {editing ? (
+        <Stack gap={1}>
+          <TextField
+            multiline
+            minRows={3}
+            placeholder="Invente uma definição convincente…"
+            value={text}
+            inputProps={{ maxLength: LIMITS.definition, 'aria-label': 'Sua definição falsa' }}
+            onChange={(e) => setText(e.target.value)}
+          />
+          <Stack direction="row" gap={1}>
+            {mine && !mine.stale && <Button onClick={() => setEditRequested(false)}>Cancelar</Button>}
+            <Button fullWidth variant="outlined" disabled={!text.trim()} onClick={save} startIcon={<CheckIcon />}>
+              Guardar definição falsa
+            </Button>
+          </Stack>
+        </Stack>
+      ) : (
+        <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontStyle: 'italic' }}>
+          “{mine?.definition}”
+        </Typography>
+      )}
+    </Section>
+  );
+}
+
+/**
+ * O moderador confere as definições recebidas: as iguais ou muito próximas da verdadeira
+ * não são lidas e o autor ganha pontos (regra do manual).
+ */
+function ReviewSubmissions() {
+  const { state, dispatch, name } = useRoom();
+  const { current } = state;
+  const [open, setOpen] = useState(false);
+  const subs = Object.values(current.submissions)
+    .filter((s) => !s.stale && !s.leader)
+    .sort((a, b) => a.ts - b.ts);
+  const marked = subs.filter((s) => s.close).length;
+
+  const mark = (playerId: string, close: boolean) =>
+    dispatch({ type: 'submission_marked', game: state.game, round: current.number, playerId, close });
+
+  return (
+    <Section
+      title={`Conferir definições (${subs.length})${marked ? ` · ${marked} igual à verdadeira` : ''}`}
+      action={
+        <IconButton aria-label={open ? 'Esconder definições' : 'Conferir definições'} onClick={() => setOpen(!open)}>
+          {open ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+        </IconButton>
+      }
+    >
+      {!open ? (
+        <Typography variant="body2" color="text.secondary">
+          Alguém escreveu a definição certa? Marque aqui: ela não é lida e o autor ganha +
+          {state.settings.points.close}.{' '}
+          <Link component="button" variant="body2" onClick={() => setOpen(true)}>
+            Conferir
+          </Link>
+        </Typography>
+      ) : (
+        <Stack gap={1.5} divider={<Divider flexItem />}>
+          {subs.map((s) => (
+            <Box key={s.playerId}>
+              <Typography variant="overline" color="primary">
+                {name(s.playerId)}
+              </Typography>
+              <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{s.definition}</Typography>
+              <FormControlLabel
+                control={<Switch checked={s.close} onChange={(e) => mark(s.playerId, e.target.checked)} />}
+                label="Igual ou muito próxima da verdadeira"
+              />
+            </Box>
+          ))}
+        </Stack>
+      )}
+    </Section>
   );
 }
 
@@ -445,7 +618,10 @@ function ReadingPhase({ uiKey }: { uiKey: string }) {
   const round = { game: state.game, round: current.number };
   const safeIndex = Math.min(index, Math.max(order.length - 1, 0));
   const late = Object.values(current.submissions).filter((s) => s.late && !s.stale);
-  const voters = state.players.filter((p) => p.id !== current.moderatorId);
+  const voters = state.players.filter(
+    (p) => p.id !== current.moderatorId && !current.submissions[p.id]?.close,
+  );
+  const closeIds = closeAuthors(current);
   const notVoted = voters.filter((p) => !current.votes[p.id]);
 
   const go = (delta: number) => setIndex((i) => Math.min(Math.max(i + delta, 0), order.length - 1));
@@ -454,7 +630,8 @@ function ReadingPhase({ uiKey }: { uiKey: string }) {
     () => go(-1),
   );
 
-  const author = (key: string) => (key === CORRECT_KEY ? 'Verdadeira ✔' : name(key));
+  const author = (key: string) =>
+    key === CORRECT_KEY ? 'Verdadeira ✔' : key === current.moderatorId ? 'Sua (falsa)' : name(key);
   const text = (key: string) =>
     key === CORRECT_KEY ? current.correct?.definition : current.submissions[key]?.definition;
 
@@ -473,7 +650,7 @@ function ReadingPhase({ uiKey }: { uiKey: string }) {
   const reshuffle = async () => {
     const ok = await confirm({
       title: 'Embaralhar de novo?',
-      message: 'A numeração muda também na tela dos jogadores (os votos continuam valendo).',
+      message: 'As letras mudam também na tela dos jogadores (os votos continuam valendo).',
       confirmText: 'Embaralhar',
     });
     if (!ok) return;
@@ -495,6 +672,16 @@ function ReadingPhase({ uiKey }: { uiKey: string }) {
   return (
     <>
       <WordBanner word={current.word} placeholder="" />
+      <Alert severity="info">
+        {state.settings.showTexts
+          ? 'Leia as definições em voz alta. Os jogadores também veem os textos e votam pelo celular.'
+          : 'Leia as definições em voz alta, com a letra de cada uma. Os jogadores só veem as letras e votam pelo celular.'}
+      </Alert>
+      {closeIds.length > 0 && (
+        <Alert severity="success">
+          {closeIds.map((id) => name(id)).join(', ')} acertou a definição: não é lida e não vota.
+        </Alert>
+      )}
       {late.length > 0 && (
         <Alert severity="info">
           {late.map((s) => name(s.playerId)).join(', ')} enviou depois do início — entrou no fim da fila.
@@ -540,7 +727,7 @@ function ReadingPhase({ uiKey }: { uiKey: string }) {
             }}
           >
             <Typography variant="overline" color="primary">
-              Definição {safeIndex + 1} de {order.length}
+              Definição {letter(safeIndex)} · {safeIndex + 1} de {order.length}
             </Typography>
             <Typography
               sx={{ fontSize: '1.5rem', lineHeight: 1.4, flex: 1, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}
@@ -583,7 +770,7 @@ function ReadingPhase({ uiKey }: { uiKey: string }) {
             >
               <Stack direction="row" justifyContent="space-between">
                 <Typography variant="overline" color="primary">
-                  Definição {i + 1}
+                  Definição {letter(i)}
                 </Typography>
                 {showAuthors && (
                   <Typography variant="overline" sx={{ color: colors.primaryStrong }}>
@@ -679,12 +866,14 @@ function RevealPhase({ uiKey }: { uiKey: string }) {
       <Section title="Pontuação da rodada">
         <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
           Calculada pelos votos: acertou a verdadeira +{points.correct}; cada voto no seu blefe +{points.perVote};
-          moderador +{points.moderatorNobody} se ninguém acertar. Ajuste se precisar (as regras mudam na aba Sala).
+          escreveu a definição certa +{points.close}; moderador +{points.moderatorNobody} se ninguém acertar. Ajuste
+          se precisar (as regras mudam na aba Sala).
         </Typography>
         <Stack divider={<Divider flexItem />} gap={1.5}>
           {state.players.map((p) => {
             const isMod = p.id === current.moderatorId;
-            const n = order.indexOf(p.id) + 1;
+            const isClose = !!current.submissions[p.id]?.close;
+            const n = order.indexOf(p.id);
             return (
               <Box key={p.id}>
                 <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
@@ -694,13 +883,21 @@ function RevealPhase({ uiKey }: { uiKey: string }) {
                       {p.id === playerId ? ' (você)' : ''}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                      {isMod ? 'moderador' : n > 0 ? `escreveu a ${n}` : 'não enviou definição'}
+                      {isMod
+                        ? n >= 0
+                          ? `moderador · escreveu a ${letter(n)}`
+                          : 'moderador'
+                        : isClose
+                          ? 'acertou a definição'
+                          : n >= 0
+                            ? `escreveu a ${letter(n)}`
+                            : 'não enviou definição'}
                       {manual[p.id] !== undefined && ' · ajustado'}
                     </Typography>
                   </Box>
                   <ScoreStepper label={p.name} value={value(p.id)} onChange={(v) => setValue(p.id, v)} />
                 </Stack>
-                {!isMod && (
+                {!isMod && !isClose && (
                   <TextField
                     select
                     size="small"
@@ -716,7 +913,7 @@ function RevealPhase({ uiKey }: { uiKey: string }) {
                       .filter((key) => key !== p.id)
                       .map((key) => (
                         <MenuItem key={key} value={key}>
-                          Definição {order.indexOf(key) + 1}
+                          Definição {letter(order.indexOf(key))}
                           {key === CORRECT_KEY ? ' (verdadeira)' : ` (${name(key)})`}
                         </MenuItem>
                       ))}

@@ -44,7 +44,15 @@ ajustáveis em **Sala → Regras da sala**):
 | --- | --- |
 | Votou na definição verdadeira | +2 |
 | Por voto recebido no seu blefe | +1 |
+| Escreveu uma definição igual/muito próxima da verdadeira (não é lida e o autor não vota) | +3 |
 | Moderador, se ninguém acertou | +3 |
+
+Regras do manual que o app segue:
+
+- **Leitura em voz alta:** por padrão os jogadores só veem as letras A, B, C… e votam pelo celular depois de ouvir o moderador ler. Assim o blefe continua no jeito de ler. Dá para mostrar os textos no celular em *Sala → Regras da sala*.
+- **3 ou 4 jogadores:** o moderador também escreve uma definição falsa. Votos nela não dão ponto por voto; ele só ganha os +3 se ninguém acertar.
+- **Mais de uma definição certa:** a rodada é anulada. Cada autor ganha +3 e o mesmo moderador sorteia outra palavra.
+- Ninguém vota na própria definição.
 
 Quem votou fora do app (levantando a mão) pode ter o voto registrado pelo moderador na tela de
 resultado, e qualquer pontuação pode ser ajustada antes de encerrar a rodada.

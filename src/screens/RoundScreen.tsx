@@ -13,7 +13,7 @@ import { useRoom } from '../room/RoomContext';
 import { CardBack, Page, Section, WordBanner } from '../ui/common';
 import { useFeedback } from '../ui/feedback';
 import { LIMITS } from '../game/validate';
-import { readingOrder } from '../game/reducer';
+import { letter, readingOrder } from '../game/reducer';
 import { CORRECT_KEY } from '../game/types';
 import ModeratorFlow from './ModeratorFlow';
 import RevealList from './RevealList';
@@ -67,6 +67,7 @@ function LastRoundResult() {
           <Typography variant="body2" color="text.secondary">
             Rodada {last.number}
             {last.word ? ` · ${last.word}` : ''}
+            {last.annulled ? ' · anulada' : ''}
           </Typography>
           <Typography fontWeight={700}>
             Você fez {mine > 0 ? '+' : ''}
@@ -242,6 +243,11 @@ function DefinitionEditor() {
         <Typography sx={{ mt: 1.5, fontStyle: 'italic', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
           “{mine.definition}”
         </Typography>
+        {mine.close && (
+          <Alert severity="success" sx={{ mt: 2, textAlign: 'left' }}>
+            O moderador marcou sua definição como igual à verdadeira: +{state.settings.points.close} pontos!
+          </Alert>
+        )}
         <Button startIcon={<EditIcon />} sx={{ mt: 2 }} onClick={startEditing}>
           Editar
         </Button>
@@ -280,7 +286,9 @@ function DefinitionEditor() {
 export function SubmissionStatus({ mode = 'submissions' }: { mode?: 'submissions' | 'votes' }) {
   const { state, playerId } = useRoom();
   const { current } = state;
-  const others = state.players.filter((p) => p.id !== current.moderatorId);
+  const others = state.players.filter(
+    (p) => p.id !== current.moderatorId && !(mode === 'votes' && current.submissions[p.id]?.close),
+  );
   if (!others.length) return null;
   const done = (id: string) =>
     mode === 'votes' ? !!current.votes[id] : !!current.submissions[id] && !current.submissions[id].stale;
@@ -305,12 +313,17 @@ export function SubmissionStatus({ mode = 'submissions' }: { mode?: 'submissions
   );
 }
 
-/** Durante a leitura, os jogadores veem as definições numeradas e votam tocando nelas. */
+/**
+ * Durante a leitura, o moderador lê as definições em voz alta e os jogadores votam pela letra.
+ * Se a sala permitir, os textos também aparecem no celular.
+ */
 function VotingForPlayers() {
   const { state, playerId, name, dispatch } = useRoom();
   const { current } = state;
   const order = readingOrder(current);
   const myVote = current.votes[playerId];
+  const mine = current.submissions[playerId];
+  const showTexts = state.settings.showTexts;
 
   const vote = (key: string) => {
     dispatch({
@@ -322,14 +335,50 @@ function VotingForPlayers() {
     });
   };
 
+  if (mine?.close) {
+    return (
+      <>
+        <WordBanner word={current.word} placeholder="—" />
+        <Alert severity="success">
+          Sua definição ficou igual à verdadeira: <strong>+{state.settings.points.close} pontos</strong>! Por isso
+          ela não é lida e você não vota nesta rodada.
+        </Alert>
+      </>
+    );
+  }
+
+  const myLetter = order.indexOf(playerId);
+
   return (
     <>
       <WordBanner word={current.word} placeholder="—" />
       <Alert severity="info" icon={<HowToVoteIcon />}>
-        {name(current.moderatorId)} está lendo. <strong>Toque na definição que você acha verdadeira</strong> —
-        dá para trocar até o resultado ser revelado.
+        {showTexts ? (
+          <>
+            {name(current.moderatorId)} está lendo. <strong>Toque na definição que você acha verdadeira</strong> —
+            dá para trocar até o resultado ser revelado.
+          </>
+        ) : (
+          <>
+            Ouça {name(current.moderatorId)} ler as definições e <strong>toque na letra da que você acha
+            verdadeira</strong>. Dá para trocar até o resultado ser revelado.
+          </>
+        )}
       </Alert>
-      <Stack gap={1.5} role="radiogroup" aria-label="Votação">
+      {myLetter >= 0 && (
+        <Typography textAlign="center" color="text.secondary">
+          A sua é a <strong>{letter(myLetter)}</strong> — faça cara de paisagem.
+        </Typography>
+      )}
+      <Box
+        role="radiogroup"
+        aria-label="Votação"
+        sx={
+          showTexts
+            ? { display: 'flex', flexDirection: 'column', gap: 1.5 }
+            : { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: 1.5 }
+        }
+      >
         {order.map((key, idx) => {
           const definition =
             key === CORRECT_KEY ? current.correct?.definition : current.submissions[key]?.definition;
@@ -342,6 +391,7 @@ function VotingForPlayers() {
               type="button"
               role="radio"
               aria-checked={selected}
+              aria-label={`Definição ${letter(idx)}${isMine ? ' (sua)' : ''}`}
               disabled={isMine}
               onClick={() => vote(key)}
               sx={{
@@ -352,33 +402,49 @@ function VotingForPlayers() {
                 cursor: isMine ? 'default' : 'pointer',
                 p: 2,
                 borderRadius: 3,
+                textAlign: showTexts ? 'left' : 'center',
                 bgcolor: selected ? colors.yellow : isMine ? colors.block : 'background.paper',
                 border: `${selected ? 2 : 1}px solid ${selected ? colors.primaryStrong : 'rgba(7,27,207,0.18)'}`,
                 transition: 'background-color .15s, border-color .15s',
                 '&:focus-visible': { outline: `3px solid ${colors.primaryWeak}` },
               }}
             >
-              <Stack direction="row" justifyContent="space-between">
-                <Typography variant="overline" color="primary">
-                  Definição {idx + 1}
-                </Typography>
-                {selected && (
-                  <Typography variant="overline" sx={{ color: colors.primaryStrong }}>
-                    ✓ seu voto
+              {showTexts ? (
+                <>
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="overline" color="primary">
+                      Definição {letter(idx)}
+                    </Typography>
+                    {selected && (
+                      <Typography variant="overline" sx={{ color: colors.primaryStrong }}>
+                        ✓ seu voto
+                      </Typography>
+                    )}
+                    {isMine && (
+                      <Typography variant="overline" color="text.secondary">
+                        sua definição
+                      </Typography>
+                    )}
+                  </Stack>
+                  <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{definition}</Typography>
+                </>
+              ) : (
+                <>
+                  <Typography
+                    sx={{ fontSize: '2.2rem', fontWeight: 700, lineHeight: 1.1, color: isMine ? 'text.disabled' : colors.primaryStrong }}
+                  >
+                    {letter(idx)}
                   </Typography>
-                )}
-                {isMine && (
-                  <Typography variant="overline" color="text.secondary">
-                    sua definição
+                  <Typography variant="caption" color={selected ? colors.primaryStrong : 'text.secondary'}>
+                    {selected ? '✓ seu voto' : isMine ? 'sua' : '\u00a0'}
                   </Typography>
-                )}
-              </Stack>
-              <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{definition}</Typography>
+                </>
+              )}
             </Box>
           );
         })}
-      </Stack>
-      {!current.submissions[playerId] && (
+      </Box>
+      {!mine && (
         <Typography variant="body2" color="text.secondary" textAlign="center">
           Você não enviou definição nesta rodada, mas pode votar.
         </Typography>

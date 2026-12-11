@@ -104,6 +104,7 @@ async function main() {
     await ana.getByRole('button', { name: 'Usar e anunciar' }).click();
     await waitFor(() => visible(ana, 'Só você vê').then(() => visible(ana, '2. Definição verdadeira')), 'definição preenchida');
     console.log(`✓ palavra sorteada do baralho do app: ${word}`);
+    await waitFor(() => visible(ana, '3. Sua definição falsa'), 'com 3 jogadores o moderador pode blefar');
 
     // --- Bia escreve, recarrega a página e continua na sala
     await waitFor(async () => (await bia.getByTestId('word').first().innerText()) === word, 'Bia vê a palavra');
@@ -124,11 +125,27 @@ async function main() {
     await caio.getByRole('button', { name: 'Enviar definição' }).click();
     await waitFor(() => visible(ana, 'Enviaram: 2 de 2'), 'Ana vê 2 de 2');
 
+    await ana.getByRole('button', { name: 'Conferir definições' }).click();
+    await waitFor(() => visible(ana, 'Igual ou muito próxima da verdadeira'), 'moderador confere as definições');
+    await shot(ana, '04b-moderator-review');
+
     // --- Leitura e votação pelo celular
     await ana.getByRole('button', { name: 'Começar a leitura' }).click();
-    await waitFor(() => visible(bia, 'Definição 3'), 'Bia vê as 3 definições numeradas');
-    await bia.getByRole('radio', { name: /Instrumento musical antigo/ }).click();
-    await caio.getByRole('radio', { name: /Peixe raro/ }).click();
+    // Por padrão os jogadores só veem as letras: o moderador lê em voz alta.
+    await waitFor(() => bia.getByRole('radio', { name: 'Definição C' }).isVisible(), 'Bia vê as letras A, B, C');
+    if (await visible(bia, 'Peixe raro')) throw new Error('texto das definições não deveria aparecer para jogadores');
+    await ana.getByRole('button', { name: 'Lista' }).click();
+    const letterOf = (text) =>
+      ana.evaluate((t) => {
+        const labels = [...document.querySelectorAll('span')].filter((e) => /^Definição [A-Z]$/.test(e.textContent.trim()));
+        const label = labels.find((l) => l.closest('div').parentElement.textContent.includes(t));
+        return label?.textContent.trim().slice(-1);
+      }, text);
+    const caioLetter = await letterOf('Instrumento musical antigo');
+    const biaLetter = await letterOf('Peixe raro');
+    await waitFor(() => visible(bia, `A sua é a ${biaLetter}`), 'Bia sabe qual é a dela');
+    await bia.getByRole('radio', { name: `Definição ${caioLetter}` }).click();
+    await caio.getByRole('radio', { name: `Definição ${biaLetter}` }).click();
     await waitFor(() => visible(ana, 'Votaram: 2 de 2'), 'Ana vê os votos chegando');
     await shot(ana, '05-moderator-reading');
     await shot(bia, '06-player-voting');

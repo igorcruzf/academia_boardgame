@@ -1,6 +1,6 @@
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import { CheckCircle as CheckCircleIcon } from '@mui/icons-material';
-import { readingOrder } from '../game/reducer';
+import { closeAuthors, letter, readingOrder } from '../game/reducer';
 import { CORRECT_KEY, CurrentRound } from '../game/types';
 import { colors } from '../theme';
 
@@ -15,6 +15,7 @@ export default function RevealList({
   me?: string;
 }) {
   const order = readingOrder(round);
+  const closeIds = closeAuthors(round);
   const votersOf = (key: string) =>
     Object.entries(round.votes)
       .filter(([, choice]) => choice === key)
@@ -38,7 +39,7 @@ export default function RevealList({
           >
             <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}>
               <Typography variant="overline" color={isCorrect ? 'success.dark' : 'primary'}>
-                Definição {i + 1}
+                Definição {letter(i)}
               </Typography>
               <Typography
                 variant="overline"
@@ -49,7 +50,7 @@ export default function RevealList({
                     <CheckCircleIcon fontSize="small" /> Verdadeira
                   </>
                 ) : (
-                  `${name(key)}${key === me ? ' (você)' : ''}`
+                  `${name(key)}${key === me ? ' (você)' : ''}${key === round.moderatorId ? ' · moderador' : ''}`
                 )}
               </Typography>
             </Stack>
@@ -74,6 +75,18 @@ export default function RevealList({
           </Box>
         );
       })}
+      {closeIds.length > 0 && (
+        <Box sx={{ p: 2, borderRadius: 3, bgcolor: '#e8f5e9', border: '1px dashed #2e7d32' }}>
+          <Typography variant="overline" color="success.dark">
+            Acertaram a definição (não foram lidas)
+          </Typography>
+          {closeIds.map((id) => (
+            <Typography key={id} sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', mt: 0.5 }}>
+              <strong>{id === me ? 'Você' : name(id)}:</strong> {round.submissions[id]?.definition}
+            </Typography>
+          ))}
+        </Box>
+      )}
     </Stack>
   );
 }

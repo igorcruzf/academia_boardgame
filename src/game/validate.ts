@@ -24,10 +24,11 @@ function isSettings(v: unknown): boolean {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
   const s = v as Record<string, unknown>;
   if (s.deck !== undefined && s.deck !== 'app' && s.deck !== 'board') return false;
+  if (s.showTexts !== undefined && typeof s.showTexts !== 'boolean') return false;
   if (s.points !== undefined) {
     if (!s.points || typeof s.points !== 'object') return false;
     const p = s.points as Record<string, unknown>;
-    for (const key of ['correct', 'perVote', 'moderatorNobody']) {
+    for (const key of ['correct', 'perVote', 'moderatorNobody', 'close']) {
       if (p[key] !== undefined && !isPoint(p[key])) return false;
     }
   }
@@ -59,6 +60,8 @@ export function isValidEvent(v: unknown): v is GameEvent {
         isStr(e.definition, LIMITS.definition, 1) &&
         typeof e.correct === 'boolean'
       );
+    case 'submission_marked':
+      return roundOk && isId(e.playerId) && typeof e.close === 'boolean';
     case 'phase_set':
       return (
         roundOk &&
@@ -72,6 +75,7 @@ export function isValidEvent(v: unknown): v is GameEvent {
     case 'settings_set':
       return isSettings(e.settings);
     case 'round_closed':
+      return roundOk && isScores(e.scores) && (e.annulled === undefined || typeof e.annulled === 'boolean');
     case 'scores_corrected':
       return roundOk && isScores(e.scores);
     case 'game_reset':

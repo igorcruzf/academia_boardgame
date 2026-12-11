@@ -34,14 +34,25 @@ export type GameEvent =
         /** Palavra que o jogador viu quando escreveu ('' se ainda não havia sido anunciada). */
         word: string;
         definition: string;
-        /** true = definição verdadeira, enviada pelo moderador. */
+        /**
+         * true = definição verdadeira, enviada pelo moderador.
+         * Se o moderador enviar com false, é a definição falsa dele (regra de 3–4 jogadores).
+         */
         correct: boolean;
       })
+  /** Moderador marca a definição de um jogador como igual/muito próxima da verdadeira. */
+  | (EventBase & RoundScoped & { type: 'submission_marked'; playerId: string; close: boolean })
   | (EventBase & RoundScoped & { type: 'phase_set'; phase: Phase; order: string[] })
   /** Voto de `voter` (o próprio jogador, ou o moderador registrando por ele). */
   | (EventBase & RoundScoped & { type: 'vote_cast'; voter: string; choice: string })
-  | (EventBase & { type: 'settings_set'; settings: Partial<RoomSettings> })
-  | (EventBase & RoundScoped & { type: 'round_closed'; scores: Record<string, number> })
+  | (EventBase & { type: 'settings_set'; settings: SettingsPatch })
+  | (EventBase &
+      RoundScoped & {
+        type: 'round_closed';
+        scores: Record<string, number>;
+        /** Rodada anulada (mais de uma definição acertou a verdadeira): o mesmo moderador continua. */
+        annulled?: boolean;
+      })
   | (EventBase & RoundScoped & { type: 'scores_corrected'; scores: Record<string, number> })
   | (EventBase & { type: 'game_reset'; game: number });
 
@@ -61,17 +72,26 @@ export interface PointRules {
   perVote: number;
   /** Pontos para o moderador quando ninguém acerta. */
   moderatorNobody: number;
+  /** Pontos para quem escreveu uma definição igual ou muito próxima da verdadeira. */
+  close: number;
 }
 
 export interface RoomSettings {
   /** De onde vêm as palavras: baralho embutido no app ou dicionário/tabuleiro físico. */
   deck: 'app' | 'board';
+  /**
+   * Mostrar o texto das definições no celular dos jogadores durante a leitura.
+   * Desligado (padrão), o moderador lê em voz alta e os jogadores só veem as letras A, B, C…
+   * — o blefe continua no jeito de ler, como no jogo de tabuleiro.
+   */
+  showTexts: boolean;
   points: PointRules;
 }
 
 export const DEFAULT_SETTINGS: RoomSettings = {
   deck: 'app',
-  points: { correct: 2, perVote: 1, moderatorNobody: 3 },
+  showTexts: false,
+  points: { correct: 2, perVote: 1, moderatorNobody: 3, close: 3 },
 };
 
 export interface Player {
@@ -90,6 +110,10 @@ export interface Submission {
   stale: boolean;
   /** Chegou depois que a leitura começou. */
   late: boolean;
+  /** Marcada pelo moderador como igual/muito próxima da verdadeira: não é lida e vale pontos. */
+  close: boolean;
+  /** Definição falsa escrita pelo próprio moderador (partidas com 3 ou 4 jogadores). */
+  leader: boolean;
 }
 
 export interface CurrentRound {
@@ -98,7 +122,7 @@ export interface CurrentRound {
   moderatorId?: string;
   word: string;
   correct?: { definition: string; ts: number };
-  /** Definições dos jogadores (exceto moderador), por id de jogador. */
+  /** Definições por id de autor (a do moderador, se houver, é o blefe dele). */
   submissions: Record<string, Submission>;
   phase: Phase;
   /** Ordem de leitura: ids de jogador e CORRECT_KEY. */
@@ -113,6 +137,7 @@ export interface ClosedRound {
   word: string;
   scores: Record<string, number>;
   closedAt: number;
+  annulled: boolean;
   /** Como a rodada estava ao ser encerrada (definições, autores, votos). */
   details: CurrentRound;
 }
@@ -132,3 +157,6 @@ export interface RoomState {
   usedWords: string[];
   eventCount: number;
 }
+
+/** Alteração parcial de configurações (campo a campo; pontos também). */
+export type SettingsPatch = Partial<Omit<RoomSettings, 'points'>> & { points?: Partial<PointRules> };

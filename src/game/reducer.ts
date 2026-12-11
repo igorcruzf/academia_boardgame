@@ -58,6 +58,7 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
   for (const ev of sorted) {
     if (ev.type === 'settings_set') {
       if (ev.settings.deck) settings.deck = ev.settings.deck;
+      if (typeof ev.settings.showTexts === 'boolean') settings.showTexts = ev.settings.showTexts;
       if (ev.settings.points) settings.points = { ...settings.points, ...ev.settings.points };
     } else if (ev.type === 'word_set' && ev.word) {
       usedWords.add(normalizeWord(ev.word));
@@ -82,6 +83,7 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
         number: ev.round,
         scores: { ...ev.scores },
         closedAt: ev.ts,
+        annulled: !!ev.annulled,
         word: '',
         details: emptyRound(game, ev.round),
       });
@@ -115,7 +117,10 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
     currentNumber,
   );
   if (current.moderatorId && playersById[current.moderatorId]?.removed) {
+    const removedId = current.moderatorId;
     Object.assign(current, emptyRound(game, currentNumber), { submissions: current.submissions });
+    delete current.submissions[removedId];
+    for (const sub of Object.values(current.submissions)) sub.close = false;
   }
   for (const id of Object.keys(current.submissions)) {
     if (playersById[id]?.removed) delete current.submissions[id];
@@ -130,12 +135,14 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
     }
   }
 
-  // 6) Sugestão de rodízio de moderador
+  // 6) Sugestão de rodízio de moderador (rodada anulada: o mesmo moderador sorteia outra palavra)
   let suggestedModeratorId: string | undefined;
-  const lastModerator = rounds[rounds.length - 1]?.moderatorId;
+  const last = rounds[rounds.length - 1];
+  const lastModerator = last?.moderatorId;
   if (players.length && lastModerator) {
     const idx = players.findIndex((p) => p.id === lastModerator);
-    suggestedModeratorId = players[(idx + 1) % players.length].id;
+    suggestedModeratorId =
+      last.annulled && idx >= 0 ? lastModerator : players[(idx + 1) % players.length].id;
   }
 
   return {
@@ -163,6 +170,11 @@ function replayRound(
 ): CurrentRound {
   const round = emptyRound(game, number);
   const resetModeratorData = () => {
+    // A definição falsa do moderador anterior e as marcações dele deixam de valer.
+    for (const sub of Object.values(round.submissions)) {
+      if (sub.leader) delete round.submissions[sub.playerId];
+      else sub.close = false;
+    }
     round.word = '';
     round.correct = undefined;
     round.phase = 'writing';
@@ -193,7 +205,7 @@ function replayRound(
       case 'card_submitted':
         if (ev.correct) {
           if (round.moderatorId === ev.by) round.correct = { definition: ev.definition, ts: ev.ts };
-        } else if (round.moderatorId !== ev.by) {
+        } else {
           const sub: Submission = {
             playerId: ev.by,
             definition: ev.definition,
@@ -201,10 +213,17 @@ function replayRound(
             ts: ev.ts,
             stale: false,
             late: round.phase !== 'writing',
+            close: false,
+            leader: round.moderatorId === ev.by,
           };
           round.submissions[ev.by] = sub;
         }
         break;
+      case 'submission_marked': {
+        const sub = round.submissions[ev.playerId];
+        if (round.moderatorId === ev.by && sub && !sub.leader) sub.close = ev.close;
+        break;
+      }
       case 'phase_set':
         if (round.moderatorId === ev.by) {
           if (ev.phase === 'writing') {
@@ -225,6 +244,7 @@ function replayRound(
           (round.phase === 'reading' && (ev.by === ev.voter || byModerator)) ||
           (round.phase === 'revealed' && byModerator);
         if (!allowed || ev.voter === round.moderatorId || ev.choice === ev.voter) break;
+        if (round.submissions[ev.voter]?.close) break; // quem acertou a definição não vota
         if (ev.choice === '') delete round.votes[ev.voter];
         else if (ev.choice === CORRECT_KEY || round.submissions[ev.choice]) round.votes[ev.voter] = ev.choice;
         break;
@@ -236,6 +256,17 @@ function replayRound(
 
   for (const sub of Object.values(round.submissions)) {
     sub.stale = sub.word !== '' && round.word !== '' && sub.word !== round.word;
+    if (sub.stale) sub.close = false;
+  }
+  // Votos de quem acertou a definição, ou em cartas que não são lidas, não contam.
+  for (const [voter, choice] of Object.entries(round.votes)) {
+    const target = round.submissions[choice];
+    if (
+      round.submissions[voter]?.close ||
+      (choice !== CORRECT_KEY && (!target || target.close || target.stale))
+    ) {
+      delete round.votes[voter];
+    }
   }
   return round;
 }
@@ -243,7 +274,7 @@ function replayRound(
 /** Chaves das cartas da rodada que entram na leitura (definições válidas + verdadeira). */
 export function readableKeys(round: CurrentRound): string[] {
   const keys = Object.values(round.submissions)
-    .filter((s) => !s.stale)
+    .filter((s) => !s.stale && !s.close)
     .map((s) => s.playerId);
   if (round.correct) keys.push(CORRECT_KEY);
   return keys;
@@ -264,10 +295,23 @@ export function voteCounts(round: CurrentRound): Record<string, number> {
   return counts;
 }
 
+/** Letra de cada definição na leitura: A, B, C… */
+export function letter(index: number): string {
+  return index < 26 ? String.fromCharCode(65 + index) : String(index + 1);
+}
+
+/** Jogadores cuja definição foi marcada como igual/muito próxima da verdadeira. */
+export function closeAuthors(round: CurrentRound): string[] {
+  return Object.values(round.submissions)
+    .filter((s) => s.close && !s.stale)
+    .map((s) => s.playerId);
+}
+
 /**
- * Pontuação sugerida a partir dos votos:
+ * Pontuação pelas regras do manual:
  * - quem votou na verdadeira ganha `correct`;
- * - o autor de um blefe ganha `perVote` por voto recebido;
+ * - o autor de um blefe ganha `perVote` por voto recebido (a definição falsa do moderador não);
+ * - quem escreveu uma definição igual/muito próxima da verdadeira ganha `close`;
  * - se ninguém acertou (e houve votos), o moderador ganha `moderatorNobody`.
  */
 export function computeScores(
@@ -283,9 +327,12 @@ export function computeScores(
     if (choice === CORRECT_KEY) {
       anyCorrect = true;
       if (voter in scores) scores[voter] += points.correct;
-    } else if (choice !== voter && choice in scores) {
+    } else if (choice !== voter && choice !== round.moderatorId && choice in scores) {
       scores[choice] += points.perVote;
     }
+  }
+  for (const id of closeAuthors(round)) {
+    if (id in scores) scores[id] += points.close;
   }
   if (!anyCorrect && voters.length && round.moderatorId && round.moderatorId in scores) {
     scores[round.moderatorId] += points.moderatorNobody;

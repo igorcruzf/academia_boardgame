@@ -8,8 +8,10 @@ import {
   DialogContent,
   DialogTitle,
   Divider,
+  FormControlLabel,
   IconButton,
   Stack,
+  Switch,
   TextField,
   ToggleButton,
   ToggleButtonGroup,
@@ -167,12 +169,13 @@ function RoomSettingsSection() {
   const setPoints = (key: keyof PointRules, value: number) =>
     dispatch({
       type: 'settings_set',
-      settings: { points: { ...settings.points, [key]: Math.max(0, Math.min(20, value)) } },
+      settings: { points: { [key]: Math.max(0, Math.min(20, value)) } },
     });
 
   const rules: { key: keyof PointRules; label: string }[] = [
     { key: 'correct', label: 'Acertou a definição verdadeira' },
     { key: 'perVote', label: 'Por voto recebido no seu blefe' },
+    { key: 'close', label: 'Escreveu igual à verdadeira' },
     { key: 'moderatorNobody', label: 'Moderador, se ninguém acertar' },
   ];
 
@@ -196,6 +199,25 @@ function RoomSettingsSection() {
           Dicionário / tabuleiro
         </ToggleButton>
       </ToggleButtonGroup>
+
+      <FormControlLabel
+        sx={{ mt: 2, alignItems: 'flex-start' }}
+        control={
+          <Switch
+            checked={settings.showTexts}
+            onChange={(e) => dispatch({ type: 'settings_set', settings: { showTexts: e.target.checked } })}
+          />
+        }
+        label={
+          <Box sx={{ pt: 1 }}>
+            <Typography>Mostrar as definições no celular dos jogadores</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Desligado, o moderador lê em voz alta e cada um só vê as letras para votar — o blefe continua no jeito
+              de ler, como no tabuleiro.
+            </Typography>
+          </Box>
+        }
+      />
 
       <Typography variant="body2" color="text.secondary" sx={{ mt: 2.5, mb: 1 }}>
         Pontuação automática (o moderador ainda pode ajustar em cada rodada)

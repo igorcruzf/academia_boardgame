@@ -225,6 +225,62 @@ describe('votação e pontuação automática', () => {
     expect(computeScores(s.current, ['a', 'b', 'c', 'd'], points)).toEqual({ a: 3, b: 1, c: 1, d: 0 });
   });
 
+  it('definição quase igual à verdadeira: sai da leitura, autor não vota e ganha 3', () => {
+    const mark = (playerId: string, close: boolean) =>
+      ev('a', { type: 'submission_marked', game: 1, round: 1, playerId, close });
+    let s = deriveState([...readingRound(), vote('c', 'c', 'b'), vote('b', 'b', 'c'), mark('b', true)]);
+    expect(readingOrder(s.current)).toEqual([CORRECT_KEY, 'c']);
+    // voto de b (que acertou) e voto em b (que saiu da leitura) são descartados
+    expect(s.current.votes).toEqual({});
+    s = deriveState([
+      ...readingRound(),
+      mark('b', true),
+      vote('b', 'b', CORRECT_KEY),
+      vote('c', 'c', CORRECT_KEY),
+      vote('d', 'd', 'c'),
+    ]);
+    expect(s.current.votes).toEqual({ c: CORRECT_KEY, d: 'c' });
+    expect(computeScores(s.current, ['a', 'b', 'c', 'd'], DEFAULT_SETTINGS.points)).toEqual({
+      a: 0,
+      b: 3,
+      c: 2 + 1,
+      d: 0,
+    });
+    // só o moderador marca; desmarcar devolve à leitura
+    s = deriveState([...readingRound(), ev('c', { type: 'submission_marked', game: 1, round: 1, playerId: 'b', close: true })]);
+    expect(s.current.submissions.b.close).toBe(false);
+    s = deriveState([...readingRound(), mark('b', true), mark('b', false)]);
+    expect(readingOrder(s.current)).toContain('b');
+  });
+
+  it('definição falsa do moderador (3–4 jogadores) entra na leitura mas não dá ponto por voto', () => {
+    const events = [
+      ...readingRound(),
+      ev('a', { type: 'card_submitted', game: 1, round: 1, word: 'Lhano', definition: 'falsa', correct: false }),
+      vote('b', 'b', 'a'),
+      vote('c', 'c', 'a'),
+      vote('d', 'd', 'a'),
+    ];
+    let s = deriveState(events);
+    expect(s.current.submissions.a.leader).toBe(true);
+    expect(readingOrder(s.current)).toContain('a');
+    expect(computeScores(s.current, ['a', 'b', 'c', 'd'], DEFAULT_SETTINGS.points)).toEqual({ a: 3, b: 0, c: 0, d: 0 });
+    // trocar de moderador descarta a definição falsa do anterior
+    events.push(ev('b', { type: 'moderator_claimed', game: 1, round: 1, takeover: true }));
+    s = deriveState(events);
+    expect(s.current.submissions.a).toBeUndefined();
+  });
+
+  it('rodada anulada mantém o mesmo moderador como sugestão', () => {
+    const s = deriveState([
+      ...readingRound(),
+      ev('a', { type: 'round_closed', game: 1, round: 1, scores: { b: 3, c: 3 }, annulled: true }),
+    ]);
+    expect(s.rounds[0].annulled).toBe(true);
+    expect(s.suggestedModeratorId).toBe('a');
+    expect(s.totals).toMatchObject({ b: 3, c: 3 });
+  });
+
   it('guarda votos e autores no histórico da rodada encerrada', () => {
     const events = [
       ...readingRound(),
@@ -246,7 +302,11 @@ describe('configurações e palavras usadas', () => {
       ev('b', { type: 'settings_set', settings: { points: { correct: 3, perVote: 1, moderatorNobody: 2 } } }),
     ];
     const s = deriveState(events);
-    expect(s.settings).toEqual({ deck: 'board', points: { correct: 3, perVote: 1, moderatorNobody: 2 } });
+    expect(s.settings).toEqual({
+      deck: 'board',
+      showTexts: false,
+      points: { correct: 3, perVote: 1, moderatorNobody: 2, close: 3 },
+    });
     expect(deriveState(baseRoom()).settings).toEqual(DEFAULT_SETTINGS);
   });
 
