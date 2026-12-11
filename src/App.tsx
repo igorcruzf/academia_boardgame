@@ -1,28 +1,27 @@
-import React, {useState} from 'react';
-import {Route, Routes} from "react-router-dom";
-import UserPage from "./components/UserPage/UserPage";
-import ModeratorPage from "./components/ModeratorPage/ModeratorPage";
-import HomePage from "./components/HomePage/HomePage";
-import ChoosePlayerPage from "./components/ChoosePlayerPage/ChoosePlayerPage";
-import NotFoundPage from "./components/NotFoundPage/NotFoundPage";
-import ScorePage from "./components/ScorePage/ScorePage";
-import Menu, {Action} from "./components/Menu/Menu";
+import { lazy, Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { Box, CircularProgress } from '@mui/material';
+import HomeScreen from './screens/HomeScreen';
 
-function App() {
+// A sala (com o cliente MQTT) só é baixada quando necessária: a tela inicial abre mais rápido.
+const RoomRoute = lazy(() => import('./room/RoomRoute'));
+
+function Loading() {
   return (
-      <div className="content">
-          <div id={"main"}>
-              <Routes>
-                  <Route path="/academia_boardgame" element={<HomePage/>}/>
-                  <Route path="/academia_boardgame/choose" element={<ChoosePlayerPage/>}/>
-                  <Route path="/academia_boardgame/user" element={<UserPage/>}/>
-                  <Route path="/academia_boardgame/moderator" element={<ModeratorPage/>}/>
-                  <Route path="/academia_boardgame/score" element={<ScorePage/>}/>
-                  <Route path="*" element={<NotFoundPage/>}/>
-              </Routes>
-          </div>
-      </div>
+    <Box sx={{ minHeight: '100dvh', display: 'grid', placeItems: 'center' }}>
+      <CircularProgress />
+    </Box>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Routes>
+        <Route path="/" element={<HomeScreen />} />
+        <Route path="/sala/:code/*" element={<RoomRoute />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
+  );
+}

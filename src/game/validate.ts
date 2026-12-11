@@ -1,0 +1,62 @@
+import { GameEvent } from './types';
+
+export const LIMITS = {
+  name: 24,
+  word: 60,
+  definition: 600,
+};
+
+const isStr = (v: unknown, max: number, min = 0): v is string =>
+  typeof v === 'string' && v.length >= min && v.length <= max;
+const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
+const isId = (v: unknown): v is string => isStr(v, 64, 1);
+
+function isScores(v: unknown): v is Record<string, number> {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+  return Object.entries(v).every(
+    ([k, n]) => isId(k) && typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= 1000,
+  );
+}
+
+/** Valida um evento recebido da rede. Eventos inválidos são descartados. */
+export function isValidEvent(v: unknown): v is GameEvent {
+  if (!v || typeof v !== 'object') return false;
+  const e = v as Record<string, unknown>;
+  if (!isId(e.id) || !isInt(e.ts) || !isId(e.by)) return false;
+  const roundOk = isInt(e.game) && isInt(e.round) && (e.game as number) >= 1 && (e.round as number) >= 1;
+
+  switch (e.type) {
+    case 'player_joined':
+      return isId(e.playerId) && isStr(e.name, LIMITS.name, 1);
+    case 'player_removed':
+      return isId(e.playerId);
+    case 'moderator_claimed':
+      return roundOk && typeof e.takeover === 'boolean';
+    case 'moderator_released':
+      return roundOk;
+    case 'word_set':
+      return roundOk && isStr(e.word, LIMITS.word);
+    case 'card_submitted':
+      return (
+        roundOk &&
+        isStr(e.word, LIMITS.word) &&
+        isStr(e.definition, LIMITS.definition, 1) &&
+        typeof e.correct === 'boolean'
+      );
+    case 'phase_set':
+      return (
+        roundOk &&
+        (e.phase === 'writing' || e.phase === 'reading') &&
+        Array.isArray(e.order) &&
+        e.order.length <= 100 &&
+        e.order.every(isId)
+      );
+    case 'round_closed':
+    case 'scores_corrected':
+      return roundOk && isScores(e.scores);
+    case 'game_reset':
+      return isInt(e.game) && (e.game as number) >= 2;
+    default:
+      return false;
+  }
+}

@@ -1,58 +1,113 @@
-# Auxiliador para o Jogo Academia
+# Academia — auxiliar para o jogo de tabuleiro
 
-## Descrição do Projeto
+App web (mobile-first) para jogar **Academia**: cada jogador escreve sua definição inventada no
+próprio celular, o moderador recebe todas, lê em voz alta (em ordem sorteada) e marca a pontuação.
 
-O Auxiliador para o Jogo Academia é uma aplicação desenvolvida em React com TypeScript que oferece suporte e funcionalidades adicionais para o jogo de palavras chamado "Academia". Este auxiliador possui duas funções principais: Jogador e Moderador.
+Publicado em: https://igorcruzf.github.io/academia_boardgame
 
-- **Jogador:** Como jogador, você tem a capacidade de cadastrar um card com a palavra da rodada, a definição e o seu nome. Esses cards são compartilhados com o moderador para ser usado na partida.
+## Como se joga com o app
 
-- **Moderador:** Como moderador, você tem a responsabilidade de cadastrar a resposta correta para a rodada. Além disso, você receberá os cards gerados pelos jogadores. Depois de coletar todos os cards, você pode pontuá-los de acordo com as regras do jogo e conduzir a partida.
+1. Alguém toca em **Criar sala nova** e compartilha o código (ou o link) com a mesa.
+2. Os outros entram pelo link ou digitando o código.
+3. A cada rodada, uma pessoa toca em **Eu vou moderar** (o app sugere o próximo pelo rodízio).
+4. O moderador **anuncia a palavra** (aparece no celular de todos) e guarda a **definição verdadeira**.
+5. Os jogadores enviam suas definições (podem editar até a leitura começar).
+6. O moderador **começa a leitura**: as definições aparecem numeradas, em ordem sorteada, no
+   celular do moderador e no de todos os jogadores (sem autores), para facilitar a votação.
+7. O moderador **pontua e encerra a rodada**. O placar atualiza para todos.
 
-## Funcionalidades Principais
+Detalhes que evitam confusão:
 
-O Auxiliador para o Jogo Academia possui as seguintes funcionalidades principais:
+- **Recarregar a página não tira ninguém da sala** — nem o moderador da moderação.
+- A moderação é um estado compartilhado: todos veem quem está moderando. Para sair da sala, o
+  moderador precisa largar a moderação (com confirmação), e qualquer um pode **assumir a
+  moderação** se o moderador sumir.
+- Entrou em outro aparelho? Na tela da sala, toque no seu nome para continuar com a sua pontuação.
+- Pontuação errada? **Placar → Corrigir**. **Nova partida** zera o placar mantendo os jogadores.
+- Rascunhos de definição e a pontuação em andamento também sobrevivem a recarregar a página.
 
-1. **Cadastro de Cards:** Os jogadores podem cadastrar cards com a definição, a palavra e o nome do jogador.
-2. **Compartilhamento de Cards:** Os cards cadastrados pelos jogadores são compartilhados com o moderador.
-3. **Cadastro de Resposta Correta:** O moderador pode cadastrar a resposta correta para a rodada.
-4. **Pontuação dos Cards:** O moderador pode pontuar os cards de acordo com as regras do jogo.
-5. **Finalização da rodada:** O moderador pode finalizar a rodada e com isso apagar todos os cards gerados para essa rodada.
+## Arquitetura: o front é a fonte da verdade
 
-## Configuração do Projeto
+Não existe mais banco de dados nem API REST. Cada sala é um **log de eventos** (`player_joined`,
+`moderator_claimed`, `card_submitted`, `round_closed`, …) que:
 
-Siga as etapas abaixo para configurar e executar o Auxiliador para o Jogo Academia localmente:
+- fica salvo no `localStorage` de **cada aparelho** da sala;
+- é mesclado por união (id único por evento), então ordem de chegada e duplicatas não importam;
+- gera o estado do jogo por uma função pura (`src/game/reducer.ts`), igual em todos os aparelhos.
 
-1. Certifique-se de ter o Node.js instalado em sua máquina.
-2. Faça o clone deste repositório para o seu ambiente local.
-3. Acesse o diretório do projeto no terminal.
-4. Execute o comando `npm install` para instalar todas as dependências necessárias.
-5. Execute o comando `npm start` para iniciar a aplicação.
-6. Acesse a aplicação no seu navegador usando o endereço `http://localhost:3000`.
+Para os celulares conversarem é preciso algum canal — um site 100% estático não consegue falar
+com outro aparelho sozinho. O app usa **MQTT sobre WebSocket** como um retransmissor "burro":
 
-## Tecnologias Utilizadas
+- conecta **a vários brokers ao mesmo tempo** e publica em todos (se um cair, os outros seguram);
+- por padrão usa brokers públicos gratuitos (EMQX e HiveMQ) **e**, opcionalmente, o broker
+  próprio do repositório [`academia_boardgame_backend`](https://github.com/igorcruzf/academia_boardgame_backend);
+- as mensagens são **cifradas (AES-GCM) com o código da sala**, e o tópico é um hash — quem não
+  sabe o código não lê nem injeta nada;
+- cada broker guarda um snapshot retido para quem entra depois; se um broker reiniciar e perder
+  tudo, os aparelhos reenviam o estado ao reconectar.
 
-O Auxiliador para o Jogo Academia foi desenvolvido utilizando as seguintes tecnologias:
+Ou seja: **funciona só com o front** (GitHub Pages + brokers públicos). O backend próprio é
+redundância opcional. Os brokers ficam em `src/sync/config.ts` e podem ser trocados por variável
+de ambiente:
 
-- React: uma biblioteca JavaScript de código aberto para criar interfaces de usuário.
-- TypeScript: uma linguagem de programação baseada em JavaScript que adiciona tipagem estática opcional ao código.
-- Socket.IO: uma biblioteca que permite a comunicação em tempo real entre cliente e servidor por meio de WebSockets. Utilizamos o `socket.io-client` para receber as respostas dos jogadores.
-- Axios: uma biblioteca para fazer requisições HTTP a um servidor. Utilizamos o Axios para se conectar ao backend e realizar a criação e deleção das respostas.
-- Material-UI: uma biblioteca de componentes React que segue as diretrizes de design do Material Design. Utilizamos o Material-UI para ajudar a estilizar e construir a interface do usuário do Auxiliador.
+```bash
+VITE_MQTT_BROKERS="wss://broker.emqx.io:8084/mqtt,wss://broker.hivemq.com:8884/mqtt" npm run build
+```
 
+Limitações conhecidas: brokers públicos não têm garantia de disponibilidade (por isso usamos
+mais de um); a Web Crypto exige `https` ou `localhost` (abrir o dev server pelo IP da rede local
+não funciona — use `npm run build && npm run preview -- --host` com um túnel https, ou teste
+no navegador do computador).
+
+```
+src/
+  game/      eventos, validação e derivação do estado (puro, com testes)
+  sync/      sincronização: MQTT, criptografia, merge do log
+  room/      contexto da sala, casca com navegação, notificações, wake lock
+  screens/   Início, Entrar, Rodada (jogador/moderador), Placar, Jogadores
+  ui/        componentes visuais, toasts e diálogos de confirmação
+```
+
+## Desenvolvimento
+
+Requer Node 20+.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Para jogar localmente sem internet, suba um broker local e aponte o app para ele:
+
+```bash
+node e2e/broker.mjs
+```
+
+```bash
+VITE_MQTT_BROKERS=ws://localhost:3901/mqtt npm run dev
+```
+
+### Testes
+
+```bash
+npm test
+```
+
+Teste ponta a ponta (Playwright, vários "celulares" jogando uma rodada completa, recarregando
+a página e com o servidor reiniciando no meio):
+
+```bash
+npm run e2e
+```
 
 ## Deploy
 
-O Auxiliador para o Jogo Academia pode ser facilmente implantado usando o GitHub Pages. Siga as etapas abaixo para realizar o deploy do projeto:
+```bash
+npm run deploy
+```
 
-1. Certifique-se de ter o Git instalado em sua máquina e uma conta no GitHub.
-2. Faça o clone deste repositório para o seu ambiente local, caso ainda não tenha feito.
-3. Acesse o diretório do projeto no terminal.
-4. Execute o comando `npm run deploy`.
-5. Aguarde até que o processo de build e deploy seja concluído.
-6. Após a conclusão, o Auxiliador será implantado no GitHub Pages e estará disponível no seguinte URL: `https://seu-nome-de-usuario.github.io/nome-do-repositorio`.
-
-Obs: Está disponível no URL: `https://igorcruzf.github.io/academia_boardgame`.
-
-## Repositório do Backend
-
-O código-fonte do backend do Jogo Academia está disponível no seguinte repositório do GitHub: [academia_boardgame_backend](https://github.com/igorcruzf/academia_boardgame_backend). 
+Gera o build em `dist/` e publica no GitHub Pages (branch `gh-pages`). As rotas usam hash
+(`#/sala/ABCD`), então recarregar qualquer tela funciona no GitHub Pages.
