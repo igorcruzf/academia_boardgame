@@ -82,6 +82,10 @@ uma com 5 palavras e suas definições, como no jogo físico:
   o baralho recomeça.
 - A carta é identificada pela posição no arquivo: acrescente cartas novas **no final**.
 - O arquivo é carregado só quando necessário, então pode ter milhares de palavras.
+- O baralho tem **300 cartas (1500 palavras)**: as 50 primeiras são as do jogo físico; as outras 250
+  foram montadas com palavras raras do português (filtradas por frequência de uso), com definições
+  curtas revisadas à mão — parte delas adaptada do [Wikcionário](https://pt.wiktionary.org)
+  (CC BY-SA 4.0). Achou alguma definição errada? É só corrigir no arquivo.
 - `npm test` valida o arquivo: toda carta com 5 palavras, todas com definição, sem repetição e
   dentro dos limites (palavra até 200 caracteres, definição até 600).
 

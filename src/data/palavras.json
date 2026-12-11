@@ -348,5 +348,1755 @@
     {"palavra": "Convinhável", "definicao": "Conveniente; oportuno."},
     {"palavra": "Álacre", "definicao": "Cheio de entusiasmo; jovial."},
     {"palavra": "Misogamia", "definicao": "Horror ao casamento."}
+  ],
+  [
+    {"palavra": "Delambido", "definicao": "Afetado; pretensioso."},
+    {"palavra": "Mesureiro", "definicao": "Cheio de cerimônias; bajulador."},
+    {"palavra": "Doesto", "definicao": "Insulto; injúria."},
+    {"palavra": "Prolixo", "definicao": "Longo demais; cansativo."},
+    {"palavra": "Patarata", "definicao": "Mentira; ostentação."}
+  ],
+  [
+    {"palavra": "Fraldiqueiro", "definicao": "Cão pequeno de colo; homem mulherengo."},
+    {"palavra": "Esgar", "definicao": "Careta; trejeito."},
+    {"palavra": "Incólume", "definicao": "Ileso; intacto."},
+    {"palavra": "Lúgubre", "definicao": "Fúnebre; sombrio."},
+    {"palavra": "Manga-de-alpaca", "definicao": "Funcionário burocrata."}
+  ],
+  [
+    {"palavra": "Adscritício", "definicao": "Dizia-se do colono obrigado a viver e trabalhar em terra determinada."},
+    {"palavra": "Charivari", "definicao": "Barulheira; algazarra."},
+    {"palavra": "Cacofonia", "definicao": "Som desagradável formado pela junção de palavras."},
+    {"palavra": "Borralho", "definicao": "Brasas cobertas de cinza; lareira."},
+    {"palavra": "Ignóbil", "definicao": "Vil; desprezível."}
+  ],
+  [
+    {"palavra": "Albarda", "definicao": "Sela grosseira, de palha, para bestas de carga."},
+    {"palavra": "Beiçola", "definicao": "Lábio grande e grosso."},
+    {"palavra": "Mirífico", "definicao": "Admirável; maravilhoso."},
+    {"palavra": "Alcofa", "definicao": "Cesto flexível de palma ou vime, com alças."},
+    {"palavra": "Mourejar", "definicao": "Trabalhar muito."}
+  ],
+  [
+    {"palavra": "Sublevar", "definicao": "Revoltar; amotinar."},
+    {"palavra": "Indefectível", "definicao": "Que não falha; infalível."},
+    {"palavra": "Cumeeira", "definicao": "Parte mais alta do telhado."},
+    {"palavra": "Enxovia", "definicao": "Cárcere escuro e úmido."},
+    {"palavra": "Letargia", "definicao": "Sono profundo; apatia."}
+  ],
+  [
+    {"palavra": "Citerior", "definicao": "Que está do lado de cá."},
+    {"palavra": "Remoque", "definicao": "Indireta; insinuação maliciosa."},
+    {"palavra": "Baiuca", "definicao": "Taberna pobre; botequim reles."},
+    {"palavra": "Bisbórria", "definicao": "Pessoa sem importância."},
+    {"palavra": "Bogalho", "definicao": "Noz-de-galha; coisa pequena e redonda."}
+  ],
+  [
+    {"palavra": "Gelosia", "definicao": "Grade de ripas em janelas."},
+    {"palavra": "Edaz", "definicao": "Que come muito; voraz."},
+    {"palavra": "Golpelha", "definicao": "Cesto de vime."},
+    {"palavra": "Impingir", "definicao": "Fazer aceitar à força; empurrar."},
+    {"palavra": "Charlatanaria", "definicao": "Impostura; logro."}
+  ],
+  [
+    {"palavra": "Zangarrear", "definicao": "Tocar mal um instrumento."},
+    {"palavra": "Marrafa", "definicao": "Penteado com topete."},
+    {"palavra": "Balbúrdia", "definicao": "Desordem; confusão barulhenta."},
+    {"palavra": "Escrófula", "definicao": "Inflamação dos gânglios do pescoço."},
+    {"palavra": "Matraca", "definicao": "Instrumento de madeira que faz barulho; tagarela."}
+  ],
+  [
+    {"palavra": "Chavelho", "definicao": "Chifre; corno."},
+    {"palavra": "Hibernal", "definicao": "Relativo ao inverno."},
+    {"palavra": "Equidistante", "definicao": "À mesma distância."},
+    {"palavra": "Mofino", "definicao": "Infeliz; mesquinho."},
+    {"palavra": "Absonância", "definicao": "Conjunto de sons desagradáveis ao ouvido."}
+  ],
+  [
+    {"palavra": "Arrocho", "definicao": "Aperto; dificuldade financeira."},
+    {"palavra": "Ancila", "definicao": "Serva; criada."},
+    {"palavra": "Pressuroso", "definicao": "Apressado; diligente."},
+    {"palavra": "Desabusado", "definicao": "Atrevido; sem respeito."},
+    {"palavra": "Inconcusso", "definicao": "Firme; inabalável."}
+  ],
+  [
+    {"palavra": "Brutesco", "definicao": "Ornamento que representa animais ou cenas agrestes."},
+    {"palavra": "Ambílevo", "definicao": "Que não tem habilidade com nenhuma das mãos."},
+    {"palavra": "Sáfaro", "definicao": "Estéril; selvagem."},
+    {"palavra": "Campanudo", "definicao": "Em forma de sino; pomposo."},
+    {"palavra": "Irascível", "definicao": "Que se irrita facilmente."}
+  ],
+  [
+    {"palavra": "Vitualhas", "definicao": "Víveres; mantimentos."},
+    {"palavra": "Inábil", "definicao": "Sem habilidade."},
+    {"palavra": "Regougar", "definicao": "Falar com voz rouca; grunhir."},
+    {"palavra": "Fastígio", "definicao": "Ponto mais alto; auge."},
+    {"palavra": "Capucho", "definicao": "Capuz; frade franciscano de hábito com capuz pontudo."}
+  ],
+  [
+    {"palavra": "Diuturno", "definicao": "Que dura muito; de longa duração."},
+    {"palavra": "Carpideira", "definicao": "Mulher paga para chorar em enterros."},
+    {"palavra": "Exíguo", "definicao": "Pequeno; escasso."},
+    {"palavra": "Chorumela", "definicao": "Ninharia."},
+    {"palavra": "Escaramuça", "definicao": "Briga rápida; pequeno combate."}
+  ],
+  [
+    {"palavra": "Grácil", "definicao": "Delicado; esbelto."},
+    {"palavra": "Tonitruante", "definicao": "Que troveja; estrondoso."},
+    {"palavra": "Fuliginoso", "definicao": "Coberto de fuligem."},
+    {"palavra": "Ponderoso", "definicao": "Pesado; importante."},
+    {"palavra": "Inculcar", "definicao": "Repetir para gravar na mente."}
+  ],
+  [
+    {"palavra": "Embezerrar", "definicao": "Amuar; teimar."},
+    {"palavra": "Lustral", "definicao": "Que purifica."},
+    {"palavra": "Cismar", "definicao": "Pensar insistentemente."},
+    {"palavra": "Jaez", "definicao": "Enfeite de cavalos; espécie, laia."},
+    {"palavra": "Nauta", "definicao": "Navegador; marinheiro."}
+  ],
+  [
+    {"palavra": "Cavilação", "definicao": "Astúcia; sofisma enganador."},
+    {"palavra": "Preclaro", "definicao": "Ilustre."},
+    {"palavra": "Imbele", "definicao": "Fraco; covarde."},
+    {"palavra": "Cogitabundo", "definicao": "Pensativo."},
+    {"palavra": "Alcaguete", "definicao": "Delator; dedo-duro."}
+  ],
+  [
+    {"palavra": "Egrégio", "definicao": "Ilustre; notável."},
+    {"palavra": "Estouvado", "definicao": "Imprudente; desastrado."},
+    {"palavra": "Soez", "definicao": "Reles; vil."},
+    {"palavra": "Conjugicídio", "definicao": "Assassinato do próprio cônjuge."},
+    {"palavra": "Retumbar", "definicao": "Ecoar; ressoar."}
+  ],
+  [
+    {"palavra": "Refrega", "definicao": "Luta; combate."},
+    {"palavra": "Antelóquio", "definicao": "Prefácio; prólogo."},
+    {"palavra": "Bramido", "definicao": "Rugido; urro de feras."},
+    {"palavra": "Recôndito", "definicao": "Escondido; íntimo."},
+    {"palavra": "Truão", "definicao": "Bobo da corte; palhaço."}
+  ],
+  [
+    {"palavra": "Peralvilho", "definicao": "Janota; almofadinha."},
+    {"palavra": "Deíctico", "definicao": "Que mostra ou aponta."},
+    {"palavra": "Ofegar", "definicao": "Respirar com dificuldade."},
+    {"palavra": "Enfatuado", "definicao": "Vaidoso; presunçoso."},
+    {"palavra": "Estroina", "definicao": "Farrista; boêmio; esbanjador."}
+  ],
+  [
+    {"palavra": "Mesquinhez", "definicao": "Avareza; pequenez."},
+    {"palavra": "Deflagrar", "definicao": "Explodir; desencadear."},
+    {"palavra": "Caquético", "definicao": "Muito magro e debilitado."},
+    {"palavra": "Momice", "definicao": "Careta; gesto ridículo."},
+    {"palavra": "Beócio", "definicao": "Ignorante; boçal."}
+  ],
+  [
+    {"palavra": "Palafita", "definicao": "Casa construída sobre estacas na água."},
+    {"palavra": "Fátuo", "definicao": "Presunçoso; tolo."},
+    {"palavra": "Ambages", "definicao": "Rodeios; circunlóquios."},
+    {"palavra": "Macilento", "definicao": "Magro e pálido."},
+    {"palavra": "Arroubo", "definicao": "Êxtase; entusiasmo."}
+  ],
+  [
+    {"palavra": "Reproche", "definicao": "Censura; repreensão."},
+    {"palavra": "Madraço", "definicao": "Preguiçoso; vadio."},
+    {"palavra": "Galhofa", "definicao": "Zombaria."},
+    {"palavra": "Pilhéria", "definicao": "Piada; gracejo."},
+    {"palavra": "Magarefe", "definicao": "Quem mata e esfola reses no matadouro."}
+  ],
+  [
+    {"palavra": "Irrisório", "definicao": "Insignificante."},
+    {"palavra": "Fadista", "definicao": "Cantor de fado; vadio."},
+    {"palavra": "Trefe", "definicao": "Astuto; enganador."},
+    {"palavra": "Valdevinos", "definicao": "Vadio; estroina."},
+    {"palavra": "Hebdomadário", "definicao": "Semanal; jornal semanal."}
+  ],
+  [
+    {"palavra": "Taful", "definicao": "Janota; jogador."},
+    {"palavra": "Incoercível", "definicao": "Que não se pode conter."},
+    {"palavra": "Picuinha", "definicao": "Implicância; provocação."},
+    {"palavra": "Prestidigitador", "definicao": "Mágico que faz truques com as mãos."},
+    {"palavra": "Buril", "definicao": "Instrumento de aço para gravar em metal."}
+  ],
+  [
+    {"palavra": "Badalhoco", "definicao": "Sujo; porcalhão."},
+    {"palavra": "Malquerença", "definicao": "Inimizade; aversão."},
+    {"palavra": "Miçanga", "definicao": "Contas de vidro miúdas."},
+    {"palavra": "Meirinho", "definicao": "Antigo oficial de justiça."},
+    {"palavra": "Urdidura", "definicao": "Trama; conspiração."}
+  ],
+  [
+    {"palavra": "Bafejar", "definicao": "Soprar de leve; favorecer."},
+    {"palavra": "Vaticínio", "definicao": "Profecia."},
+    {"palavra": "Repimpar", "definicao": "Sentar-se à vontade; empanturrar-se."},
+    {"palavra": "Saracotear", "definicao": "Rebolar; andar de um lado para outro."},
+    {"palavra": "Maravalha", "definicao": "Lascas de madeira; coisa miúda."}
+  ],
+  [
+    {"palavra": "Abalroar", "definicao": "Chocar-se de lado com outra embarcação ou veículo."},
+    {"palavra": "Absconso", "definicao": "Escondido; oculto."},
+    {"palavra": "Coqueluche", "definicao": "Tosse convulsa; pessoa da moda."},
+    {"palavra": "Anônfalo", "definicao": "Sem umbigo (dizia-se de Adão e Eva)."},
+    {"palavra": "Tortuoso", "definicao": "Cheio de voltas."}
+  ],
+  [
+    {"palavra": "Cabisbaixo", "definicao": "De cabeça baixa; abatido."},
+    {"palavra": "Escabroso", "definicao": "Áspero; difícil; indecente."},
+    {"palavra": "Equânime", "definicao": "Imparcial; sereno."},
+    {"palavra": "Nímio", "definicao": "Excessivo."},
+    {"palavra": "Morigerado", "definicao": "De bons costumes."}
+  ],
+  [
+    {"palavra": "Diletante", "definicao": "Quem se dedica a algo por prazer, sem ser profissional."},
+    {"palavra": "Brocardo", "definicao": "Axioma jurídico; máxima."},
+    {"palavra": "Néscio", "definicao": "Ignorante; tolo."},
+    {"palavra": "Beberagem", "definicao": "Bebida de mau gosto; mistura medicinal."},
+    {"palavra": "Nefando", "definicao": "Abominável."}
+  ],
+  [
+    {"palavra": "Caudilho", "definicao": "Chefe militar; líder político autoritário."},
+    {"palavra": "Batucar", "definicao": "Bater repetidamente; tocar batuque."},
+    {"palavra": "Fruste", "definicao": "Gasto pelo uso; pouco nítido."},
+    {"palavra": "Refestelar", "definicao": "Estender-se confortavelmente."},
+    {"palavra": "Arrimo", "definicao": "Apoio; amparo."}
+  ],
+  [
+    {"palavra": "Agrura", "definicao": "Amargura; dificuldade."},
+    {"palavra": "Circunlóquio", "definicao": "Rodeio de palavras."},
+    {"palavra": "Adjutório", "definicao": "Ajuda; auxílio."},
+    {"palavra": "Tibungo", "definicao": "Mergulho; salto na água."},
+    {"palavra": "Entrudo", "definicao": "Carnaval antigo, com brincadeiras grosseiras."}
+  ],
+  [
+    {"palavra": "Descambar", "definicao": "Cair; degenerar."},
+    {"palavra": "Consueto", "definicao": "Habitual; costumeiro."},
+    {"palavra": "Infenso", "definicao": "Contrário; hostil."},
+    {"palavra": "Amofinado", "definicao": "Aborrecido; aflito."},
+    {"palavra": "Combalido", "definicao": "Enfraquecido; abatido."}
+  ],
+  [
+    {"palavra": "Socarrão", "definicao": "Astuto; dissimulado."},
+    {"palavra": "Lânguido", "definicao": "Fraco; abatido; sensual."},
+    {"palavra": "Obtuso", "definicao": "Sem ponta; de pouca inteligência."},
+    {"palavra": "Calabre", "definicao": "Corda grossa de piaçaba."},
+    {"palavra": "Jeremiada", "definicao": "Lamentação; queixa insistente."}
+  ],
+  [
+    {"palavra": "Nosocômio", "definicao": "Hospital."},
+    {"palavra": "Apaniguar", "definicao": "Proteger; sustentar."},
+    {"palavra": "Burel", "definicao": "Tecido grosseiro de lã; hábito de frade."},
+    {"palavra": "Molesto", "definicao": "Incômodo; penoso."},
+    {"palavra": "Rocim", "definicao": "Cavalo fraco e magro."}
+  ],
+  [
+    {"palavra": "Esquálido", "definicao": "Sujo; desalinhado; muito magro."},
+    {"palavra": "Papalvo", "definicao": "Tolo; simplório."},
+    {"palavra": "Estólido", "definicao": "Estúpido; tolo."},
+    {"palavra": "Invectiva", "definicao": "Ataque verbal violento."},
+    {"palavra": "Desabrido", "definicao": "Áspero; grosseiro; violento."}
+  ],
+  [
+    {"palavra": "Piparote", "definicao": "Peteleco."},
+    {"palavra": "Derriço", "definicao": "Namoro; galanteio."},
+    {"palavra": "Acalcanhar", "definicao": "Pisar com o calcanhar; entortar o calçado."},
+    {"palavra": "Boeta", "definicao": "Caixinha para guardar dinheiro; cofre."},
+    {"palavra": "Aiveca", "definicao": "Peça do arado que revolve a terra."}
+  ],
+  [
+    {"palavra": "Tartamudo", "definicao": "Gago."},
+    {"palavra": "Alarve", "definicao": "Glutão; grosseiro."},
+    {"palavra": "Apear", "definicao": "Descer do cavalo."},
+    {"palavra": "Busílis", "definicao": "O ponto difícil de uma questão."},
+    {"palavra": "Retórico", "definicao": "Eloquente; empolado."}
+  ],
+  [
+    {"palavra": "Carunchoso", "definicao": "Roído por insetos (madeira, grãos)."},
+    {"palavra": "Potoca", "definicao": "Mentira."},
+    {"palavra": "Contraparente", "definicao": "Parente remoto."},
+    {"palavra": "Narceja", "definicao": "Ave pernalta de bico longo."},
+    {"palavra": "Caliça", "definicao": "Pó ou pedaços de argamassa de paredes."}
+  ],
+  [
+    {"palavra": "Bazófia", "definicao": "Vaidade; fanfarronice."},
+    {"palavra": "Esbaforido", "definicao": "Ofegante; apressado."},
+    {"palavra": "Finório", "definicao": "Esperto; espertalhão."},
+    {"palavra": "Azorrague", "definicao": "Chicote de várias correias."},
+    {"palavra": "Gentalha", "definicao": "Gente ordinária."}
+  ],
+  [
+    {"palavra": "Taifa", "definicao": "Tripulação de cozinha e serviço de um navio."},
+    {"palavra": "Acicatar", "definicao": "Incentivar; estimular."},
+    {"palavra": "Insipiente", "definicao": "Ignorante."},
+    {"palavra": "Cenotáfio", "definicao": "Túmulo vazio em homenagem a alguém sepultado em outro lugar."},
+    {"palavra": "Conúbio", "definicao": "Casamento; união."}
+  ],
+  [
+    {"palavra": "Sevícia", "definicao": "Maus-tratos; crueldade."},
+    {"palavra": "Caritó", "definicao": "Nicho na parede; ficar solteirona."},
+    {"palavra": "Bonachão", "definicao": "Bondoso e ingênuo; de bom gênio."},
+    {"palavra": "Protervo", "definicao": "Insolente; atrevido."},
+    {"palavra": "Pecúlio", "definicao": "Dinheiro economizado."}
+  ],
+  [
+    {"palavra": "Empanzinar", "definicao": "Encher-se de comida."},
+    {"palavra": "Espandongado", "definicao": "Desalinhado; desarrumado."},
+    {"palavra": "Espalhafato", "definicao": "Barulho; exibição exagerada."},
+    {"palavra": "Estultice", "definicao": "Tolice; estupidez."},
+    {"palavra": "Quelônio", "definicao": "Tartaruga ou cágado."}
+  ],
+  [
+    {"palavra": "Tantã", "definicao": "Maluco; tambor africano."},
+    {"palavra": "Basófia", "definicao": "Vaidade; presunção."},
+    {"palavra": "Onagro", "definicao": "Jumento selvagem."},
+    {"palavra": "Descalabro", "definicao": "Desastre; ruína."},
+    {"palavra": "Escarninho", "definicao": "Zombeteiro."}
+  ],
+  [
+    {"palavra": "Crestar", "definicao": "Queimar de leve; tostar."},
+    {"palavra": "Empáfia", "definicao": "Orgulho vazio; arrogância."},
+    {"palavra": "Apodo", "definicao": "Apelido zombeteiro; alcunha ofensiva."},
+    {"palavra": "Bafio", "definicao": "Cheiro de mofo; ar parado."},
+    {"palavra": "Farrusco", "definicao": "Sujo de carvão."}
+  ],
+  [
+    {"palavra": "Patusco", "definicao": "Engraçado; brincalhão."},
+    {"palavra": "Exprobrar", "definicao": "Censurar; repreender."},
+    {"palavra": "Muxoxo", "definicao": "Estalo de língua em sinal de desdém."},
+    {"palavra": "Rosnar", "definicao": "Resmungar entre dentes."},
+    {"palavra": "Arcano", "definicao": "Segredo; mistério."}
+  ],
+  [
+    {"palavra": "Zambeta", "definicao": "De pernas tortas."},
+    {"palavra": "Modinheiro", "definicao": "Quem canta modinhas."},
+    {"palavra": "Adamascado", "definicao": "Tecido com desenhos como os do damasco."},
+    {"palavra": "Guaiaca", "definicao": "Cinto largo com bolsos."},
+    {"palavra": "Alcandorar", "definicao": "Elevar ao alto."}
+  ],
+  [
+    {"palavra": "Conchavo", "definicao": "Acordo secreto; conluio."},
+    {"palavra": "Sovina", "definicao": "Avarento."},
+    {"palavra": "Embeiçado", "definicao": "Apaixonado."},
+    {"palavra": "Antífrase", "definicao": "Uso de uma palavra em sentido oposto ao seu, por ironia."},
+    {"palavra": "Desenxabido", "definicao": "Sem graça; insípido."}
+  ],
+  [
+    {"palavra": "Antanho", "definicao": "Antigamente; em tempos passados."},
+    {"palavra": "Atufar", "definicao": "Encher; afundar."},
+    {"palavra": "Guapo", "definicao": "Valente; bonito."},
+    {"palavra": "Exorável", "definicao": "Que se deixa comover por pedidos."},
+    {"palavra": "Amavio", "definicao": "Filtro amoroso; encanto."}
+  ],
+  [
+    {"palavra": "Inane", "definicao": "Vazio; inútil."},
+    {"palavra": "Coturno", "definicao": "Bota de cano alto; calçado dos atores trágicos."},
+    {"palavra": "Capelo", "definicao": "Capuz de frade; barrete de doutor."},
+    {"palavra": "Canhestro", "definicao": "Desajeitado."},
+    {"palavra": "Fremente", "definicao": "Agitado; vibrante."}
+  ],
+  [
+    {"palavra": "Murzelo", "definicao": "Cavalo de pelo preto."},
+    {"palavra": "Lazeira", "definicao": "Miséria; fome."},
+    {"palavra": "Alvissareiro", "definicao": "Quem traz boas notícias."},
+    {"palavra": "Pusilânime", "definicao": "Covarde."},
+    {"palavra": "Circunspecto", "definicao": "Prudente; sério; reservado."}
+  ],
+  [
+    {"palavra": "Inefável", "definicao": "Que não se pode descrever em palavras."},
+    {"palavra": "Regalório", "definicao": "Banquete; folia."},
+    {"palavra": "Alveitar", "definicao": "Quem trata doenças de animais sem ser veterinário formado."},
+    {"palavra": "Lábil", "definicao": "Instável; escorregadio."},
+    {"palavra": "Abespinhado", "definicao": "Que se irrita facilmente; irritadiço."}
+  ],
+  [
+    {"palavra": "Fornido", "definicao": "Robusto; bem abastecido."},
+    {"palavra": "Mondar", "definicao": "Arrancar ervas daninhas; limpar."},
+    {"palavra": "Ocaso", "definicao": "Pôr do sol; decadência."},
+    {"palavra": "Homizio", "definicao": "Esconderijo de fugitivo."},
+    {"palavra": "Escafeder", "definicao": "Fugir às pressas."}
+  ],
+  [
+    {"palavra": "Rapagão", "definicao": "Rapaz forte e bonito."},
+    {"palavra": "Enfarpelar", "definicao": "Vestir com roupa nova."},
+    {"palavra": "Argênteo", "definicao": "Prateado; de prata."},
+    {"palavra": "Coadunado", "definicao": "Reunido; harmonizado."},
+    {"palavra": "Dormideira", "definicao": "Planta cujas folhas se fecham ao toque."}
+  ],
+  [
+    {"palavra": "Espavento", "definicao": "Susto; ostentação."},
+    {"palavra": "Pamonha", "definicao": "Pessoa mole e preguiçosa."},
+    {"palavra": "Camoeca", "definicao": "Bebedeira; sono pesado."},
+    {"palavra": "Alfenim", "definicao": "Massa de açúcar muito alva; pessoa melindrosa."},
+    {"palavra": "Rabiça", "definicao": "Cabo do arado."}
+  ],
+  [
+    {"palavra": "Rodilha", "definicao": "Pano enrolado para carregar peso na cabeça."},
+    {"palavra": "Cataplasma", "definicao": "Papa medicinal aplicada sobre a pele."},
+    {"palavra": "Aríete", "definicao": "Antiga máquina de guerra para derrubar portas e muralhas."},
+    {"palavra": "Hirsuto", "definicao": "Cabeludo; eriçado."},
+    {"palavra": "Arrátel", "definicao": "Antiga medida de peso de cerca de meio quilo."}
+  ],
+  [
+    {"palavra": "Pechisbeque", "definicao": "Metal que imita o ouro; coisa falsa."},
+    {"palavra": "Gabinardo", "definicao": "Capote de mangas e capuz."},
+    {"palavra": "Dédalo", "definicao": "Labirinto; confusão."},
+    {"palavra": "Ablução", "definicao": "Lavagem do corpo ou de parte dele, especialmente como rito."},
+    {"palavra": "Antepasto", "definicao": "Entrada antes da refeição principal."}
+  ],
+  [
+    {"palavra": "Abiogênese", "definicao": "Suposta geração espontânea da vida."},
+    {"palavra": "Rompante", "definicao": "Arrogante; ímpeto."},
+    {"palavra": "Locupletar", "definicao": "Enriquecer."},
+    {"palavra": "Ababelar", "definicao": "Tornar confuso, desordenado; embaralhar."},
+    {"palavra": "Avito", "definicao": "Herdado dos avós; ancestral."}
+  ],
+  [
+    {"palavra": "Talante", "definicao": "Vontade; arbítrio."},
+    {"palavra": "Azêmola", "definicao": "Besta de carga; pessoa estúpida."},
+    {"palavra": "Zabumba", "definicao": "Bombo; tambor grande."},
+    {"palavra": "Lindeiro", "definicao": "Vizinho; que faz divisa."},
+    {"palavra": "Mandingueiro", "definicao": "Feiticeiro."}
+  ],
+  [
+    {"palavra": "Comensal", "definicao": "Quem come à mesa com outro."},
+    {"palavra": "Rapace", "definicao": "Que rouba; ganancioso."},
+    {"palavra": "Babugem", "definicao": "Espuma; baba; restos de comida."},
+    {"palavra": "Taramela", "definicao": "Tranca de madeira; língua de quem fala muito."},
+    {"palavra": "Deslindar", "definicao": "Esclarecer; desvendar."}
+  ],
+  [
+    {"palavra": "Rofo", "definicao": "Rugoso; áspero."},
+    {"palavra": "Anfractuoso", "definicao": "Cheio de reentrâncias e saliências; sinuoso."},
+    {"palavra": "Alquebrado", "definicao": "Curvado; enfraquecido pela idade."},
+    {"palavra": "Desaforo", "definicao": "Insolência; atrevimento."},
+    {"palavra": "Zéfiro", "definicao": "Vento suave."}
+  ],
+  [
+    {"palavra": "Ciografia", "definicao": "Arte de saber as horas pela sombra do sol ou da lua."},
+    {"palavra": "Supimpa", "definicao": "Ótimo; excelente."},
+    {"palavra": "Balaústre", "definicao": "Pequena coluna de grade ou corrimão."},
+    {"palavra": "Abrolho", "definicao": "Espinho; dificuldade, contrariedade."},
+    {"palavra": "Áfono", "definicao": "Sem voz."}
+  ],
+  [
+    {"palavra": "Alcândora", "definicao": "Poleiro de aves de caça."},
+    {"palavra": "Liteira", "definicao": "Cadeira coberta carregada por pessoas ou animais."},
+    {"palavra": "Delonga", "definicao": "Demora."},
+    {"palavra": "Besuntar", "definicao": "Sujar com gordura; untar."},
+    {"palavra": "Lufada", "definicao": "Rajada de vento."}
+  ],
+  [
+    {"palavra": "Enlear", "definicao": "Enredar; embaraçar."},
+    {"palavra": "Folguedo", "definicao": "Brincadeira; festa popular."},
+    {"palavra": "Fidalguete", "definicao": "Fidalgo de pouca importância."},
+    {"palavra": "Toleima", "definicao": "Tolice."},
+    {"palavra": "Jacente", "definicao": "Que jaz; deitado."}
+  ],
+  [
+    {"palavra": "Marialva", "definicao": "Cavaleiro elegante; conquistador."},
+    {"palavra": "Liliputiano", "definicao": "Muito pequeno."},
+    {"palavra": "Malefício", "definicao": "Dano; feitiço."},
+    {"palavra": "Almanjarra", "definicao": "Peça de pau a que se atrela o animal para mover a nora; objeto grande e desajeitado."},
+    {"palavra": "Tramontana", "definicao": "Estrela polar; rumo."}
+  ],
+  [
+    {"palavra": "Plangente", "definicao": "Choroso; lamentoso."},
+    {"palavra": "Mavioso", "definicao": "Suave; terno; harmonioso."},
+    {"palavra": "Pedante", "definicao": "Que se exibe com saber afetado."},
+    {"palavra": "Dipsomania", "definicao": "Vontade incontrolável de beber álcool."},
+    {"palavra": "Indolente", "definicao": "Preguiçoso."}
+  ],
+  [
+    {"palavra": "Cartapácio", "definicao": "Livro grande e velho."},
+    {"palavra": "Zimbório", "definicao": "Cúpula."},
+    {"palavra": "Moquear", "definicao": "Assar sobre grelha de varas; defumar."},
+    {"palavra": "Esfuziante", "definicao": "Alegre; radiante."},
+    {"palavra": "Imbuído", "definicao": "Impregnado; convencido."}
+  ],
+  [
+    {"palavra": "Destemperado", "definicao": "Sem medida; descontrolado."},
+    {"palavra": "Gaiato", "definicao": "Brincalhão."},
+    {"palavra": "Ornejar", "definicao": "Zurrar (o burro)."},
+    {"palavra": "Acambetado", "definicao": "Que tem as pernas tortas."},
+    {"palavra": "Trololó", "definicao": "Conversa fiada; música ligeira."}
+  ],
+  [
+    {"palavra": "Depauperado", "definicao": "Empobrecido; enfraquecido."},
+    {"palavra": "Obscurantismo", "definicao": "Oposição ao progresso e ao conhecimento."},
+    {"palavra": "Bilro", "definicao": "Peça de madeira usada para fazer renda."},
+    {"palavra": "Alijar", "definicao": "Lançar fora a carga; livrar-se de algo."},
+    {"palavra": "Bodum", "definicao": "Cheiro forte de animal; mau cheiro do corpo."}
+  ],
+  [
+    {"palavra": "Grosa", "definicao": "Doze dúzias; lima de dentes largos."},
+    {"palavra": "Imiscuir", "definicao": "Intrometer-se."},
+    {"palavra": "Fuzuê", "definicao": "Confusão; festa barulhenta."},
+    {"palavra": "Repolhudo", "definicao": "Gordo; bochechudo."},
+    {"palavra": "Capitoso", "definicao": "Que sobe à cabeça (vinho); inebriante."}
+  ],
+  [
+    {"palavra": "Calistenia", "definicao": "Ginástica para dar força e beleza ao corpo."},
+    {"palavra": "Belfo", "definicao": "Que tem o lábio inferior saliente."},
+    {"palavra": "Caçanje", "definicao": "Português mal falado ou mal escrito."},
+    {"palavra": "Nonada", "definicao": "Ninharia; coisa sem importância."},
+    {"palavra": "Baldear", "definicao": "Transferir carga de um veículo a outro."}
+  ],
+  [
+    {"palavra": "Atilado", "definicao": "Esperto; sagaz."},
+    {"palavra": "Pascácio", "definicao": "Tolo; simplório."},
+    {"palavra": "Lívido", "definicao": "Pálido; arroxeado."},
+    {"palavra": "Medrar", "definicao": "Crescer; prosperar."},
+    {"palavra": "Tirocínio", "definicao": "Aprendizado; prática."}
+  ],
+  [
+    {"palavra": "Desalinho", "definicao": "Desarrumação; desleixo."},
+    {"palavra": "Parlapatão", "definicao": "Mentiroso; fanfarrão."},
+    {"palavra": "Quezília", "definicao": "Implicância; antipatia."},
+    {"palavra": "Fuinha", "definicao": "Pessoa magra e mesquinha."},
+    {"palavra": "Labéu", "definicao": "Mancha na reputação; desonra."}
+  ],
+  [
+    {"palavra": "Balhar", "definicao": "Dançar."},
+    {"palavra": "Arrostar", "definicao": "Enfrentar; encarar com coragem."},
+    {"palavra": "Bonança", "definicao": "Tempo bom no mar; sossego."},
+    {"palavra": "Gorra", "definicao": "Boné; touca."},
+    {"palavra": "Desídia", "definicao": "Preguiça; negligência."}
+  ],
+  [
+    {"palavra": "Perquirir", "definicao": "Investigar minuciosamente."},
+    {"palavra": "Alabarda", "definicao": "Arma antiga de haste longa com ponta de lança e lâmina de machado."},
+    {"palavra": "Estentóreo", "definicao": "Muito forte (voz)."},
+    {"palavra": "Ulular", "definicao": "Uivar."},
+    {"palavra": "Filante", "definicao": "Aproveitador; quem vive à custa dos outros."}
+  ],
+  [
+    {"palavra": "Lôbrego", "definicao": "Escuro; sombrio."},
+    {"palavra": "Nesga", "definicao": "Pequeno pedaço de tecido ou de terreno."},
+    {"palavra": "Esmaecer", "definicao": "Perder a cor; desbotar."},
+    {"palavra": "Soturno", "definicao": "Sombrio; triste."},
+    {"palavra": "Manquitó", "definicao": "Manco."}
+  ],
+  [
+    {"palavra": "Prebenda", "definicao": "Emprego rendoso e de pouco trabalho."},
+    {"palavra": "Conspícuo", "definicao": "Ilustre; notável."},
+    {"palavra": "Entojo", "definicao": "Nojo; repugnância."},
+    {"palavra": "Cilício", "definicao": "Cinto áspero usado como penitência."},
+    {"palavra": "Olência", "definicao": "Perfume; fragrância."}
+  ],
+  [
+    {"palavra": "Pitança", "definicao": "Ração de comida; pouca coisa."},
+    {"palavra": "Comezaina", "definicao": "Refeição farta; patuscada."},
+    {"palavra": "Cafundó", "definicao": "Lugar muito distante e de difícil acesso."},
+    {"palavra": "Carraspana", "definicao": "Bebedeira."},
+    {"palavra": "Rastaquera", "definicao": "Novo-rico exibido."}
+  ],
+  [
+    {"palavra": "Tredo", "definicao": "Traidor; falso."},
+    {"palavra": "Cróton", "definicao": "Arbusto de folhas coloridas."},
+    {"palavra": "Malamanhado", "definicao": "Malvestido; desajeitado."},
+    {"palavra": "Esguelha", "definicao": "De lado; obliquamente."},
+    {"palavra": "Gazua", "definicao": "Ferro para abrir fechaduras; chave falsa."}
+  ],
+  [
+    {"palavra": "Maneta", "definicao": "Que não tem uma das mãos."},
+    {"palavra": "Abegoaria", "definicao": "Lugar onde se guardam os animais e os utensílios da lavoura."},
+    {"palavra": "Tremelique", "definicao": "Tremor."},
+    {"palavra": "Barbaças", "definicao": "Homem de barba grande."},
+    {"palavra": "Apojatura", "definicao": "Nota musical breve que precede a principal."}
+  ],
+  [
+    {"palavra": "Chuça", "definicao": "Pau com ponta de ferro."},
+    {"palavra": "Amaneirado", "definicao": "Que não é natural; afetado."},
+    {"palavra": "Dobrez", "definicao": "Falsidade; fingimento."},
+    {"palavra": "Acrimônia", "definicao": "Aspereza; azedume no trato."},
+    {"palavra": "Desvairado", "definicao": "Alucinado; louco."}
+  ],
+  [
+    {"palavra": "Pugnaz", "definicao": "Briguento; combativo."},
+    {"palavra": "Plúmbeo", "definicao": "De chumbo; pesado; cinzento."},
+    {"palavra": "Banazola", "definicao": "Pessoa sem energia; molenga."},
+    {"palavra": "Capindó", "definicao": "Capa curta usada por mulheres."},
+    {"palavra": "Espadaúdo", "definicao": "De ombros largos."}
+  ],
+  [
+    {"palavra": "Patavina", "definicao": "Coisa nenhuma; nada."},
+    {"palavra": "Assetear", "definicao": "Ferir ou matar com seta."},
+    {"palavra": "Zaranza", "definicao": "Atrapalhado; aturdido."},
+    {"palavra": "Ribombar", "definicao": "Estrondear."},
+    {"palavra": "Chinfrim", "definicao": "Ordinário; sem valor."}
+  ],
+  [
+    {"palavra": "Truanesco", "definicao": "Próprio de truão; palhaçal."},
+    {"palavra": "Silente", "definicao": "Calado; sem ruído."},
+    {"palavra": "Bifronte", "definicao": "Que tem duas caras."},
+    {"palavra": "Desaire", "definicao": "Deselegância; vexame."},
+    {"palavra": "Fumarento", "definicao": "Que solta fumaça."}
+  ],
+  [
+    {"palavra": "Esturdio", "definicao": "Estouvado; leviano."},
+    {"palavra": "Almarear", "definicao": "Ficar estonteado; enjoar como no mar."},
+    {"palavra": "Irisado", "definicao": "Com as cores do arco-íris."},
+    {"palavra": "Embirrento", "definicao": "Teimoso; implicante."},
+    {"palavra": "Colofão", "definicao": "Nota no fim de um livro com dados da impressão."}
+  ],
+  [
+    {"palavra": "Abjurar", "definicao": "Renunciar publicamente a uma crença."},
+    {"palavra": "Rengo", "definicao": "Manco."},
+    {"palavra": "Jactância", "definicao": "Vaidade; ostentação."},
+    {"palavra": "Alcantil", "definicao": "Rocha escarpada; cume."},
+    {"palavra": "Esgalgado", "definicao": "Magro e alto."}
+  ],
+  [
+    {"palavra": "Trebelho", "definicao": "Peça de jogo; brinquedo."},
+    {"palavra": "Valhacouto", "definicao": "Esconderijo; refúgio."},
+    {"palavra": "Boquejar", "definicao": "Falar mal de alguém."},
+    {"palavra": "Salamaleque", "definicao": "Cumprimento exagerado."},
+    {"palavra": "Embasbacar", "definicao": "Ficar pasmado."}
+  ],
+  [
+    {"palavra": "Tiorba", "definicao": "Instrumento de cordas antigo, parecido com o alaúde."},
+    {"palavra": "Baldão", "definicao": "Insulto; afronta."},
+    {"palavra": "Emaciado", "definicao": "Muito magro; definhado."},
+    {"palavra": "Bruaá", "definicao": "Ruído confuso de muitas vozes."},
+    {"palavra": "Trumbicar", "definicao": "Dar-se mal; fracassar."}
+  ],
+  [
+    {"palavra": "Ebúrneo", "definicao": "De marfim; branco como marfim."},
+    {"palavra": "Calafetar", "definicao": "Vedar frestas com estopa ou massa."},
+    {"palavra": "Mazela", "definicao": "Ferida; defeito."},
+    {"palavra": "Eiró", "definicao": "Enguia pequena."},
+    {"palavra": "Mesóclise", "definicao": "Pronome no meio do verbo, como em dar-lhe-ei."}
+  ],
+  [
+    {"palavra": "Ofídico", "definicao": "Relativo às cobras."},
+    {"palavra": "Chalaça", "definicao": "Piada grosseira; zombaria."},
+    {"palavra": "Pacóvio", "definicao": "Tolo; ingênuo."},
+    {"palavra": "Defenestrar", "definicao": "Atirar pela janela; expulsar de um cargo."},
+    {"palavra": "Réprobo", "definicao": "Condenado; malvado."}
+  ],
+  [
+    {"palavra": "Patativa", "definicao": "Pássaro canoro; pessoa que fala muito."},
+    {"palavra": "Almenara", "definicao": "Facho aceso nas torres para fazer sinais."},
+    {"palavra": "Outiva", "definicao": "Por ouvir dizer, sem ter visto."},
+    {"palavra": "Ganapo", "definicao": "Garoto de rua."},
+    {"palavra": "Lampeiro", "definicao": "Apressado; atrevido."}
+  ],
+  [
+    {"palavra": "Heteróclito", "definicao": "Fora das regras; esquisito."},
+    {"palavra": "Pernóstico", "definicao": "Pedante; presunçoso."},
+    {"palavra": "Pexote", "definicao": "Jogador inexperiente; novato."},
+    {"palavra": "Cacarejo", "definicao": "Cantar da galinha; tagarelice."},
+    {"palavra": "Maçaroca", "definicao": "Espiga de milho; fios enrolados no fuso."}
+  ],
+  [
+    {"palavra": "Vadear", "definicao": "Atravessar a pé um rio."},
+    {"palavra": "Sátrapa", "definicao": "Governador despótico."},
+    {"palavra": "Ignaro", "definicao": "Ignorante."},
+    {"palavra": "Pletora", "definicao": "Excesso; abundância."},
+    {"palavra": "Ramerrão", "definicao": "Rotina monótona."}
+  ],
+  [
+    {"palavra": "Cocheira", "definicao": "Lugar onde se guardam carruagens e cavalos."},
+    {"palavra": "Brônzeo", "definicao": "Feito de liga de cobre e estanho; duro como esse metal."},
+    {"palavra": "Penacho", "definicao": "Tufo de penas; ostentação."},
+    {"palavra": "Rubicundo", "definicao": "Avermelhado; corado."},
+    {"palavra": "Histrião", "definicao": "Palhaço; comediante vulgar."}
+  ],
+  [
+    {"palavra": "Quizila", "definicao": "Antipatia; briga."},
+    {"palavra": "Almude", "definicao": "Antiga medida de capacidade para líquidos."},
+    {"palavra": "Espevitado", "definicao": "Atrevido; vivo."},
+    {"palavra": "Sequaz", "definicao": "Seguidor; partidário."},
+    {"palavra": "Jungir", "definicao": "Unir com canga; ligar."}
+  ],
+  [
+    {"palavra": "Homiziado", "definicao": "Escondido da justiça."},
+    {"palavra": "Ensimesmado", "definicao": "Fechado em si mesmo; pensativo."},
+    {"palavra": "Pinote", "definicao": "Salto; pulo."},
+    {"palavra": "Adarve", "definicao": "Caminho estreito no alto da muralha de uma fortaleza."},
+    {"palavra": "Tabefe", "definicao": "Bofetada."}
+  ],
+  [
+    {"palavra": "Mixórdia", "definicao": "Mistura confusa."},
+    {"palavra": "Remansoso", "definicao": "Tranquilo; sossegado."},
+    {"palavra": "Acólito", "definicao": "Ajudante do sacerdote; seguidor fiel."},
+    {"palavra": "Desfastio", "definicao": "Apetite; bom humor."},
+    {"palavra": "Pábulo", "definicao": "Alimento; pretexto."}
+  ],
+  [
+    {"palavra": "Sôfrego", "definicao": "Ávido; impaciente."},
+    {"palavra": "Leréia", "definicao": "Conversa fiada."},
+    {"palavra": "Adminículo", "definicao": "Ajuda; elemento que reforça uma prova."},
+    {"palavra": "Cantochão", "definicao": "Canto litúrgico de uma só voz."},
+    {"palavra": "Acaçapar", "definicao": "Esconder; agachar."}
+  ],
+  [
+    {"palavra": "Sandeu", "definicao": "Tolo; idiota."},
+    {"palavra": "Calhamaço", "definicao": "Livro grande e volumoso."},
+    {"palavra": "Remela", "definicao": "Secreção que se acumula nos olhos."},
+    {"palavra": "Ferrabrás", "definicao": "Valentão; fanfarrão."},
+    {"palavra": "Populacho", "definicao": "Ralé; povo miúdo."}
+  ],
+  [
+    {"palavra": "Pardieiro", "definicao": "Casa velha em ruínas."},
+    {"palavra": "Zarolho", "definicao": "Vesgo; que tem um olho só."},
+    {"palavra": "Desengonçado", "definicao": "Desajeitado."},
+    {"palavra": "Estrupício", "definicao": "Confusão; coisa esquisita."},
+    {"palavra": "Latíbulo", "definicao": "Esconderijo."}
+  ],
+  [
+    {"palavra": "Facúndia", "definicao": "Facilidade de falar; eloquência."},
+    {"palavra": "Arlequinada", "definicao": "Palhaçada; bufonaria."},
+    {"palavra": "Usura", "definicao": "Juros excessivos; agiotagem."},
+    {"palavra": "Estremunhado", "definicao": "Acordado de repente, ainda tonto de sono."},
+    {"palavra": "Hagiografia", "definicao": "Biografia de santos."}
+  ],
+  [
+    {"palavra": "Cogulo", "definicao": "O que excede as bordas da medida (de cereais)."},
+    {"palavra": "Abegão", "definicao": "Feitor de herdade; quem cuida dos animais e utensílios da lavoura."},
+    {"palavra": "Cainho", "definicao": "Avarento; mesquinho."},
+    {"palavra": "Chasco", "definicao": "Zombaria; caçoada."},
+    {"palavra": "Anquinhas", "definicao": "Armação usada sob a saia para alargar os quadris."}
+  ],
+  [
+    {"palavra": "Cloaca", "definicao": "Fossa; lugar imundo."},
+    {"palavra": "Tamanco", "definicao": "Calçado de sola de madeira."},
+    {"palavra": "Armígero", "definicao": "Que traz armas; homem armado."},
+    {"palavra": "Atavio", "definicao": "Enfeite; adorno."},
+    {"palavra": "Animeiro", "definicao": "Quem pedia esmola para as almas do Purgatório."}
+  ],
+  [
+    {"palavra": "Diatribe", "definicao": "Crítica violenta; discurso injurioso."},
+    {"palavra": "Ricaço", "definicao": "Muito rico."},
+    {"palavra": "Corisco", "definicao": "Faísca elétrica; raio sem trovão."},
+    {"palavra": "Perrengue", "definicao": "Dificuldade; aperto."},
+    {"palavra": "Infando", "definicao": "Abominável; nefando."}
+  ],
+  [
+    {"palavra": "Perempto", "definicao": "Extinto; caduco."},
+    {"palavra": "Resmungão", "definicao": "Que reclama baixinho."},
+    {"palavra": "Blandícia", "definicao": "Carinho; meiguice; lisonja."},
+    {"palavra": "Sicário", "definicao": "Assassino pago."},
+    {"palavra": "Figadal", "definicao": "Profundo; intenso (ódio)."}
+  ],
+  [
+    {"palavra": "Avoengo", "definicao": "Dos avós; antigo."},
+    {"palavra": "Despiciendo", "definicao": "Desprezível; que pode ser desconsiderado."},
+    {"palavra": "Umbroso", "definicao": "Sombrio."},
+    {"palavra": "Zurzir", "definicao": "Açoitar; castigar."},
+    {"palavra": "Tíbio", "definicao": "Morno; sem entusiasmo."}
+  ],
+  [
+    {"palavra": "Mansarda", "definicao": "Janela no telhado; sótão."},
+    {"palavra": "Mexerico", "definicao": "Fofoca."},
+    {"palavra": "Magnânimo", "definicao": "Generoso; nobre de espírito."},
+    {"palavra": "Refocilar", "definicao": "Restaurar as forças; divertir-se."},
+    {"palavra": "Lumaréu", "definicao": "Fogueira; luz forte."}
+  ],
+  [
+    {"palavra": "Moleirão", "definicao": "Molenga; preguiçoso."},
+    {"palavra": "Iliteracia", "definicao": "Incapacidade de ler e entender textos."},
+    {"palavra": "Cicioso", "definicao": "Que fala sussurrando."},
+    {"palavra": "Lorpa", "definicao": "Tolo; idiota."},
+    {"palavra": "Zagal", "definicao": "Pastor; rapaz."}
+  ],
+  [
+    {"palavra": "Nugacidade", "definicao": "Futilidade; ninharia."},
+    {"palavra": "Chilique", "definicao": "Desmaio; ataque de nervos."},
+    {"palavra": "Zanaga", "definicao": "Vesgo."},
+    {"palavra": "Deleitoso", "definicao": "Prazeroso."},
+    {"palavra": "Chusma", "definicao": "Grande quantidade de gente ou coisas."}
+  ],
+  [
+    {"palavra": "Faniquito", "definicao": "Chilique; ataque de nervos."},
+    {"palavra": "Assomar", "definicao": "Aparecer no alto; surgir."},
+    {"palavra": "Cabotino", "definicao": "Ator ruim e pretensioso; exibido."},
+    {"palavra": "Patacoada", "definicao": "Tolice; disparate."},
+    {"palavra": "Borborigmo", "definicao": "Ronco da barriga causado por gases."}
+  ],
+  [
+    {"palavra": "Intrépido", "definicao": "Corajoso."},
+    {"palavra": "Resfolegar", "definicao": "Respirar com ruído; ofegar."},
+    {"palavra": "Redarguir", "definicao": "Responder argumentando."},
+    {"palavra": "Quebradiço", "definicao": "Que quebra fácil."},
+    {"palavra": "Manquejar", "definicao": "Mancar."}
+  ],
+  [
+    {"palavra": "Polifonia", "definicao": "Combinação de várias vozes."},
+    {"palavra": "Colmo", "definicao": "Caule de gramíneas; palha para cobrir casas."},
+    {"palavra": "Amanho", "definicao": "Cultivo da terra; arrumação."},
+    {"palavra": "Velhacaria", "definicao": "Esperteza; trapaça."},
+    {"palavra": "Deferente", "definicao": "Respeitoso; condescendente."}
+  ],
+  [
+    {"palavra": "Dirimir", "definicao": "Resolver; anular."},
+    {"palavra": "Voragem", "definicao": "Redemoinho; abismo."},
+    {"palavra": "Farfalhar", "definicao": "Fazer ruído como folhas agitadas."},
+    {"palavra": "Destrinçar", "definicao": "Separar; esclarecer em detalhes."},
+    {"palavra": "Putativo", "definicao": "Suposto; que se presume."}
+  ],
+  [
+    {"palavra": "Aquilino", "definicao": "Curvo como o bico da águia (nariz)."},
+    {"palavra": "Bisonho", "definicao": "Inexperiente; novato."},
+    {"palavra": "Canícula", "definicao": "Período mais quente do ano."},
+    {"palavra": "Baldaquino", "definicao": "Dossel sobre altar, trono ou leito."},
+    {"palavra": "Palimpsesto", "definicao": "Pergaminho raspado e reescrito."}
+  ],
+  [
+    {"palavra": "Abantesma", "definicao": "Fantasma; assombração."},
+    {"palavra": "Regalão", "definicao": "Quem gosta de conforto; glutão."},
+    {"palavra": "Aguçadeira", "definicao": "Pedra de afiar."},
+    {"palavra": "Lassidão", "definicao": "Cansaço; fadiga."},
+    {"palavra": "Filigrana", "definicao": "Trabalho delicado de fios de ouro ou prata."}
+  ],
+  [
+    {"palavra": "Abusão", "definicao": "Engano; ilusão; superstição."},
+    {"palavra": "Cabalístico", "definicao": "Misterioso; enigmático."},
+    {"palavra": "Fervedouro", "definicao": "Agitação; aglomeração."},
+    {"palavra": "Garrucha", "definicao": "Pistola antiga."},
+    {"palavra": "Obtemperar", "definicao": "Responder com humildade; ponderar."}
+  ],
+  [
+    {"palavra": "Anátema", "definicao": "Excomunhão; maldição."},
+    {"palavra": "Emolumento", "definicao": "Taxa paga por um serviço público; lucro extra."},
+    {"palavra": "Sebe", "definicao": "Cerca de arbustos."},
+    {"palavra": "Vilipêndio", "definicao": "Desprezo; humilhação."},
+    {"palavra": "Cravina", "definicao": "Flor do cravo-de-amor."}
+  ],
+  [
+    {"palavra": "Glosa", "definicao": "Comentário; anotação explicativa."},
+    {"palavra": "Prosápia", "definicao": "Linhagem; arrogância."},
+    {"palavra": "Beatice", "definicao": "Devoção exagerada ou falsa."},
+    {"palavra": "Almadraque", "definicao": "Colchão rústico; enxergão."},
+    {"palavra": "Paspalhão", "definicao": "Bobo; tolo."}
+  ],
+  [
+    {"palavra": "Torpor", "definicao": "Dormência; apatia."},
+    {"palavra": "Chavelha", "definicao": "Peça do carro de bois que prende a canga à cabeçalha."},
+    {"palavra": "Nababo", "definicao": "Muito rico; quem vive no luxo."},
+    {"palavra": "Ingresia", "definicao": "Confusão de vozes; algaravia."},
+    {"palavra": "Badame", "definicao": "Formão estreito e comprido."}
+  ],
+  [
+    {"palavra": "Cornimboque", "definicao": "Caixa de chifre para guardar rapé."},
+    {"palavra": "Toutiço", "definicao": "Nuca."},
+    {"palavra": "Ubíquo", "definicao": "Que está em toda parte."},
+    {"palavra": "Mendaz", "definicao": "Mentiroso."},
+    {"palavra": "Abetumar", "definicao": "Cobrir com betume."}
+  ],
+  [
+    {"palavra": "Leguleio", "definicao": "Advogado medíocre."},
+    {"palavra": "Cadimo", "definicao": "Experiente; esperto."},
+    {"palavra": "Berloque", "definicao": "Pequeno enfeite pendurado em correntes ou pulseiras."},
+    {"palavra": "Belonave", "definicao": "Navio de guerra."},
+    {"palavra": "Cafurna", "definicao": "Lugar remoto e escondido."}
+  ],
+  [
+    {"palavra": "Bizarria", "definicao": "Elegância; garbo; generosidade."},
+    {"palavra": "Afreguesar", "definicao": "Conquistar fregueses."},
+    {"palavra": "Gárrulo", "definicao": "Tagarela."},
+    {"palavra": "Molenga", "definicao": "Sem energia; preguiçoso."},
+    {"palavra": "Derrancar", "definicao": "Corromper; estragar."}
+  ],
+  [
+    {"palavra": "Balouçar", "definicao": "Balançar; embalar."},
+    {"palavra": "Alcaide", "definicao": "Antigo governador de castelo ou de vila."},
+    {"palavra": "Turiferário", "definicao": "Bajulador."},
+    {"palavra": "Contrafeito", "definicao": "Constrangido; forçado."},
+    {"palavra": "Ingente", "definicao": "Enorme."}
+  ],
+  [
+    {"palavra": "Dulçor", "definicao": "Doçura."},
+    {"palavra": "Anafado", "definicao": "Gordo; bem nutrido."},
+    {"palavra": "Falaz", "definicao": "Enganador; ilusório."},
+    {"palavra": "Conciliábulo", "definicao": "Reunião secreta para tramar algo."},
+    {"palavra": "Broquel", "definicao": "Escudo pequeno e redondo."}
+  ],
+  [
+    {"palavra": "Aplanar", "definicao": "Tornar plano; facilitar."},
+    {"palavra": "Floreio", "definicao": "Enfeite exagerado na fala ou na música."},
+    {"palavra": "Apaniguado", "definicao": "Protegido; favorito."},
+    {"palavra": "Melífluo", "definicao": "Doce como mel; suave."},
+    {"palavra": "Grilheta", "definicao": "Argola de ferro presa ao tornozelo dos presos."}
+  ],
+  [
+    {"palavra": "Oblata", "definicao": "Oferenda; hóstia."},
+    {"palavra": "Caliginoso", "definicao": "Escuro; nevoento."},
+    {"palavra": "Arrabalde", "definicao": "Subúrbio; arredores."},
+    {"palavra": "Mosquete", "definicao": "Antiga espingarda de mecha."},
+    {"palavra": "Denodo", "definicao": "Coragem; bravura."}
+  ],
+  [
+    {"palavra": "Misantropo", "definicao": "Quem tem aversão às pessoas."},
+    {"palavra": "Malquisto", "definicao": "Antipatizado."},
+    {"palavra": "Garatuja", "definicao": "Rabisco; letra ilegível."},
+    {"palavra": "Inebriar", "definicao": "Embriagar; extasiar."},
+    {"palavra": "Epítome", "definicao": "Resumo; síntese."}
+  ],
+  [
+    {"palavra": "Tafulhar", "definicao": "Encher demais; atulhar."},
+    {"palavra": "Lanzudo", "definicao": "Que tem muita lã ou pelo."},
+    {"palavra": "Arrebol", "definicao": "Vermelhidão do céu ao nascer ou pôr do sol."},
+    {"palavra": "Acutilar", "definicao": "Ferir com instrumento cortante."},
+    {"palavra": "Olvidar", "definicao": "Esquecer."}
+  ],
+  [
+    {"palavra": "Hermético", "definicao": "Completamente fechado; difícil de entender."},
+    {"palavra": "Tartufo", "definicao": "Hipócrita; falso devoto."},
+    {"palavra": "Brioso", "definicao": "Que tem amor-próprio; corajoso."},
+    {"palavra": "Zumbaia", "definicao": "Cumprimento exagerado; bajulação."},
+    {"palavra": "Chalreador", "definicao": "Quem fala à toa, sem parar."}
+  ],
+  [
+    {"palavra": "Chacoalhar", "definicao": "Sacudir; agitar."},
+    {"palavra": "Xavelha", "definicao": "Barco de pesca."},
+    {"palavra": "Encômio", "definicao": "Elogio; louvor."},
+    {"palavra": "Cambraia", "definicao": "Tecido muito fino de linho ou algodão."},
+    {"palavra": "Garbo", "definicao": "Elegância."}
+  ],
+  [
+    {"palavra": "Estapafúrdio", "definicao": "Esquisito; extravagante."},
+    {"palavra": "Apoucar", "definicao": "Diminuir; rebaixar; humilhar."},
+    {"palavra": "Debelar", "definicao": "Vencer; dominar; extinguir."},
+    {"palavra": "Modorra", "definicao": "Sonolência; preguiça."},
+    {"palavra": "Palerma", "definicao": "Tolo; idiota."}
+  ],
+  [
+    {"palavra": "Cucurbitáceo", "definicao": "Da família da abóbora."},
+    {"palavra": "Penduricalho", "definicao": "Enfeite pendurado."},
+    {"palavra": "Cáfila", "definicao": "Grupo de camelos; bando de gente ruim."},
+    {"palavra": "Tabique", "definicao": "Parede fina de madeira."},
+    {"palavra": "Incréu", "definicao": "Que não crê; descrente."}
+  ],
+  [
+    {"palavra": "Exação", "definicao": "Cobrança rigorosa de impostos."},
+    {"palavra": "Pulha", "definicao": "Canalha; sujeito sem caráter."},
+    {"palavra": "Enxúndia", "definicao": "Gordura de aves; banha."},
+    {"palavra": "Órfico", "definicao": "Misterioso; relativo a Orfeu."},
+    {"palavra": "Alogia", "definicao": "Ausência de lógica; disparate."}
+  ],
+  [
+    {"palavra": "Emproado", "definicao": "Vaidoso; arrogante."},
+    {"palavra": "Cenóbio", "definicao": "Mosteiro; convento."},
+    {"palavra": "Caturra", "definicao": "Teimoso; apegado a velhos costumes."},
+    {"palavra": "Cantilena", "definicao": "Melodia monótona; conversa repetitiva."},
+    {"palavra": "Malsinar", "definicao": "Denunciar; caluniar."}
+  ],
+  [
+    {"palavra": "Vergasta", "definicao": "Vara fina para açoitar."},
+    {"palavra": "Pelintra", "definicao": "Mal vestido, mas com pretensões de elegância."},
+    {"palavra": "Quintessência", "definicao": "O que há de mais puro ou refinado."},
+    {"palavra": "Ilação", "definicao": "Conclusão; dedução."},
+    {"palavra": "Corruptela", "definicao": "Palavra pronunciada ou escrita de forma errada."}
+  ],
+  [
+    {"palavra": "Açodamento", "definicao": "Pressa; precipitação."},
+    {"palavra": "Escarafunchar", "definicao": "Remexer; investigar com minúcia."},
+    {"palavra": "Arúspice", "definicao": "Sacerdote romano que fazia previsões examinando entranhas de animais."},
+    {"palavra": "Sanguessuga", "definicao": "Verme que suga sangue; explorador."},
+    {"palavra": "Libré", "definicao": "Uniforme de criados."}
+  ],
+  [
+    {"palavra": "Amotinar", "definicao": "Revoltar."},
+    {"palavra": "Canhenho", "definicao": "Caderno de apontamentos."},
+    {"palavra": "Ominoso", "definicao": "De mau agouro; detestável."},
+    {"palavra": "Fadário", "definicao": "Destino; sina."},
+    {"palavra": "Escamotear", "definicao": "Fazer desaparecer com habilidade; esconder."}
+  ],
+  [
+    {"palavra": "Quinhão", "definicao": "Parte que cabe a cada um."},
+    {"palavra": "Lambareiro", "definicao": "Guloso; mexeriqueiro."},
+    {"palavra": "Açorar", "definicao": "Excitar; inquietar."},
+    {"palavra": "Rabulice", "definicao": "Chicana; trapaça de advogado."},
+    {"palavra": "Coquetismo", "definicao": "Desejo de agradar e seduzir."}
+  ],
+  [
+    {"palavra": "Comborço", "definicao": "Amante de mulher casada, em relação ao marido."},
+    {"palavra": "Acurvar", "definicao": "Curvar; dobrar."},
+    {"palavra": "Rebolo", "definicao": "Pedra de afiar redonda."},
+    {"palavra": "Malsim", "definicao": "Delator."},
+    {"palavra": "Fedelho", "definicao": "Criança; rapaz sem experiência."}
+  ],
+  [
+    {"palavra": "Zelote", "definicao": "Fanático."},
+    {"palavra": "Sambanga", "definicao": "Tolo; bobo."},
+    {"palavra": "Escalavrar", "definicao": "Esfolar; arranhar."},
+    {"palavra": "Moengo", "definicao": "Adoentado; abatido."},
+    {"palavra": "Acamaradar", "definicao": "Tornar-se camarada; fazer amizade."}
+  ],
+  [
+    {"palavra": "Brunir", "definicao": "Polir; dar lustro."},
+    {"palavra": "Emético", "definicao": "Que provoca vômito."},
+    {"palavra": "Buliçoso", "definicao": "Que não para quieto; agitado."},
+    {"palavra": "Cerúleo", "definicao": "Da cor do céu; azul."},
+    {"palavra": "Penedia", "definicao": "Lugar com muitas rochas."}
+  ],
+  [
+    {"palavra": "Miscelânea", "definicao": "Mistura de coisas diversas."},
+    {"palavra": "Estiolar", "definicao": "Enfraquecer; definhar."},
+    {"palavra": "Sibarita", "definicao": "Quem vive no luxo e nos prazeres."},
+    {"palavra": "Requebro", "definicao": "Movimento lânguido do corpo."},
+    {"palavra": "Sesquipedal", "definicao": "Enorme; exagerado (palavra)."}
+  ],
+  [
+    {"palavra": "Calígrafo", "definicao": "Quem escreve com letra bonita."},
+    {"palavra": "Intimorato", "definicao": "Sem medo."},
+    {"palavra": "Abstruso", "definicao": "Difícil de compreender; obscuro."},
+    {"palavra": "Ditirambo", "definicao": "Elogio exagerado; canto entusiasmado."},
+    {"palavra": "Infrene", "definicao": "Desenfreado."}
+  ],
+  [
+    {"palavra": "Intróito", "definicao": "Início; introdução."},
+    {"palavra": "Compungido", "definicao": "Arrependido; pesaroso."},
+    {"palavra": "Paramento", "definicao": "Enfeite; veste litúrgica."},
+    {"palavra": "Xácara", "definicao": "Narrativa popular em verso."},
+    {"palavra": "Corrigenda", "definicao": "Errata."}
+  ],
+  [
+    {"palavra": "Cambulhada", "definicao": "Confusão; desordem."},
+    {"palavra": "Sabujo", "definicao": "Cão de caça; bajulador."},
+    {"palavra": "Trôpego", "definicao": "Que anda com dificuldade."},
+    {"palavra": "Procrastinar", "definicao": "Adiar."},
+    {"palavra": "Acoxambrar", "definicao": "Fazer de qualquer jeito; improvisar."}
+  ],
+  [
+    {"palavra": "Impávido", "definicao": "Sem medo; destemido."},
+    {"palavra": "Abrunho", "definicao": "Espécie de ameixa silvestre."},
+    {"palavra": "Bandarra", "definicao": "Vadio; desocupado."},
+    {"palavra": "Agnome", "definicao": "Apelido acrescentado ao nome por alguma qualidade ou feito."},
+    {"palavra": "Afamilhado", "definicao": "Cheio de filhos."}
+  ],
+  [
+    {"palavra": "Recoveiro", "definicao": "Quem leva recados e encomendas de uma terra a outra."},
+    {"palavra": "Clâmide", "definicao": "Manto curto dos antigos gregos."},
+    {"palavra": "Lídimo", "definicao": "Legítimo; autêntico."},
+    {"palavra": "Catraia", "definicao": "Pequeno barco de um só tripulante."},
+    {"palavra": "Dementado", "definicao": "Louco."}
+  ],
+  [
+    {"palavra": "Sobejo", "definicao": "O que sobra; excessivo."},
+    {"palavra": "Aperaltar", "definicao": "Vestir com exagero; janotar."},
+    {"palavra": "Quiproquó", "definicao": "Confusão de uma coisa por outra."},
+    {"palavra": "Cafua", "definicao": "Buraco fundo e escuro; esconderijo."},
+    {"palavra": "Talião", "definicao": "Pena igual ao crime."}
+  ],
+  [
+    {"palavra": "Agastar", "definicao": "Irritar; aborrecer."},
+    {"palavra": "Janota", "definicao": "Quem se veste com exagero."},
+    {"palavra": "Dardejar", "definicao": "Lançar dardos; ferir com o olhar."},
+    {"palavra": "Alfarrábio", "definicao": "Livro antigo ou velho, de pouco valor."},
+    {"palavra": "Quincha", "definicao": "Cobertura de palha."}
+  ],
+  [
+    {"palavra": "Celeuma", "definicao": "Gritaria; discussão acalorada."},
+    {"palavra": "Ensebado", "definicao": "Sujo de sebo; gorduroso."},
+    {"palavra": "Azougado", "definicao": "Irrequieto; esperto."},
+    {"palavra": "Madorna", "definicao": "Sonolência."},
+    {"palavra": "Indigitar", "definicao": "Apontar; indicar."}
+  ],
+  [
+    {"palavra": "Mezinha", "definicao": "Remédio caseiro."},
+    {"palavra": "Vozerio", "definicao": "Barulho de muitas vozes."},
+    {"palavra": "Rabeca", "definicao": "Violino rústico."},
+    {"palavra": "Romeiro", "definicao": "Peregrino."},
+    {"palavra": "Pequice", "definicao": "Tolice; teimosia."}
+  ],
+  [
+    {"palavra": "Mambembe", "definicao": "Ordinário; de segunda categoria."},
+    {"palavra": "Expletivo", "definicao": "Que serve apenas para reforçar a frase."},
+    {"palavra": "Fagueiro", "definicao": "Meigo; contente."},
+    {"palavra": "Alarife", "definicao": "Mestre de obras; pessoa esperta, velhaca."},
+    {"palavra": "Jaculatória", "definicao": "Oração breve e fervorosa."}
+  ],
+  [
+    {"palavra": "Imarcescível", "definicao": "Que não murcha; eterno."},
+    {"palavra": "Bitácula", "definicao": "Caixa onde fica a bússola do navio."},
+    {"palavra": "Chibata", "definicao": "Vara para castigar."},
+    {"palavra": "Esponsais", "definicao": "Promessa de casamento; noivado."},
+    {"palavra": "Acerbo", "definicao": "Áspero, azedo ao paladar; cruel, severo."}
+  ],
+  [
+    {"palavra": "Bugiganga", "definicao": "Objeto de pouco valor."},
+    {"palavra": "Astrolábio", "definicao": "Antigo instrumento para medir a altura dos astros."},
+    {"palavra": "Donoso", "definicao": "Gracioso; elegante."},
+    {"palavra": "Fragor", "definicao": "Estrondo; ruído forte."},
+    {"palavra": "Meandro", "definicao": "Curva sinuosa; complicação."}
+  ],
+  [
+    {"palavra": "Meão", "definicao": "Mediano."},
+    {"palavra": "Malsão", "definicao": "Doentio; nocivo."},
+    {"palavra": "Almofaça", "definicao": "Escova de ferro para limpar cavalos."},
+    {"palavra": "Caçoila", "definicao": "Panela de barro."},
+    {"palavra": "Carantonha", "definicao": "Cara feia; careta."}
+  ],
+  [
+    {"palavra": "Gastrônomo", "definicao": "Apreciador de boa comida."},
+    {"palavra": "Dissímil", "definicao": "Diferente; não semelhante."},
+    {"palavra": "Alfarrabista", "definicao": "Quem vende livros usados ou antigos."},
+    {"palavra": "Degredo", "definicao": "Exílio; desterro."},
+    {"palavra": "Ecdise", "definicao": "Troca de pele ou carapaça dos animais."}
+  ],
+  [
+    {"palavra": "Lapidar", "definicao": "Conciso e perfeito (texto)."},
+    {"palavra": "Mimoso", "definicao": "Delicado; carinhoso."},
+    {"palavra": "Mocho", "definicao": "Coruja sem penachos; banco sem encosto."},
+    {"palavra": "Despautério", "definicao": "Disparate; tolice enorme."},
+    {"palavra": "Pospor", "definicao": "Colocar depois; adiar."}
+  ],
+  [
+    {"palavra": "Rebarbativo", "definicao": "Desagradável; antipático."},
+    {"palavra": "Evasiva", "definicao": "Desculpa para fugir de uma resposta."},
+    {"palavra": "Louçania", "definicao": "Elegância; beleza."},
+    {"palavra": "Caricato", "definicao": "Ridículo."},
+    {"palavra": "Cediço", "definicao": "Sabido de todos; batido."}
+  ],
+  [
+    {"palavra": "Saluço", "definicao": "Soluço."},
+    {"palavra": "Casadouro", "definicao": "Em idade de casar."},
+    {"palavra": "Moirão", "definicao": "Estaca grossa de cerca."},
+    {"palavra": "Tasca", "definicao": "Taberna."},
+    {"palavra": "Sobrolho", "definicao": "Sobrancelha."}
+  ],
+  [
+    {"palavra": "Caduceu", "definicao": "Bastão com duas serpentes enroladas, símbolo de Mercúrio."},
+    {"palavra": "Solilóquio", "definicao": "Monólogo; falar sozinho."},
+    {"palavra": "Prócere", "definicao": "Pessoa importante."},
+    {"palavra": "Sinuoso", "definicao": "Cheio de curvas."},
+    {"palavra": "Tatibitate", "definicao": "Que fala trocando as letras."}
+  ],
+  [
+    {"palavra": "Cefalalgia", "definicao": "Dor de cabeça."},
+    {"palavra": "Volúvel", "definicao": "Inconstante."},
+    {"palavra": "Ludíbrio", "definicao": "Engano; zombaria."},
+    {"palavra": "Almotacé", "definicao": "Antigo fiscal de pesos, medidas e preços nos mercados."},
+    {"palavra": "Tavolagem", "definicao": "Casa de jogo."}
+  ],
+  [
+    {"palavra": "Lêmure", "definicao": "Fantasma; espírito."},
+    {"palavra": "Esturrar", "definicao": "Tostar demais; torrar."},
+    {"palavra": "Nictofobia", "definicao": "Medo do escuro."},
+    {"palavra": "Vacuidade", "definicao": "Vazio."},
+    {"palavra": "Sarrafaçal", "definicao": "Mau profissional; desastrado."}
+  ],
+  [
+    {"palavra": "Edulcorar", "definicao": "Adoçar; suavizar."},
+    {"palavra": "Jucundo", "definicao": "Alegre; agradável."},
+    {"palavra": "Escanzelado", "definicao": "Magro como um cão faminto."},
+    {"palavra": "Chibante", "definicao": "Janota; fanfarrão."},
+    {"palavra": "Lucubração", "definicao": "Trabalho intelectual noturno."}
+  ],
+  [
+    {"palavra": "Marasmo", "definicao": "Apatia; estagnação."},
+    {"palavra": "Libação", "definicao": "Ato de beber; oferenda de bebida aos deuses."},
+    {"palavra": "Ósculo", "definicao": "Beijo."},
+    {"palavra": "Jaquetão", "definicao": "Casaco largo e comprido."},
+    {"palavra": "Perdulário", "definicao": "Esbanjador."}
+  ],
+  [
+    {"palavra": "Adejar", "definicao": "Bater as asas para se manter no ar; esvoaçar."},
+    {"palavra": "Abicar", "definicao": "Chegar com a proa à terra; aportar."},
+    {"palavra": "Prosélito", "definicao": "Novo adepto de uma doutrina."},
+    {"palavra": "Clerezia", "definicao": "O clero; conjunto dos clérigos."},
+    {"palavra": "Parcimônia", "definicao": "Economia; moderação."}
+  ],
+  [
+    {"palavra": "Jirau", "definicao": "Estrado de varas."},
+    {"palavra": "Arcabuz", "definicao": "Antiga arma de fogo portátil."},
+    {"palavra": "Abstemia", "definicao": "Sobriedade; abstinência de bebidas alcoólicas."},
+    {"palavra": "Endecha", "definicao": "Poesia triste; lamento."},
+    {"palavra": "Ígneo", "definicao": "De fogo; ardente."}
+  ],
+  [
+    {"palavra": "Adrede", "definicao": "De propósito; intencionalmente."},
+    {"palavra": "Lambisgoia", "definicao": "Mulher intrometida e afetada."},
+    {"palavra": "Abulia", "definicao": "Perda ou enfraquecimento da vontade."},
+    {"palavra": "Molambo", "definicao": "Trapo; pessoa sem energia."},
+    {"palavra": "Coima", "definicao": "Multa."}
+  ],
+  [
+    {"palavra": "Desvanecido", "definicao": "Orgulhoso; envaidecido."},
+    {"palavra": "Larachar", "definicao": "Dizer graçolas."},
+    {"palavra": "Gabarola", "definicao": "Quem se gaba; fanfarrão."},
+    {"palavra": "Bufarinheiro", "definicao": "Vendedor ambulante de miudezas."},
+    {"palavra": "Chilro", "definicao": "Comida sem tempero; insossa."}
+  ],
+  [
+    {"palavra": "Édito", "definicao": "Ordem oficial; decreto."},
+    {"palavra": "Engalanar", "definicao": "Enfeitar; adornar."},
+    {"palavra": "Acinte", "definicao": "Ato feito de propósito para provocar."},
+    {"palavra": "Orelhudo", "definicao": "Teimoso; que tem orelhas grandes."},
+    {"palavra": "Eflúvio", "definicao": "Emanação; perfume que se espalha."}
+  ],
+  [
+    {"palavra": "Aduar", "definicao": "Aldeia de tendas de nômades árabes."},
+    {"palavra": "Catadupa", "definicao": "Queda-d'água; jorro abundante."},
+    {"palavra": "Coruscante", "definicao": "Brilhante; cintilante."},
+    {"palavra": "Aranzel", "definicao": "Discurso longo e enfadonho."},
+    {"palavra": "Mouco", "definicao": "Surdo."}
+  ],
+  [
+    {"palavra": "Caiporismo", "definicao": "Falta de sorte constante."},
+    {"palavra": "Urucubaca", "definicao": "Azar."},
+    {"palavra": "Fímbria", "definicao": "Franja; orla de um vestido."},
+    {"palavra": "Pespegar", "definicao": "Aplicar com força; impingir."},
+    {"palavra": "Enlevo", "definicao": "Encanto; êxtase."}
+  ],
+  [
+    {"palavra": "Asnada", "definicao": "Asneira; ação impensada."},
+    {"palavra": "Barbacã", "definicao": "Muro avançado diante da muralha de uma fortaleza."},
+    {"palavra": "Chorrilho", "definicao": "Série de coisas seguidas; enfiada."},
+    {"palavra": "Adernar", "definicao": "Inclinar-se para um dos lados (o navio)."},
+    {"palavra": "Amealhar", "definicao": "Juntar dinheiro aos poucos."}
+  ],
+  [
+    {"palavra": "Matula", "definicao": "Bando de gente ordinária; provisão de comida."},
+    {"palavra": "Dandismo", "definicao": "Maneira de vestir e agir do dândi; elegância afetada."},
+    {"palavra": "Cotejar", "definicao": "Comparar; confrontar."},
+    {"palavra": "Barrela", "definicao": "Água com cinza para branquear roupa."},
+    {"palavra": "Lamechas", "definicao": "Sentimental; meloso."}
+  ],
+  [
+    {"palavra": "Adro", "definicao": "Terreno em frente ou ao redor de uma igreja."},
+    {"palavra": "Cominar", "definicao": "Impor pena; ameaçar com castigo."},
+    {"palavra": "Cravelha", "definicao": "Peça que estica as cordas de instrumentos musicais."},
+    {"palavra": "Caracolar", "definicao": "Fazer o cavalo andar em círculos."},
+    {"palavra": "Curul", "definicao": "Cadeira de marfim dos magistrados romanos."}
+  ],
+  [
+    {"palavra": "Insosso", "definicao": "Sem sal; sem graça."},
+    {"palavra": "Guizalhar", "definicao": "Fazer soar guizos."},
+    {"palavra": "Petulância", "definicao": "Atrevimento; arrogância."},
+    {"palavra": "Quitute", "definicao": "Petisco."},
+    {"palavra": "Amanuense", "definicao": "Escrevente; funcionário que copia documentos à mão."}
+  ],
+  [
+    {"palavra": "Tertúlia", "definicao": "Reunião de amigos para conversar."},
+    {"palavra": "Socairo", "definicao": "Abrigo; resguardo."},
+    {"palavra": "Teréns", "definicao": "Tralha; pertences."},
+    {"palavra": "Zarzuela", "definicao": "Peça teatral espanhola com música e canto."},
+    {"palavra": "Chiste", "definicao": "Piada fina; gracejo."}
+  ],
+  [
+    {"palavra": "Ajoujado", "definicao": "Jungido; emparelhado."},
+    {"palavra": "Coiceira", "definicao": "Parte da porta em que se pregam as dobradiças."},
+    {"palavra": "Marchetaria", "definicao": "Arte de embutir madeiras de cores diferentes."},
+    {"palavra": "Convescote", "definicao": "Piquenique."},
+    {"palavra": "Trambolho", "definicao": "Coisa grande que atrapalha."}
+  ],
+  [
+    {"palavra": "Bicanca", "definicao": "Nariz grande."},
+    {"palavra": "Corifeu", "definicao": "Líder do coro no teatro grego; chefe de um grupo."},
+    {"palavra": "Escorreito", "definicao": "Sem defeito; correto."},
+    {"palavra": "Colmeal", "definicao": "Lugar onde se criam abelhas; apiário."},
+    {"palavra": "Tugúrio", "definicao": "Cabana; casebre."}
+  ],
+  [
+    {"palavra": "Abolorecer", "definicao": "Criar bolor; mofar."},
+    {"palavra": "Impante", "definicao": "Orgulhoso; cheio de si."},
+    {"palavra": "Miasma", "definicao": "Cheiro de coisas podres."},
+    {"palavra": "Algaravia", "definicao": "Linguagem confusa e incompreensível."},
+    {"palavra": "Viso", "definicao": "Aparência; vestígio."}
+  ],
+  [
+    {"palavra": "Ufano", "definicao": "Orgulhoso."},
+    {"palavra": "Hissope", "definicao": "Aspersório de água benta."},
+    {"palavra": "Sumidouro", "definicao": "Buraco por onde a água escoa."},
+    {"palavra": "Achacar", "definicao": "Extorquir dinheiro; maltratar."},
+    {"palavra": "Bojudo", "definicao": "Que tem bojo; barrigudo."}
+  ],
+  [
+    {"palavra": "Exangue", "definicao": "Sem sangue; sem forças."},
+    {"palavra": "Mortiço", "definicao": "Quase apagado; sem brilho."},
+    {"palavra": "Palinódia", "definicao": "Retratação do que se disse."},
+    {"palavra": "Opróbrio", "definicao": "Vergonha; desonra."},
+    {"palavra": "Castão", "definicao": "Ornamento no punho da bengala."}
+  ],
+  [
+    {"palavra": "Incauto", "definicao": "Imprudente; ingênuo."},
+    {"palavra": "Mistifório", "definicao": "Mistura confusa."},
+    {"palavra": "Adunco", "definicao": "Curvo como um gancho; recurvado."},
+    {"palavra": "Vapulação", "definicao": "Surra; açoitamento."},
+    {"palavra": "Embatucar", "definicao": "Calar-se sem resposta."}
+  ],
+  [
+    {"palavra": "Estabular", "definicao": "Recolher o gado no curral."},
+    {"palavra": "Deprecar", "definicao": "Pedir com insistência; suplicar."},
+    {"palavra": "Caçapo", "definicao": "Filhote de coelho; pessoa baixa e gorda."},
+    {"palavra": "Apupo", "definicao": "Vaia."},
+    {"palavra": "Clangor", "definicao": "Som forte de trombetas."}
+  ],
+  [
+    {"palavra": "Cúpido", "definicao": "Ambicioso; ávido."},
+    {"palavra": "Demagogo", "definicao": "Quem manipula o povo com promessas e bajulação."},
+    {"palavra": "Coriscar", "definicao": "Relampejar."},
+    {"palavra": "Flagício", "definicao": "Crime; ato vergonhoso."},
+    {"palavra": "Bagatela", "definicao": "Ninharia."}
+  ],
+  [
+    {"palavra": "Alcatruz", "definicao": "Vaso da nora que tira água do poço."},
+    {"palavra": "Maçada", "definicao": "Aborrecimento; coisa enfadonha."},
+    {"palavra": "Panegírico", "definicao": "Discurso de louvor."},
+    {"palavra": "Calaceiro", "definicao": "Preguiçoso; vadio."},
+    {"palavra": "Palrador", "definicao": "Tagarela."}
+  ],
+  [
+    {"palavra": "Estafermo", "definicao": "Pessoa parada, inútil; espantalho."},
+    {"palavra": "Fleuma", "definicao": "Calma; frieza de ânimo."},
+    {"palavra": "Impertérrito", "definicao": "Que não se assusta."},
+    {"palavra": "Alvíssaras", "definicao": "Recompensa a quem traz boa notícia ou acha algo perdido."},
+    {"palavra": "Cacoete", "definicao": "Mania; tique; vício de gesto ou fala."}
+  ],
+  [
+    {"palavra": "Halitose", "definicao": "Mau cheiro da boca."},
+    {"palavra": "Filáucia", "definicao": "Amor-próprio exagerado; presunção."},
+    {"palavra": "Alforge", "definicao": "Saco duplo usado na garupa do animal."},
+    {"palavra": "Chicana", "definicao": "Trapaça em processo judicial."},
+    {"palavra": "Fruir", "definicao": "Aproveitar; gozar."}
+  ],
+  [
+    {"palavra": "Espelunca", "definicao": "Lugar sujo e mal frequentado."},
+    {"palavra": "Mentecapto", "definicao": "Louco; idiota."},
+    {"palavra": "Pendenga", "definicao": "Briga; discussão."},
+    {"palavra": "Malacafento", "definicao": "Adoentado."},
+    {"palavra": "Quebranto", "definicao": "Mau-olhado; abatimento."}
+  ],
+  [
+    {"palavra": "Corrupião", "definicao": "Ave canora de cor alaranjada e preta."},
+    {"palavra": "Acídia", "definicao": "Preguiça; desleixo; tristeza que leva à inação."},
+    {"palavra": "Carpir", "definicao": "Chorar; lamentar; capinar."},
+    {"palavra": "Banzé", "definicao": "Confusão; barulheira."},
+    {"palavra": "Saltimbanco", "definicao": "Artista de circo ambulante."}
+  ],
+  [
+    {"palavra": "Zoilo", "definicao": "Crítico invejoso e mordaz."},
+    {"palavra": "Enfado", "definicao": "Tédio; aborrecimento."},
+    {"palavra": "Arremedo", "definicao": "Imitação grosseira; paródia."},
+    {"palavra": "Sístole", "definicao": "Contração do coração."},
+    {"palavra": "Pífio", "definicao": "Reles; sem valor."}
+  ],
+  [
+    {"palavra": "Xurumbambo", "definicao": "Traste velho."},
+    {"palavra": "Despeitado", "definicao": "Ressentido; invejoso."},
+    {"palavra": "Estuoso", "definicao": "Ardente; agitado."},
+    {"palavra": "Claudicar", "definicao": "Mancar; falhar."},
+    {"palavra": "Doudice", "definicao": "Loucura."}
+  ],
+  [
+    {"palavra": "Criptônimo", "definicao": "Nome falso que esconde o verdadeiro."},
+    {"palavra": "Amoque", "definicao": "Acesso de fúria assassina."},
+    {"palavra": "Tinhoso", "definicao": "Teimoso; o diabo."},
+    {"palavra": "Fedúcia", "definicao": "Confiança; ousadia."},
+    {"palavra": "Frioleira", "definicao": "Ninharia; bagatela."}
+  ],
+  [
+    {"palavra": "Safardana", "definicao": "Patife; canalha."},
+    {"palavra": "Decrépito", "definicao": "Muito velho; caduco."},
+    {"palavra": "Frêmito", "definicao": "Tremor; estremecimento."},
+    {"palavra": "Fortuito", "definicao": "Casual; acidental."},
+    {"palavra": "Arenga", "definicao": "Discurso longo e enfadonho."}
+  ],
+  [
+    {"palavra": "Mantilha", "definicao": "Véu de renda que cobre a cabeça."},
+    {"palavra": "Contumélia", "definicao": "Ofensa; injúria."},
+    {"palavra": "Nódoa", "definicao": "Mancha."},
+    {"palavra": "Barbicacho", "definicao": "Cordão que prende o chapéu por baixo do queixo."},
+    {"palavra": "Abiofilia", "definicao": "Afrouxamento do instinto de conservação."}
+  ],
+  [
+    {"palavra": "Rútilo", "definicao": "Brilhante; resplandecente."},
+    {"palavra": "Sornar", "definicao": "Dormitar; fazer-se de desentendido."},
+    {"palavra": "Acoimar", "definicao": "Multar; acusar; censurar."},
+    {"palavra": "Amiudar", "definicao": "Repetir com frequência."},
+    {"palavra": "Palanfrório", "definicao": "Conversa fiada."}
+  ],
+  [
+    {"palavra": "Perrice", "definicao": "Teimosia; birra."},
+    {"palavra": "Canastrão", "definicao": "Ator medíocre."},
+    {"palavra": "Judiar", "definicao": "Maltratar."},
+    {"palavra": "Empertigado", "definicao": "Esticado; altivo; arrogante."},
+    {"palavra": "Lábaro", "definicao": "Estandarte; bandeira."}
+  ],
+  [
+    {"palavra": "Debochado", "definicao": "Zombeteiro."},
+    {"palavra": "Acastelar", "definicao": "Fortificar com castelos; amontoar."},
+    {"palavra": "Jagunço", "definicao": "Capanga; matador de aluguel."},
+    {"palavra": "Ralé", "definicao": "Gente ordinária."},
+    {"palavra": "Debicar", "definicao": "Comer pouco, aos bocadinhos; zombar."}
+  ],
+  [
+    {"palavra": "Larápio", "definicao": "Ladrão."},
+    {"palavra": "Implume", "definicao": "Sem penas."},
+    {"palavra": "Ermitão", "definicao": "Quem vive isolado no ermo."},
+    {"palavra": "Relhar", "definicao": "Açoitar com chicote de couro."},
+    {"palavra": "Vetusto", "definicao": "Muito velho; antigo."}
+  ],
+  [
+    {"palavra": "Bulício", "definicao": "Agitação; rumor de muita gente."},
+    {"palavra": "Escarcéu", "definicao": "Onda grande; alarde."},
+    {"palavra": "Desdita", "definicao": "Desgraça; infelicidade."},
+    {"palavra": "Pangaré", "definicao": "Cavalo ordinário."},
+    {"palavra": "Enredeiro", "definicao": "Mexeriqueiro; intrigante."}
+  ],
+  [
+    {"palavra": "Propalar", "definicao": "Divulgar."},
+    {"palavra": "Bestialógico", "definicao": "Discurso sem sentido; disparate."},
+    {"palavra": "Cinzel", "definicao": "Ferramenta cortante para esculpir."},
+    {"palavra": "Entanguido", "definicao": "Encolhido de frio."},
+    {"palavra": "Abarbado", "definicao": "Sobrecarregado; em apuros por excesso de trabalho."}
+  ],
+  [
+    {"palavra": "Rapapé", "definicao": "Cumprimento exagerado; bajulação."},
+    {"palavra": "Deidade", "definicao": "Divindade."},
+    {"palavra": "Trapizonda", "definicao": "Coisa velha; trambolho."},
+    {"palavra": "Silvo", "definicao": "Assobio."},
+    {"palavra": "Desmazelo", "definicao": "Desleixo."}
+  ],
+  [
+    {"palavra": "Grimpa", "definicao": "Cata-vento; o ponto mais alto."},
+    {"palavra": "Joguete", "definicao": "Brinquedo; pessoa manipulada."},
+    {"palavra": "Manducar", "definicao": "Comer."},
+    {"palavra": "Lacônico", "definicao": "Que fala pouco; breve."},
+    {"palavra": "Engrolar", "definicao": "Cozinhar mal; falar atropelado."}
+  ],
+  [
+    {"palavra": "Jaguara", "definicao": "Cão ordinário; canalha."},
+    {"palavra": "Incensório", "definicao": "Turíbulo."},
+    {"palavra": "Xerimbabo", "definicao": "Animal de estimação."},
+    {"palavra": "Chistoso", "definicao": "Engraçado; espirituoso."},
+    {"palavra": "Arruador", "definicao": "Que gosta de passear pelas ruas."}
+  ],
+  [
+    {"palavra": "Gorjear", "definicao": "Cantar (os pássaros)."},
+    {"palavra": "Cerzir", "definicao": "Costurar remendando de modo invisível."},
+    {"palavra": "Calhorda", "definicao": "Canalha; sem caráter."},
+    {"palavra": "Ciclópico", "definicao": "Gigantesco."},
+    {"palavra": "Apoquentado", "definicao": "Aflito; aborrecido."}
+  ],
+  [
+    {"palavra": "Dislate", "definicao": "Disparate; asneira."},
+    {"palavra": "Tunante", "definicao": "Vadio; malandro."},
+    {"palavra": "Zagaia", "definicao": "Lança curta de arremesso."},
+    {"palavra": "Estrídulo", "definicao": "Agudo e penetrante (som)."},
+    {"palavra": "Obnubilar", "definicao": "Escurecer; obscurecer a mente."}
+  ],
+  [
+    {"palavra": "Morraça", "definicao": "Erva que cresce na água salobra."},
+    {"palavra": "Deletério", "definicao": "Nocivo; prejudicial à saúde."},
+    {"palavra": "Sabichão", "definicao": "Que se acha sabido."},
+    {"palavra": "Agoureiro", "definicao": "Que prediz desgraças."},
+    {"palavra": "Caramunha", "definicao": "Choradeira de criança; lamúria."}
+  ],
+  [
+    {"palavra": "Temerário", "definicao": "Imprudente; arriscado."},
+    {"palavra": "Coifa", "definicao": "Rede para prender o cabelo; exaustor."},
+    {"palavra": "Bilontra", "definicao": "Malandro; velhaco."},
+    {"palavra": "Rapsodo", "definicao": "Cantor ambulante de poemas épicos."},
+    {"palavra": "Engelhar", "definicao": "Enrugar; murchar."}
+  ],
+  [
+    {"palavra": "Charneca", "definicao": "Terreno inculto e arenoso, com vegetação rasteira."},
+    {"palavra": "Esbulho", "definicao": "Apropriação ilegal de bens alheios."},
+    {"palavra": "Túmido", "definicao": "Inchado."},
+    {"palavra": "Núbil", "definicao": "Em idade de casar."},
+    {"palavra": "Elucubração", "definicao": "Trabalho intelectual feito com grande esforço, à noite."}
+  ],
+  [
+    {"palavra": "Padieira", "definicao": "Viga sobre o vão de porta ou janela."},
+    {"palavra": "Empulhar", "definicao": "Enganar; zombar de."},
+    {"palavra": "Contumaz", "definicao": "Teimoso; reincidente."},
+    {"palavra": "Bastardia", "definicao": "Condição de filho ilegítimo."},
+    {"palavra": "Flâmula", "definicao": "Bandeirola estreita e comprida."}
+  ],
+  [
+    {"palavra": "Corveta", "definicao": "Navio de guerra pequeno."},
+    {"palavra": "Orate", "definicao": "Louco."},
+    {"palavra": "Anelante", "definicao": "Ofegante; ansioso."},
+    {"palavra": "Zambro", "definicao": "Que tem as pernas tortas."},
+    {"palavra": "Perpetrar", "definicao": "Cometer (crime)."}
+  ],
+  [
+    {"palavra": "Escanifrado", "definicao": "Muito magro."},
+    {"palavra": "Acoiçar", "definicao": "Espezinhar; maltratar."},
+    {"palavra": "Bosquejar", "definicao": "Esboçar; dar uma ideia geral de."},
+    {"palavra": "Íncubo", "definicao": "Demônio que visitava as pessoas durante o sono."},
+    {"palavra": "Latagão", "definicao": "Rapagão forte e alto."}
+  ],
+  [
+    {"palavra": "Desasado", "definicao": "Sem asas; desajeitado."},
+    {"palavra": "Espadana", "definicao": "Jorro de água; planta de folhas longas e pontudas."},
+    {"palavra": "Alvanel", "definicao": "Pedreiro."},
+    {"palavra": "Parvoíce", "definicao": "Tolice."},
+    {"palavra": "Adusto", "definicao": "Queimado; tostado pelo sol."}
+  ],
+  [
+    {"palavra": "Xexelento", "definicao": "Sem valor; ordinário."},
+    {"palavra": "Hipocondria", "definicao": "Preocupação exagerada com a própria saúde."},
+    {"palavra": "Escalracho", "definicao": "Erva daninha."},
+    {"palavra": "Sofisma", "definicao": "Argumento enganoso."},
+    {"palavra": "Cabaz", "definicao": "Cesto com tampa e alça."}
+  ],
+  [
+    {"palavra": "Borzeguim", "definicao": "Botina de cano alto amarrada com cordões."},
+    {"palavra": "Díspar", "definicao": "Desigual; diferente."},
+    {"palavra": "Picardia", "definicao": "Travessura; malícia."},
+    {"palavra": "Esdrúxulo", "definicao": "Extravagante; esquisito."},
+    {"palavra": "Chinó", "definicao": "Peruca."}
+  ],
+  [
+    {"palavra": "Desarrazoado", "definicao": "Sem razão; absurdo."},
+    {"palavra": "Capiau", "definicao": "Caipira; matuto."},
+    {"palavra": "Inerme", "definicao": "Desarmado; indefeso."},
+    {"palavra": "Verossímil", "definicao": "Que parece verdadeiro."},
+    {"palavra": "Rufar", "definicao": "Tocar tambor com toques rápidos."}
+  ],
+  [
+    {"palavra": "Calundu", "definicao": "Mau humor; zanga."},
+    {"palavra": "Bicorne", "definicao": "Que tem dois cornos ou pontas."},
+    {"palavra": "Atarantado", "definicao": "Atrapalhado; confuso."},
+    {"palavra": "Longânimo", "definicao": "Generoso; paciente."},
+    {"palavra": "Atafona", "definicao": "Moinho manual ou movido por animal."}
+  ],
+  [
+    {"palavra": "Farândola", "definicao": "Bando de maltrapilhos; dança provençal."},
+    {"palavra": "Rebotalho", "definicao": "Refugo; o que sobra de pior."},
+    {"palavra": "Avantesma", "definicao": "Fantasma; coisa enorme e disforme."},
+    {"palavra": "Pertinaz", "definicao": "Teimoso; persistente."},
+    {"palavra": "Pruído", "definicao": "Coceira."}
+  ],
+  [
+    {"palavra": "Albornoz", "definicao": "Capa de lã com capuz, usada pelos árabes."},
+    {"palavra": "Espinoteado", "definicao": "Agitado; inquieto."},
+    {"palavra": "Lenitivo", "definicao": "Que alivia; consolo."},
+    {"palavra": "Charola", "definicao": "Andor para levar imagens em procissão."},
+    {"palavra": "Cairel", "definicao": "Beira; borda."}
+  ],
+  [
+    {"palavra": "Catilinária", "definicao": "Discurso violento de acusação."},
+    {"palavra": "Sardônico", "definicao": "Sarcástico; zombeteiro."},
+    {"palavra": "Hierático", "definicao": "Sagrado; solene; rígido."},
+    {"palavra": "Flácido", "definicao": "Mole; sem firmeza."},
+    {"palavra": "Procela", "definicao": "Tempestade no mar."}
+  ],
+  [
+    {"palavra": "Cavaqueira", "definicao": "Conversa animada."},
+    {"palavra": "Barafunda", "definicao": "Confusão; balbúrdia."},
+    {"palavra": "Desbragado", "definicao": "Indecente; desenfreado."},
+    {"palavra": "Pachorra", "definicao": "Lentidão; paciência."},
+    {"palavra": "Desfrutável", "definicao": "Que é objeto de zombaria; ridículo."}
+  ],
+  [
+    {"palavra": "Sebento", "definicao": "Sujo; ensebado."},
+    {"palavra": "Cesura", "definicao": "Pausa no meio de um verso."},
+    {"palavra": "Acabrunhar", "definicao": "Abater; entristecer profundamente."},
+    {"palavra": "Alcatifa", "definicao": "Tapete grande."},
+    {"palavra": "Morrinha", "definicao": "Doença do gado; cheiro ruim; tristeza."}
+  ],
+  [
+    {"palavra": "Sucinto", "definicao": "Breve; resumido."},
+    {"palavra": "Escaninho", "definicao": "Compartimento pequeno; esconderijo."},
+    {"palavra": "Basbaque", "definicao": "Quem se admira de tudo; tolo, pasmado."},
+    {"palavra": "Espoliar", "definicao": "Privar alguém de seus bens; roubar."},
+    {"palavra": "Fogaréu", "definicao": "Fogo grande; fogueira."}
+  ],
+  [
+    {"palavra": "Dúctil", "definicao": "Maleável; que se deixa moldar."},
+    {"palavra": "Tergal", "definicao": "Relativo às costas."},
+    {"palavra": "Lavrado", "definicao": "Trabalhado; arado."},
+    {"palavra": "Clepsidra", "definicao": "Relógio de água."},
+    {"palavra": "Rodomontada", "definicao": "Bravata; fanfarronice."}
+  ],
+  [
+    {"palavra": "Pináculo", "definicao": "O ponto mais alto."},
+    {"palavra": "Burgesso", "definicao": "Grosseiro; mal-educado."},
+    {"palavra": "Malandrice", "definicao": "Esperteza; vadiagem."},
+    {"palavra": "Solerte", "definicao": "Astuto; esperto."},
+    {"palavra": "Pândego", "definicao": "Brincalhão; farrista."}
+  ],
+  [
+    {"palavra": "Ameia", "definicao": "Abertura no alto das muralhas para os defensores atirarem."},
+    {"palavra": "Patranha", "definicao": "Mentira; história inventada."},
+    {"palavra": "Empastelar", "definicao": "Misturar desordenadamente as letras de imprensa."},
+    {"palavra": "Mandrião", "definicao": "Preguiçoso."},
+    {"palavra": "Genuflexório", "definicao": "Móvel para ajoelhar e rezar."}
+  ],
+  [
+    {"palavra": "Pudibundo", "definicao": "Envergonhado."},
+    {"palavra": "Poltrão", "definicao": "Covarde."},
+    {"palavra": "Deliquescente", "definicao": "Que se dissolve absorvendo umidade do ar."},
+    {"palavra": "Perorar", "definicao": "Discursar; falar com ênfase."},
+    {"palavra": "Cismontano", "definicao": "Que fica do lado de cá dos montes."}
+  ],
+  [
+    {"palavra": "Agrilhoar", "definicao": "Prender com grilhões; acorrentar."},
+    {"palavra": "Palmatória", "definicao": "Régua de madeira para castigar crianças."},
+    {"palavra": "Almocreve", "definicao": "Quem conduz bestas de carga."},
+    {"palavra": "Impoluto", "definicao": "Puro; sem mancha."},
+    {"palavra": "Azáfama", "definicao": "Pressa; grande atividade; correria."}
+  ],
+  [
+    {"palavra": "Guisa", "definicao": "Maneira; modo."},
+    {"palavra": "Marouço", "definicao": "Onda grande; mar agitado."},
+    {"palavra": "Atrabiliário", "definicao": "Colérico; de mau humor; irascível."},
+    {"palavra": "Entremez", "definicao": "Farsa curta; peça cômica."},
+    {"palavra": "Tonsura", "definicao": "Corte circular do cabelo dos clérigos."}
+  ],
+  [
+    {"palavra": "Zonzo", "definicao": "Tonto."},
+    {"palavra": "Frufru", "definicao": "Ruído de saias ou folhas que se roçam."},
+    {"palavra": "Chocarrice", "definicao": "Gracejo grosseiro."},
+    {"palavra": "Grandiloquente", "definicao": "Que fala de modo pomposo."},
+    {"palavra": "Alcaravão", "definicao": "Ave pernalta de hábitos noturnos."}
+  ],
+  [
+    {"palavra": "Serôdio", "definicao": "Tardio; que vem fora de tempo."},
+    {"palavra": "Farnel", "definicao": "Provisão de comida para viagem."},
+    {"palavra": "Bruxulear", "definicao": "Oscilar a luz antes de apagar; tremeluzir."},
+    {"palavra": "Pelego", "definicao": "Couro de carneiro com a lã, usado sobre a sela."},
+    {"palavra": "Aldrabão", "definicao": "Mentiroso; trapaceiro."}
+  ],
+  [
+    {"palavra": "Bacamarte", "definicao": "Antiga arma de fogo de cano curto e boca larga."},
+    {"palavra": "Aleive", "definicao": "Calúnia; fraude."},
+    {"palavra": "Abiscoitar", "definicao": "Ganhar ou obter algo inesperadamente."},
+    {"palavra": "Perfídia", "definicao": "Traição; deslealdade."},
+    {"palavra": "Botaréu", "definicao": "Pilar que sustenta uma parede."}
+  ],
+  [
+    {"palavra": "Turíbulo", "definicao": "Vaso onde se queima incenso."},
+    {"palavra": "Insânia", "definicao": "Loucura."},
+    {"palavra": "Lorota", "definicao": "Mentira."},
+    {"palavra": "Frâncico", "definicao": "Relativo aos francos."},
+    {"palavra": "Úmbrio", "definicao": "Sombrio."}
+  ],
+  [
+    {"palavra": "Telúrico", "definicao": "Relativo à terra."},
+    {"palavra": "Exéquias", "definicao": "Cerimônias fúnebres."},
+    {"palavra": "Acabanado", "definicao": "Que tem as pontas dos chifres voltadas para baixo."},
+    {"palavra": "Porfia", "definicao": "Discussão; insistência."},
+    {"palavra": "Alacridade", "definicao": "Alegria; vivacidade."}
+  ],
+  [
+    {"palavra": "Lamúria", "definicao": "Lamentação; choradeira."},
+    {"palavra": "Mostrengo", "definicao": "Monstro; pessoa muito feia."},
+    {"palavra": "Almotolia", "definicao": "Vasilha de lata para azeite."},
+    {"palavra": "Anacoreta", "definicao": "Religioso que vive isolado; eremita."},
+    {"palavra": "Vareiro", "definicao": "Quem conduz barco com vara."}
+  ],
+  [
+    {"palavra": "Rábula", "definicao": "Advogado sem diploma; chicaneiro."},
+    {"palavra": "Surripiar", "definicao": "Furtar."},
+    {"palavra": "Cupidez", "definicao": "Cobiça; ambição."},
+    {"palavra": "Geena", "definicao": "Inferno; lugar de sofrimento."},
+    {"palavra": "Rabugem", "definicao": "Sarna de cães; mau humor."}
+  ],
+  [
+    {"palavra": "Sinecura", "definicao": "Emprego que rende muito e exige pouco."},
+    {"palavra": "Alambicado", "definicao": "Complicado, arrevesado; afetado."},
+    {"palavra": "Decúbito", "definicao": "Posição do corpo deitado."},
+    {"palavra": "Logomaquia", "definicao": "Discussão sobre palavras, sem tratar do essencial."},
+    {"palavra": "Mercancia", "definicao": "Comércio; mercadoria."}
+  ],
+  [
+    {"palavra": "Grei", "definicao": "Rebanho; grupo de pessoas."},
+    {"palavra": "Algibeira", "definicao": "Bolso de roupa."},
+    {"palavra": "Dondoca", "definicao": "Mulher fútil e rica."},
+    {"palavra": "Furdunço", "definicao": "Confusão; bagunça."},
+    {"palavra": "Frandulagem", "definicao": "Gente ordinária."}
+  ],
+  [
+    {"palavra": "Fortim", "definicao": "Pequena praça de guerra."},
+    {"palavra": "Escorchar", "definicao": "Tirar a casca; cobrar demais; explorar."},
+    {"palavra": "Sobranceiro", "definicao": "Elevado; altivo."},
+    {"palavra": "Macérrimo", "definicao": "Magríssimo."},
+    {"palavra": "Atascadeiro", "definicao": "Atoleiro."}
+  ],
+  [
+    {"palavra": "Camafeu", "definicao": "Pedra preciosa com figura em relevo."},
+    {"palavra": "Traquinas", "definicao": "Travesso."},
+    {"palavra": "Agnado", "definicao": "Parente pela linha masculina."},
+    {"palavra": "Tabaréu", "definicao": "Caipira; matuto."},
+    {"palavra": "Pervicaz", "definicao": "Teimoso; obstinado."}
+  ],
+  [
+    {"palavra": "Loquaz", "definicao": "Falador."},
+    {"palavra": "Calemburista", "definicao": "Quem faz trocadilhos."},
+    {"palavra": "Indômito", "definicao": "Indomável."},
+    {"palavra": "Azinhaga", "definicao": "Caminho estreito entre muros ou valados."},
+    {"palavra": "Cosmorama", "definicao": "Exibição de vistas de vários lugares por meio de lentes."}
+  ],
+  [
+    {"palavra": "Sobrecenho", "definicao": "Sobrancelhas franzidas; cara fechada."},
+    {"palavra": "Anosmia", "definicao": "Perda do olfato."},
+    {"palavra": "Libelo", "definicao": "Escrito acusatório."},
+    {"palavra": "Petiz", "definicao": "Criança; menino."},
+    {"palavra": "Postergar", "definicao": "Adiar; deixar para depois."}
+  ],
+  [
+    {"palavra": "Gáudio", "definicao": "Alegria; contentamento."},
+    {"palavra": "Imprecação", "definicao": "Praga; maldição."},
+    {"palavra": "Vagido", "definicao": "Choro de recém-nascido."},
+    {"palavra": "Alfaia", "definicao": "Utensílio; objeto de uso doméstico ou de igreja."},
+    {"palavra": "Anediar", "definicao": "Alisar; tornar lustroso."}
+  ],
+  [
+    {"palavra": "Mastodonte", "definicao": "Animal pré-histórico; pessoa enorme."},
+    {"palavra": "Cicerone", "definicao": "Guia que mostra a cidade a turistas."},
+    {"palavra": "Mequetrefe", "definicao": "Intrometido; sujeito sem importância."},
+    {"palavra": "Beleguim", "definicao": "Agente de polícia; esbirro."},
+    {"palavra": "Menestrel", "definicao": "Poeta e músico medieval."}
+  ],
+  [
+    {"palavra": "Pompear", "definicao": "Ostentar."},
+    {"palavra": "Xaveco", "definicao": "Barco pequeno; coisa sem valor; cantada."},
+    {"palavra": "Chucro", "definicao": "Não domado; xucro."},
+    {"palavra": "Titubear", "definicao": "Hesitar; cambalear."},
+    {"palavra": "Farrapão", "definicao": "Maltrapilho; mal vestido."}
+  ],
+  [
+    {"palavra": "Bregueço", "definicao": "Objeto velho; cacareco."},
+    {"palavra": "Donaire", "definicao": "Graça; elegância."},
+    {"palavra": "Glabro", "definicao": "Sem pelos; imberbe."},
+    {"palavra": "Armistrondo", "definicao": "Estrondo das armas."},
+    {"palavra": "Sacripanta", "definicao": "Patife; canalha."}
+  ],
+  [
+    {"palavra": "Renitente", "definicao": "Teimoso; obstinado."},
+    {"palavra": "Arrufo", "definicao": "Zanga passageira entre pessoas que se gostam."},
+    {"palavra": "Pantomima", "definicao": "Teatro feito só com gestos."},
+    {"palavra": "Antolhos", "definicao": "Peças que tapam a visão lateral dos cavalos."},
+    {"palavra": "Nefasto", "definicao": "Funesto; que traz desgraça."}
+  ],
+  [
+    {"palavra": "Nagalho", "definicao": "Cordel fino; barbante."},
+    {"palavra": "Dissoluto", "definicao": "Devasso; desregrado."},
+    {"palavra": "Velhusco", "definicao": "Meio velho."},
+    {"palavra": "Epígono", "definicao": "Seguidor ou imitador de um mestre."},
+    {"palavra": "Artimanha", "definicao": "Astúcia; artifício."}
+  ],
+  [
+    {"palavra": "Insofrido", "definicao": "Impaciente."},
+    {"palavra": "Lazarento", "definicao": "Leproso; miserável."},
+    {"palavra": "Pitosga", "definicao": "Míope."},
+    {"palavra": "Crepitar", "definicao": "Estalar como lenha no fogo."},
+    {"palavra": "Argúcia", "definicao": "Sutileza de raciocínio; astúcia."}
+  ],
+  [
+    {"palavra": "Aperiente", "definicao": "Que abre o apetite."},
+    {"palavra": "Mandriar", "definicao": "Vadiar; não trabalhar."},
+    {"palavra": "Chanfalho", "definicao": "Espada velha e ruim."},
+    {"palavra": "Concupiscência", "definicao": "Desejo intenso de bens ou prazeres."},
+    {"palavra": "Ricto", "definicao": "Contração dos lábios; esgar."}
+  ],
+  [
+    {"palavra": "Apedeuta", "definicao": "Ignorante; sem instrução."},
+    {"palavra": "Crisálida", "definicao": "Fase da borboleta dentro do casulo."},
+    {"palavra": "Gravame", "definicao": "Ônus; encargo pesado."},
+    {"palavra": "Palavrório", "definicao": "Falatório inútil."},
+    {"palavra": "Revel", "definicao": "Rebelde; que não comparece ao processo."}
+  ],
+  [
+    {"palavra": "Pejo", "definicao": "Vergonha; pudor."},
+    {"palavra": "Balandrau", "definicao": "Antiga capa com capuz e mangas largas."},
+    {"palavra": "Polé", "definicao": "Antigo instrumento de tortura com roldana."},
+    {"palavra": "Vicejar", "definicao": "Brotar; florescer."},
+    {"palavra": "Alamar", "definicao": "Cordão ou galão que enfeita e fecha a frente de uma roupa."}
   ]
 ]
