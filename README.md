@@ -47,7 +47,7 @@ ajustáveis em **Sala → Regras da sala**):
 | Escreveu uma definição igual/muito próxima da verdadeira (não é lida e o autor não vota) | +3 |
 | Moderador, se ninguém acertou | +3 |
 
-Na criação da sala você escolhe as cartas: **do app** (sorteio com definição pronta) ou **físicas / livre** (o moderador digita a palavra ou pergunta e a resposta certa; serve até para outros jogos de blefe, como perguntas difíceis). O moderador sempre pode reescrever a definição verdadeira com as próprias palavras para ela não se destacar.
+Na criação da sala você escolhe as cartas: **do app** (o moderador sorteia uma carta por rodada, com 5 palavras na frente e as definições no verso, e escolhe uma delas — como no jogo físico) ou **físicas / livre** (o moderador digita a palavra ou pergunta e a resposta certa; serve até para outros jogos de blefe, como perguntas difíceis). O moderador sempre pode reescrever a definição verdadeira com as próprias palavras para ela não se destacar.
 
 Regras do manual que o app segue:
 
@@ -61,21 +61,29 @@ resultado, e qualquer pontuação pode ser ajustada antes de encerrar a rodada.
 
 ## Baralho de palavras do app
 
-As palavras ficam em [`src/data/palavras.json`](src/data/palavras.json), no formato:
+As palavras ficam em [`src/data/palavras.json`](src/data/palavras.json): uma lista de **cartas**, cada
+uma com 5 palavras e suas definições, como no jogo físico:
 
 ```json
 [
-  { "palavra": "Abstruso", "definicao": "Difícil de compreender; obscuro, confuso." },
-  { "palavra": "Bazófia", "definicao": "Vaidade exagerada; fanfarronice, gabolice." }
+  [
+    { "palavra": "Ergofobia", "definicao": "Horror ao trabalho." },
+    { "palavra": "Trânsfuga", "definicao": "Desertor." },
+    { "palavra": "Sinistrógrado", "definicao": "Diz-se da escrita orientada da direita para a esquerda." },
+    { "palavra": "Opíparo", "definicao": "Esplêndido; pomposo." },
+    { "palavra": "Bicame", "definicao": "Calha por onde correm as águas do telhado." }
+  ]
 ]
 ```
 
-- O sorteio não repete palavras que já saíram na sala (nem entre partidas). Quando todas saírem,
+- O moderador sorteia **uma carta por rodada** (fica registrado na sala; recarregar não libera outra),
+  vira a carta para ler as definições e escolhe uma das 5 palavras.
+- O sorteio não repete cartas que já saíram na sala (nem entre partidas). Quando todas saírem,
   o baralho recomeça.
+- A carta é identificada pela posição no arquivo: acrescente cartas novas **no final**.
 - O arquivo é carregado só quando necessário, então pode ter milhares de palavras.
-- `npm test` valida o arquivo: aponta entradas sem palavra/definição, repetidas ou longas demais
-  (palavra até 60 caracteres, definição até 600).
-- O baralho tem as 250 palavras das 50 cartas do jogo físico.
+- `npm test` valida o arquivo: toda carta com 5 palavras, todas com definição, sem repetição e
+  dentro dos limites (palavra até 200 caracteres, definição até 600).
 
 ## Arquitetura: o front é a fonte da verdade
 

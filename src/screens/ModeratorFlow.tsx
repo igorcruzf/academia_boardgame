@@ -30,6 +30,7 @@ import {
   Replay as ReplayIcon,
   ExpandMore as ExpandMoreIcon,
   ExpandLess as ExpandLessIcon,
+  Flip as FlipIcon,
 } from '@mui/icons-material';
 import { useRoom } from '../room/RoomContext';
 import { Section, ScoreStepper, WordBanner } from '../ui/common';
@@ -44,7 +45,7 @@ import {
   readingOrder,
   shuffle,
 } from '../game/reducer';
-import { DeckEntry, drawWord, loadDeck, remainingCount } from '../game/deck';
+import { DeckCard, DeckEntry, deckWordCount, drawCard, loadDeck, remainingCards } from '../game/deck';
 import { CORRECT_KEY } from '../game/types';
 import { termsFor } from '../game/terms';
 import { colors } from '../theme';
@@ -82,7 +83,7 @@ function clearRoundUi(code: string) {
 }
 
 function useDeck() {
-  const [deck, setDeck] = useState<DeckEntry[] | null>(null);
+  const [deck, setDeck] = useState<DeckCard[] | null>(null);
   useEffect(() => {
     let alive = true;
     loadDeck()
@@ -220,7 +221,9 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
   const canStart = !!current.word && !!current.correct && readableSubs.length > 0;
   const blocker = !current.word
     ? useApp
-      ? 'Sorteie a palavra para começar.'
+      ? current.deckCard === undefined
+        ? 'Sorteie a carta para começar.'
+        : 'Escolha uma palavra da carta para começar.'
       : 'Anuncie a palavra para começar.'
     : !current.correct
       ? 'Escreva a definição verdadeira para começar.'
@@ -242,7 +245,8 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
         title="1. Palavra"
         highlight={editingWord}
         action={
-          !editingWord && (
+          !editingWord &&
+          !useApp && (
             <IconButton
               aria-label="Trocar palavra"
               onClick={() => {
@@ -255,19 +259,14 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
           )
         }
       >
-        {!editingWord ? (
-          <WordBanner word={current.word} placeholder="" />
-        ) : deck === null && !manual ? (
+        {deck === null && !manual ? (
           <Stack alignItems="center" sx={{ py: 2 }}>
             <CircularProgress size={28} />
           </Stack>
         ) : useApp ? (
-          <DeckDraw
-            deck={deck!}
-            uiKey={uiKey}
-            onUse={applyDrawn}
-            onCancel={current.word ? () => setEditWordRequested(false) : undefined}
-          />
+          <CardDraw deck={deck!} onUse={applyDrawn} />
+        ) : !editingWord ? (
+          <WordBanner word={current.word} placeholder="" />
         ) : (
           <Stack gap={1}>
             <TextField
@@ -292,7 +291,7 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
             </Stack>
           </Stack>
         )}
-        {editingWord && deckAvailable && (useApp || state.settings.deck === 'app') && switchMode}
+        {(useApp ? !current.word : editingWord) && deckAvailable && (useApp || state.settings.deck === 'app') && switchMode}
       </Section>
 
       {(current.word || !useApp) && (
@@ -532,122 +531,232 @@ function ReviewSubmissions() {
   );
 }
 
-/** Sorteio de palavra do baralho do app: o moderador vê a palavra e a definição antes de anunciar. */
-function DeckDraw({
+/**
+ * Baralho do app, como no jogo físico: o moderador sorteia UMA carta por rodada, vê as 5 palavras,
+ * vira a carta para ler as definições e escolhe uma palavra.
+ */
+function CardDraw({
   deck,
-  uiKey,
   onUse,
-  onCancel,
 }: {
-  deck: DeckEntry[];
-  uiKey: string;
+  deck: DeckCard[];
   onUse: (entry: DeckEntry, originalDefinition: string) => Promise<boolean>;
-  onCancel?: () => void;
 }) {
-  const { state } = useRoom();
-  const [drawn, setDrawn] = usePersistentState<DeckEntry | null>(uiKey + ':drawn', null);
-  // Definição reescrita pelo moderador (null = texto original da carta).
-  const [edited, setEdited] = usePersistentState<string | null>(uiKey + ':drawn-edit', null);
-  const [skipped, setSkipped] = usePersistentState<string[]>(uiKey + ':skipped', []);
-  const [recycled, setRecycled] = useState(false);
-  const remaining = remainingCount(deck, state.usedWords);
+  const { state, dispatch } = useRoom();
+  const { current } = state;
+  const [selected, setSelected] = useState(-1);
+  const [flipped, setFlipped] = useState(false);
+  const card = current.deckCard === undefined ? undefined : deck.find((c) => c.id === current.deckCard);
+  const chosen = card
+    ? card.entries.findIndex((e) => current.word && normalizeWord(e.word) === normalizeWord(current.word))
+    : -1;
+  const sel = selected >= 0 ? selected : chosen;
 
-  const draw = () => {
-    const nextSkipped = drawn ? [...skipped, drawn.word] : skipped;
-    const result = drawWord(deck, [...state.usedWords, normalizeWord(state.current.word)], nextSkipped);
-    if (!result) return;
-    setSkipped(nextSkipped);
-    setDrawn(result.entry);
-    setEdited(null);
-    setRecycled(result.recycled);
-  };
-
-  if (!drawn) {
+  if (current.deckCard === undefined) {
+    const remaining = remainingCards(deck, state.usedCards);
+    const draw = () => {
+      const result = drawCard(deck, state.usedCards);
+      if (result) dispatch({ type: 'deck_card_drawn', game: state.game, round: current.number, card: result.card.id });
+    };
     return (
       <Stack gap={1.5} alignItems="stretch">
         <Button size="large" variant="contained" startIcon={<CasinoIcon />} onClick={draw}>
-          Sortear palavra
+          Sortear carta
         </Button>
         <Typography variant="body2" color="text.secondary" textAlign="center">
+          É uma carta por rodada: você escolhe uma das 5 palavras dela.{' '}
           {remaining > 0
-            ? `${remaining} de ${deck.length} palavras do baralho ainda não saíram nesta sala.`
-            : 'Todas as palavras já saíram — o baralho vai recomeçar.'}
+            ? `${remaining} de ${deck.length} cartas (${deckWordCount(deck)} palavras) ainda não saíram nesta sala.`
+            : 'Todas as cartas já saíram — o baralho vai recomeçar.'}
         </Typography>
-        {onCancel && <Button onClick={onCancel}>Cancelar</Button>}
       </Stack>
     );
   }
 
+  if (!card) {
+    return (
+      <Alert severity="warning">
+        A carta sorteada não existe nesta versão do baralho. Digite a palavra pelo link abaixo.
+      </Alert>
+    );
+  }
+
+  const choose = async () => {
+    const entry = card.entries[sel];
+    if (!entry || sel === chosen) return;
+    if (await onUse(entry, entry.definition)) setSelected(-1);
+  };
+
   return (
     <Stack gap={1.5}>
-      <WordBanner word={drawn.word} placeholder="" />
-      <Box sx={{ p: 2, borderRadius: 3, bgcolor: '#e8f5e9', border: '1px solid #a5d6a7' }}>
-        <Stack direction="row" justifyContent="space-between" alignItems="center">
-          <Typography variant="overline" color="success.dark" sx={{ lineHeight: 1.6, letterSpacing: '0.04em' }}>
-            Verdadeira (só você vê)
-          </Typography>
-          {edited === null ? (
-            <Button size="small" onClick={() => setEdited(drawn.definition)}>
-              Reescrever
-            </Button>
-          ) : (
-            <Button size="small" onClick={() => setEdited(null)}>
-              Original
-            </Button>
-          )}
-        </Stack>
-        {edited === null ? (
-          <Typography sx={{ whiteSpace: 'pre-wrap' }}>{drawn.definition}</Typography>
-        ) : (
-          <TextField
-            multiline
-            minRows={3}
-            autoFocus
-            value={edited}
-            inputProps={{ maxLength: LIMITS.definition, 'aria-label': 'Reescrever definição verdadeira' }}
-            onChange={(e) => setEdited(e.target.value)}
-            helperText="Com suas palavras, para não ficar com cara de dicionário."
-            InputProps={{ sx: { bgcolor: 'background.paper' } }}
-          />
-        )}
-      </Box>
-      {recycled && (
-        <Alert severity="info">Todas as palavras do baralho já saíram nesta sala; recomeçando.</Alert>
-      )}
+      <FlipCard
+        card={card}
+        flipped={flipped}
+        selected={sel}
+        chosen={chosen}
+        onSelect={setSelected}
+        onFlip={() => setFlipped((f) => !f)}
+      />
       <Button
         size="large"
         variant="contained"
         startIcon={<CampaignIcon />}
-        onClick={async () => {
-          const definition = edited?.trim() || drawn.definition;
-          if (await onUse({ word: drawn.word, definition }, drawn.definition)) {
-            setDrawn(null);
-            setEdited(null);
-            setSkipped([]);
-          }
-        }}
+        disabled={sel < 0 || sel === chosen}
+        onClick={() => void choose()}
       >
-        Usar e anunciar
+        {sel < 0
+          ? 'Toque numa palavra para escolher'
+          : sel === chosen
+            ? `“${card.entries[sel].word}” anunciada`
+            : chosen >= 0
+              ? `Trocar para “${card.entries[sel].word}”`
+              : `Escolher “${card.entries[sel].word}” e anunciar`}
       </Button>
-      <Stack direction="row" gap={1}>
-        {onCancel && (
-          <Button fullWidth onClick={() => (setDrawn(null), onCancel())}>
-            Cancelar
-          </Button>
-        )}
-        <Button fullWidth variant="outlined" startIcon={<ShuffleIcon />} onClick={draw}>
-          Sortear outra
-        </Button>
-      </Stack>
       <Typography variant="body2" color="text.secondary" textAlign="center">
-        Já conhece essa palavra? Sorteie outra — ela não volta nesta rodada.
+        Vire a carta para ver as definições. Já conhece uma palavra? Escolha outra da mesma carta — não dá para
+        sortear outra carta nesta rodada.
       </Typography>
     </Stack>
   );
 }
 
-// -----------------------------------------------------------------------------
-// 2) Lendo as definições e recebendo votos
+/** Carta com as palavras na frente e as definições no verso; gira ao virar. */
+function FlipCard({
+  card,
+  flipped,
+  selected,
+  chosen,
+  onSelect,
+  onFlip,
+}: {
+  card: DeckCard;
+  flipped: boolean;
+  selected: number;
+  chosen: number;
+  onSelect: (index: number) => void;
+  onFlip: () => void;
+}) {
+  const face = (back: boolean) => (
+    <Box
+      aria-hidden={back !== flipped}
+      sx={{
+        gridArea: '1 / 1',
+        backfaceVisibility: 'hidden',
+        WebkitBackfaceVisibility: 'hidden',
+        transform: back ? 'rotateY(180deg)' : 'none',
+        bgcolor: back ? '#f4f6ff' : 'background.paper',
+        borderRadius: 4,
+        border: `2px solid ${colors.primaryWeak}`,
+        boxShadow: '0 8px 24px rgba(7,27,207,0.15)',
+        p: 2,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1,
+        visibility: back !== flipped ? 'hidden' : 'visible',
+        transition: 'visibility 0s linear .3s',
+      }}
+    >
+      <Stack direction="row" alignItems="center" justifyContent="space-between">
+        <Typography sx={{ fontWeight: 800, letterSpacing: '0.08em', fontSize: '1.4rem', color: '#4a4a4a' }}>
+          {back ? 'DEFINIÇÕES' : 'PALAVRAS'}
+        </Typography>
+        <Stack direction="row" alignItems="center" gap={0.5}>
+          <Typography variant="caption" color="text.secondary">
+            nº {card.id + 1}
+          </Typography>
+          <IconButton
+            size="small"
+            aria-label={back ? 'Virar para as palavras' : 'Virar para as definições'}
+            onClick={onFlip}
+            tabIndex={back !== flipped ? -1 : 0}
+          >
+            <FlipIcon />
+          </IconButton>
+        </Stack>
+      </Stack>
+      <Stack gap={1} role="radiogroup" aria-label={back ? 'Definições da carta' : 'Palavras da carta'}>
+        {card.entries.map((e, i) => {
+          const filled = i % 2 === 0;
+          const isSel = i === selected;
+          const isChosen = i === chosen;
+          return (
+            <Box
+              key={e.word}
+              component="button"
+              type="button"
+              role="radio"
+              aria-checked={isSel}
+              aria-label={back ? `${i + 1}: ${e.definition}` : `${i + 1}: ${e.word}`}
+              tabIndex={back !== flipped ? -1 : 0}
+              onClick={() => onSelect(i)}
+              sx={{
+                all: 'unset',
+                boxSizing: 'border-box',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1.5,
+                '&:focus-visible': { outline: `3px solid ${colors.primaryWeak}`, borderRadius: 2 },
+              }}
+            >
+              <Typography sx={{ fontWeight: 800, fontSize: '2rem', lineHeight: 1, width: 24, color: colors.primary }}>
+                {i + 1}
+              </Typography>
+              <Box
+                sx={{
+                  flex: 1,
+                  minHeight: 48,
+                  display: 'flex',
+                  alignItems: 'center',
+                  px: 1.5,
+                  py: 0.75,
+                  borderRadius: 1.5,
+                  bgcolor: isSel ? colors.yellow : filled ? colors.primary : 'transparent',
+                  outline: isSel ? `2px solid ${colors.primaryStrong}` : 'none',
+                  color: isSel ? colors.ink : filled ? '#fff' : colors.primaryStrong,
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontWeight: 700,
+                    textTransform: back ? 'none' : 'uppercase',
+                    fontSize: back ? '0.95rem' : '1.1rem',
+                    lineHeight: 1.25,
+                    wordBreak: 'break-word',
+                    flex: 1,
+                  }}
+                >
+                  {back ? e.definition : e.word}
+                </Typography>
+                {isChosen && <CheckIcon fontSize="small" sx={{ ml: 1 }} />}
+              </Box>
+            </Box>
+          );
+        })}
+      </Stack>
+    </Box>
+  );
+
+  return (
+    <Box sx={{ perspective: '1200px' }}>
+      <Box
+        sx={{
+          display: 'grid',
+          transformStyle: 'preserve-3d',
+          transition: 'transform .6s cubic-bezier(.2,.7,.3,1)',
+          transform: flipped ? 'rotateY(180deg)' : 'none',
+          '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+        }}
+      >
+        {face(false)}
+        {face(true)}
+      </Box>
+      <Button fullWidth variant="outlined" startIcon={<FlipIcon />} sx={{ mt: 1.5 }} onClick={onFlip}>
+        {flipped ? 'Ver as palavras' : 'Virar carta (ver definições)'}
+      </Button>
+    </Box>
+  );
+}
 
 function useSwipe(onLeft: () => void, onRight: () => void) {
   const start = useRef<{ x: number; y: number } | null>(null);

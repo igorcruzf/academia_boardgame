@@ -38,6 +38,7 @@ async function waitFor(fn, label, timeout = 15000) {
   }
 }
 
+const page_wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const visible = (page, text) => page.getByText(text, { exact: false }).first().isVisible();
 
 async function main() {
@@ -95,19 +96,28 @@ async function main() {
 
     // --- Ana modera sorteando do baralho do app
     await ana.getByRole('button', { name: 'Eu vou moderar' }).click();
-    await ana.getByRole('button', { name: 'Sortear palavra' }).click();
-    const first = await ana.getByTestId('word').first().innerText();
-    await ana.getByRole('button', { name: 'Sortear outra' }).click();
-    const word = await ana.getByTestId('word').first().innerText();
-    if (word === first) throw new Error('"Sortear outra" repetiu a palavra');
-    await shot(ana, '03-moderator-draw');
-    await ana.getByRole('button', { name: 'Reescrever', exact: true }).click();
-    await ana.getByLabel('Reescrever definição verdadeira').fill('Que é difícil de entender.');
-    await shot(ana, '03b-rewrite');
-    await ana.getByRole('button', { name: 'Usar e anunciar' }).click();
+    await ana.getByRole('button', { name: 'Sortear carta' }).click();
+    // Uma carta por rodada: o botão de sortear some e não volta nem após recarregar
+    await waitFor(() => ana.getByRole('radio', { name: /^1: / }).first().isVisible(), 'carta sorteada');
+    await shot(ana, '03-moderator-card');
+    await ana.getByRole('button', { name: 'Virar carta (ver definições)' }).click();
+    await page_wait(900);
+    await shot(ana, '03b-moderator-card-back');
+    await ana.getByRole('button', { name: 'Ver as palavras' }).click();
+    const firstLabel = await ana.getByRole('radio', { name: /^2: / }).first().getAttribute('aria-label');
+    const word = firstLabel.replace(/^2: /, '');
+    await ana.getByRole('radio', { name: `2: ${word}` }).click();
+    await ana.getByRole('button', { name: `Escolher “${word}” e anunciar` }).click();
+    await waitFor(() => visible(ana, `“${word}” anunciada`), 'palavra escolhida da carta');
+    await ana.reload();
+    await waitFor(() => visible(ana, `“${word}” anunciada`), 'carta continua após F5');
+    if (await visible(ana, 'Sortear carta')) throw new Error('não deveria dar para sortear outra carta');
+    await ana.getByRole('button', { name: 'Editar definição verdadeira' }).click();
+    await ana.getByLabel('Definição verdadeira').fill('Que é difícil de entender.');
+    await shot(ana, '03c-rewrite');
+    await ana.getByRole('button', { name: 'Guardar (só você vê)' }).click();
     await waitFor(() => visible(ana, 'Que é difícil de entender.'), 'definição verdadeira reescrita');
     await waitFor(() => visible(ana, 'Reescrever com suas palavras'), 'dá para reescrever de novo');
-    await waitFor(() => visible(ana, 'Só você vê').then(() => visible(ana, '2. Definição verdadeira')), 'definição preenchida');
     console.log(`✓ palavra sorteada do baralho do app: ${word}`);
     await waitFor(() => visible(ana, '3. Sua definição falsa'), 'com 3 jogadores o moderador pode blefar');
 

@@ -55,6 +55,7 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
   // Configurações da sala (última escrita vence, campo a campo)
   const settings: RoomSettings = { ...DEFAULT_SETTINGS, points: { ...DEFAULT_SETTINGS.points } };
   const usedWords = new Set<string>();
+  const usedCards = new Set<number>();
   for (const ev of sorted) {
     if (ev.type === 'settings_set') {
       if (ev.settings.deck) settings.deck = ev.settings.deck;
@@ -62,6 +63,8 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
       if (ev.settings.points) settings.points = { ...settings.points, ...ev.settings.points };
     } else if (ev.type === 'word_set' && ev.word) {
       usedWords.add(normalizeWord(ev.word));
+    } else if (ev.type === 'deck_card_drawn') {
+      usedCards.add(ev.card);
     }
   }
 
@@ -155,6 +158,7 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
     suggestedModeratorId,
     settings,
     usedWords: [...usedWords],
+    usedCards: [...usedCards],
     eventCount: sorted.length,
   };
 }
@@ -201,6 +205,10 @@ function replayRound(
         break;
       case 'word_set':
         if (round.moderatorId === ev.by) round.word = ev.word;
+        break;
+      case 'deck_card_drawn':
+        // Uma carta por rodada: sortear de novo não vale (nem trocando de moderador).
+        if (round.moderatorId === ev.by && round.deckCard === undefined) round.deckCard = ev.card;
         break;
       case 'card_submitted':
         if (ev.correct) {

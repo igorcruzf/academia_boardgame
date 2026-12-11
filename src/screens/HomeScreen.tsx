@@ -15,7 +15,7 @@ import { storage } from '../storage';
 import { newRoomCode, normalizeCode, uuid } from '../game/ids';
 import { LIMITS } from '../game/validate';
 import { cryptoAvailable } from '../sync/crypto';
-import { loadDeck } from '../game/deck';
+import { deckWordCount, loadDeck } from '../game/deck';
 import { GameEvent, RoomSettings } from '../game/types';
 import { useFeedback } from '../ui/feedback';
 import { colors } from '../theme';
@@ -35,7 +35,7 @@ export default function HomeScreen() {
   useEffect(() => {
     loadDeck()
       .then((d) => {
-        setDeckSize(d.length);
+        setDeckSize(deckWordCount(d));
         if (!d.length) setDeck('board');
       })
       .catch(() => (setDeckSize(0), setDeck('board')));
@@ -158,7 +158,7 @@ export default function HomeScreen() {
                   text:
                     deckSize === 0
                       ? 'Baralho ainda vazio.'
-                      : `O moderador sorteia entre ${deckSize ?? '…'} palavras, já com a definição. Não precisa do jogo físico.`,
+                      : `O moderador sorteia cartas com 5 palavras e as definições no verso (${deckSize ?? '…'} palavras). Não precisa do jogo físico.`,
                   disabled: deckSize === 0,
                 },
                 {

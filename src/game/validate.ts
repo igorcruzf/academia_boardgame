@@ -60,6 +60,8 @@ export function isValidEvent(v: unknown): v is GameEvent {
         isStr(e.definition, LIMITS.definition, 1) &&
         typeof e.correct === 'boolean'
       );
+    case 'deck_card_drawn':
+      return roundOk && isInt(e.card) && (e.card as number) >= 0 && (e.card as number) < 100000;
     case 'submission_marked':
       return roundOk && isId(e.playerId) && typeof e.close === 'boolean';
     case 'phase_set':

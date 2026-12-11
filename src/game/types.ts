@@ -28,6 +28,8 @@ export type GameEvent =
   | (EventBase & RoundScoped & { type: 'moderator_claimed'; takeover: boolean })
   | (EventBase & RoundScoped & { type: 'moderator_released' })
   | (EventBase & RoundScoped & { type: 'word_set'; word: string })
+  /** O moderador sorteou uma carta do baralho do app (vale só a primeira da rodada). */
+  | (EventBase & RoundScoped & { type: 'deck_card_drawn'; card: number })
   | (EventBase &
       RoundScoped & {
         type: 'card_submitted';
@@ -121,6 +123,8 @@ export interface CurrentRound {
   number: number;
   moderatorId?: string;
   word: string;
+  /** Carta do baralho do app sorteada nesta rodada (não dá para sortear outra). */
+  deckCard?: number;
   correct?: { definition: string; ts: number };
   /** Definições por id de autor (a do moderador, se houver, é o blefe dele). */
   submissions: Record<string, Submission>;
@@ -155,6 +159,8 @@ export interface RoomState {
   settings: RoomSettings;
   /** Palavras já anunciadas nesta sala (normalizadas), para o sorteio não repetir. */
   usedWords: string[];
+  /** Cartas do baralho do app que já saíram nesta sala. */
+  usedCards: number[];
   eventCount: number;
 }
 

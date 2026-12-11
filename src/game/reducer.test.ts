@@ -310,6 +310,23 @@ describe('configurações e palavras usadas', () => {
     expect(deriveState(baseRoom()).settings).toEqual(DEFAULT_SETTINGS);
   });
 
+  it('só vale a primeira carta sorteada na rodada, mesmo trocando de moderador', () => {
+    const draw = (by: string, card: number) => ev(by, { type: 'deck_card_drawn', game: 1, round: 1, card });
+    const events = [
+      ...baseRoom(),
+      ev('a', { type: 'moderator_claimed', game: 1, round: 1, takeover: false }),
+      draw('b', 9), // não é o moderador
+      draw('a', 3),
+      draw('a', 7),
+    ];
+    let s = deriveState(events);
+    expect(s.current.deckCard).toBe(3);
+    events.push(ev('b', { type: 'moderator_claimed', game: 1, round: 1, takeover: true }), draw('b', 8));
+    s = deriveState(events);
+    expect(s.current.deckCard).toBe(3);
+    expect(isValidEvent(draw('a', -1))).toBe(false);
+  });
+
   it('lembra palavras já anunciadas, mesmo após nova partida', () => {
     const events = [
       ...baseRoom(),
