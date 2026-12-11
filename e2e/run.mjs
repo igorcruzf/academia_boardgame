@@ -101,7 +101,12 @@ async function main() {
     const word = await ana.getByTestId('word').first().innerText();
     if (word === first) throw new Error('"Sortear outra" repetiu a palavra');
     await shot(ana, '03-moderator-draw');
+    await ana.getByRole('button', { name: 'Reescrever', exact: true }).click();
+    await ana.getByLabel('Reescrever definição verdadeira').fill('Que é difícil de entender.');
+    await shot(ana, '03b-rewrite');
     await ana.getByRole('button', { name: 'Usar e anunciar' }).click();
+    await waitFor(() => visible(ana, 'Que é difícil de entender.'), 'definição verdadeira reescrita');
+    await waitFor(() => visible(ana, 'Reescrever com suas palavras'), 'dá para reescrever de novo');
     await waitFor(() => visible(ana, 'Só você vê').then(() => visible(ana, '2. Definição verdadeira')), 'definição preenchida');
     console.log(`✓ palavra sorteada do baralho do app: ${word}`);
     await waitFor(() => visible(ana, '3. Sua definição falsa'), 'com 3 jogadores o moderador pode blefar');
@@ -197,8 +202,8 @@ async function main() {
     await bia.getByRole('button', { name: /Rodada 2/ }).click();
     await bia.getByRole('button', { name: 'Eu vou moderar' }).click();
     await waitFor(() => visible(ana, 'Moderador: Bia'), 'Ana vê a Bia moderando');
-    await bia.getByRole('button', { name: 'Prefiro digitar uma palavra do dicionário' }).click();
-    await bia.getByLabel('Palavra sorteada no dicionário').fill('Zarabatana');
+    await bia.getByRole('button', { name: 'Prefiro digitar a palavra (cartas físicas)' }).click();
+    await bia.getByLabel('Palavra', { exact: true }).fill('Zarabatana');
     await bia.getByRole('button', { name: 'Anunciar para todos' }).click();
     await waitFor(async () => (await ana.getByTestId('word').first().innerText()) === 'Zarabatana', 'palavra manual');
     console.log('✓ modo manual (dicionário/tabuleiro) continua disponível');

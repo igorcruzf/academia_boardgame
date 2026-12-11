@@ -14,6 +14,7 @@ import { CardBack, Page, Section, WordBanner } from '../ui/common';
 import { useFeedback } from '../ui/feedback';
 import { LIMITS } from '../game/validate';
 import { letter, readingOrder } from '../game/reducer';
+import { termsFor } from '../game/terms';
 import { CORRECT_KEY } from '../game/types';
 import ModeratorFlow from './ModeratorFlow';
 import RevealList from './RevealList';
@@ -265,7 +266,7 @@ function DefinitionEditor() {
       <TextField
         multiline
         minRows={5}
-        placeholder="Invente uma definição convincente…"
+        placeholder={termsFor(state.settings.deck).bluffPlaceholder}
         value={text}
         inputProps={{ maxLength: LIMITS.definition, 'aria-label': 'Sua definição' }}
         onChange={(e) => setText(e.target.value)}

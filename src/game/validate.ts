@@ -2,7 +2,7 @@ import { GameEvent } from './types';
 
 export const LIMITS = {
   name: 24,
-  word: 60,
+  word: 200,
   definition: 600,
 };
 

@@ -46,6 +46,7 @@ import {
 } from '../game/reducer';
 import { DeckEntry, drawWord, loadDeck, remainingCount } from '../game/deck';
 import { CORRECT_KEY } from '../game/types';
+import { termsFor } from '../game/terms';
 import { colors } from '../theme';
 import { RoundHeader, SubmissionStatus } from './RoundScreen';
 import RevealList from './RevealList';
@@ -119,8 +120,13 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
   const round = { game: state.game, round: current.number };
 
   const deckAvailable = !!deck?.length;
-  const [manual, setManual] = usePersistentState(uiKey + ':manual', state.settings.deck === 'board');
+  // Por padrão segue a escolha da sala; o moderador pode trocar só nesta rodada.
+  const [modeOverride, setManual] = usePersistentState<boolean | null>(uiKey + ':manual', null);
+  const manual = modeOverride ?? state.settings.deck === 'board';
   const useApp = deckAvailable && !manual;
+  const terms = termsFor(state.settings.deck);
+  // Texto original da carta do app, para poder voltar a ele depois de reescrever.
+  const [original, setOriginal] = usePersistentState(uiKey + ':original', '');
 
   const [editWordRequested, setEditWordRequested] = useState(false);
   const [editCorrectRequested, setEditCorrectRequested] = useState(false);
@@ -147,8 +153,9 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
     });
   };
 
-  const applyDrawn = async (entry: DeckEntry) => {
+  const applyDrawn = async (entry: DeckEntry, originalDefinition: string) => {
     if (!(await confirmWordChange(entry.word))) return false;
+    setOriginal(originalDefinition);
     dispatch({ type: 'word_set', ...round, word: entry.word });
     dispatch({ type: 'card_submitted', ...round, word: entry.word, definition: entry.definition, correct: true });
     setEditWordRequested(false);
@@ -224,7 +231,7 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
   const switchMode = (
     <Typography variant="body2" textAlign="center" sx={{ mt: 1.5 }}>
       <Link component="button" variant="body2" onClick={() => setManual(!manual)}>
-        {useApp ? 'Prefiro digitar uma palavra do dicionário' : 'Sortear do baralho do app'}
+        {useApp ? 'Prefiro digitar a palavra (cartas físicas)' : 'Sortear do baralho do app'}
       </Link>
     </Typography>
   );
@@ -264,7 +271,7 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
         ) : (
           <Stack gap={1}>
             <TextField
-              label="Palavra sorteada no dicionário"
+              label={terms.wordField}
               value={wordText}
               autoFocus
               inputProps={{ maxLength: LIMITS.word }}
@@ -285,7 +292,7 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
             </Stack>
           </Stack>
         )}
-        {editingWord && deckAvailable && switchMode}
+        {editingWord && deckAvailable && (useApp || state.settings.deck === 'app') && switchMode}
       </Section>
 
       {(current.word || !useApp) && (
@@ -311,11 +318,16 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
               <TextField
                 multiline
                 minRows={3}
-                placeholder="Copie a definição do dicionário"
+                placeholder={terms.correctPlaceholder}
                 value={correctText}
                 inputProps={{ maxLength: LIMITS.definition, 'aria-label': 'Definição verdadeira' }}
                 onChange={(e) => setCorrectText(e.target.value)}
               />
+              {original && correctText.trim() !== original && (
+                <Link component="button" variant="body2" sx={{ alignSelf: 'flex-start' }} onClick={() => setCorrectText(original)}>
+                  Voltar ao texto original da carta
+                </Link>
+              )}
               <Stack direction="row" gap={1}>
                 {current.correct && <Button onClick={() => setEditCorrectRequested(false)}>Cancelar</Button>}
                 <Button
@@ -330,9 +342,26 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
               </Stack>
             </Stack>
           ) : (
-            <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-              {current.correct?.definition}
-            </Typography>
+            <>
+              <Typography sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                {current.correct?.definition}
+              </Typography>
+              <Button
+                size="small"
+                startIcon={<EditIcon />}
+                sx={{ mt: 1, ml: -0.5 }}
+                onClick={() => {
+                  setCorrectText(current.correct?.definition ?? '');
+                  setEditCorrectRequested(true);
+                }}
+              >
+                Reescrever com suas palavras
+              </Button>
+              <Typography variant="body2" color="text.secondary">
+                Dica: depois de conferir as definições dos outros, reescreva a verdadeira no mesmo estilo para ela não
+                se destacar na leitura.
+              </Typography>
+            </>
           )}
         </Section>
       )}
@@ -512,11 +541,13 @@ function DeckDraw({
 }: {
   deck: DeckEntry[];
   uiKey: string;
-  onUse: (entry: DeckEntry) => Promise<boolean>;
+  onUse: (entry: DeckEntry, originalDefinition: string) => Promise<boolean>;
   onCancel?: () => void;
 }) {
   const { state } = useRoom();
   const [drawn, setDrawn] = usePersistentState<DeckEntry | null>(uiKey + ':drawn', null);
+  // Definição reescrita pelo moderador (null = texto original da carta).
+  const [edited, setEdited] = usePersistentState<string | null>(uiKey + ':drawn-edit', null);
   const [skipped, setSkipped] = usePersistentState<string[]>(uiKey + ':skipped', []);
   const [recycled, setRecycled] = useState(false);
   const remaining = remainingCount(deck, state.usedWords);
@@ -527,6 +558,7 @@ function DeckDraw({
     if (!result) return;
     setSkipped(nextSkipped);
     setDrawn(result.entry);
+    setEdited(null);
     setRecycled(result.recycled);
   };
 
@@ -550,10 +582,34 @@ function DeckDraw({
     <Stack gap={1.5}>
       <WordBanner word={drawn.word} placeholder="" />
       <Box sx={{ p: 2, borderRadius: 3, bgcolor: '#e8f5e9', border: '1px solid #a5d6a7' }}>
-        <Typography variant="overline" color="success.dark">
-          Definição verdadeira (só você vê)
-        </Typography>
-        <Typography sx={{ whiteSpace: 'pre-wrap' }}>{drawn.definition}</Typography>
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Typography variant="overline" color="success.dark" sx={{ lineHeight: 1.6, letterSpacing: '0.04em' }}>
+            Verdadeira (só você vê)
+          </Typography>
+          {edited === null ? (
+            <Button size="small" onClick={() => setEdited(drawn.definition)}>
+              Reescrever
+            </Button>
+          ) : (
+            <Button size="small" onClick={() => setEdited(null)}>
+              Original
+            </Button>
+          )}
+        </Stack>
+        {edited === null ? (
+          <Typography sx={{ whiteSpace: 'pre-wrap' }}>{drawn.definition}</Typography>
+        ) : (
+          <TextField
+            multiline
+            minRows={3}
+            autoFocus
+            value={edited}
+            inputProps={{ maxLength: LIMITS.definition, 'aria-label': 'Reescrever definição verdadeira' }}
+            onChange={(e) => setEdited(e.target.value)}
+            helperText="Com suas palavras, para não ficar com cara de dicionário."
+            InputProps={{ sx: { bgcolor: 'background.paper' } }}
+          />
+        )}
       </Box>
       {recycled && (
         <Alert severity="info">Todas as palavras do baralho já saíram nesta sala; recomeçando.</Alert>
@@ -563,8 +619,10 @@ function DeckDraw({
         variant="contained"
         startIcon={<CampaignIcon />}
         onClick={async () => {
-          if (await onUse(drawn)) {
+          const definition = edited?.trim() || drawn.definition;
+          if (await onUse({ word: drawn.word, definition }, drawn.definition)) {
             setDrawn(null);
+            setEdited(null);
             setSkipped([]);
           }
         }}

@@ -1,3 +1,5 @@
+import { useOptionalRoom } from '../room/RoomContext';
+import { termsFor } from '../game/terms';
 import { ReactNode } from 'react';
 import { Box, IconButton, Paper, Stack, Typography } from '@mui/material';
 import { Remove as RemoveIcon, Add as AddIcon } from '@mui/icons-material';
@@ -97,6 +99,9 @@ export function CardBack({ children }: { children: ReactNode }) {
 }
 
 export function WordBanner({ word, placeholder }: { word: string; placeholder: string }) {
+  const room = useOptionalRoom();
+  const label = termsFor(room?.state.settings.deck ?? 'app').banner;
+  const long = word.length > 40;
   return (
     <Box
       sx={{
@@ -108,13 +113,13 @@ export function WordBanner({ word, placeholder }: { word: string; placeholder: s
       }}
     >
       <Typography variant="overline" component="div" sx={{ color: 'text.secondary', lineHeight: 1.4 }}>
-        Palavra da rodada
+        {label}
       </Typography>
       <Typography
         data-testid="word"
         sx={{
           fontWeight: 700,
-          fontSize: word ? '2rem' : '1.2rem',
+          fontSize: word ? (long ? '1.3rem' : '2rem') : '1.2rem',
           lineHeight: 1.2,
           wordBreak: 'break-word',
           color: word ? colors.ink : 'text.secondary',

@@ -47,6 +47,8 @@ ajustáveis em **Sala → Regras da sala**):
 | Escreveu uma definição igual/muito próxima da verdadeira (não é lida e o autor não vota) | +3 |
 | Moderador, se ninguém acertou | +3 |
 
+Na criação da sala você escolhe as cartas: **do app** (sorteio com definição pronta) ou **físicas / livre** (o moderador digita a palavra ou pergunta e a resposta certa; serve até para outros jogos de blefe, como perguntas difíceis). O moderador sempre pode reescrever a definição verdadeira com as próprias palavras para ela não se destacar.
+
 Regras do manual que o app segue:
 
 - **Leitura em voz alta:** por padrão os jogadores só veem as letras A, B, C… e votam pelo celular depois de ouvir o moderador ler. Assim o blefe continua no jeito de ler. Dá para mostrar os textos no celular em *Sala → Regras da sala*.

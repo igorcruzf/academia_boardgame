@@ -7,8 +7,6 @@ import {
   InputAdornment,
   Stack,
   TextField,
-  ToggleButton,
-  ToggleButtonGroup,
   Typography,
 } from '@mui/material';
 import { Edit as EditIcon, MeetingRoom as MeetingRoomIcon, ArrowForward as ArrowForwardIcon } from '@mui/icons-material';
@@ -20,6 +18,7 @@ import { cryptoAvailable } from '../sync/crypto';
 import { loadDeck } from '../game/deck';
 import { GameEvent, RoomSettings } from '../game/types';
 import { useFeedback } from '../ui/feedback';
+import { colors } from '../theme';
 
 export default function HomeScreen() {
   const navigate = useNavigate();
@@ -146,33 +145,65 @@ export default function HomeScreen() {
             ),
           }}
         />
-        {deckSize !== 0 && (
-          <Box sx={{ mb: 2 }}>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 0.75 }}>
-              De onde vêm as palavras?
-            </Typography>
-            <ToggleButtonGroup
-              exclusive
-              fullWidth
-              color="primary"
-              value={deck}
-              onChange={(_, v) => v && setDeck(v)}
-              aria-label="Origem das palavras"
-            >
-              <ToggleButton value="app" sx={{ textTransform: 'none', fontSize: '1rem', lineHeight: 1.2 }}>
-                Baralho do app
-              </ToggleButton>
-              <ToggleButton value="board" sx={{ textTransform: 'none', fontSize: '1rem', lineHeight: 1.2 }}>
-                Dicionário / tabuleiro
-              </ToggleButton>
-            </ToggleButtonGroup>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-              {deck === 'app'
-                ? `O moderador sorteia entre ${deckSize ?? '…'} palavras, já com a definição — não precisa do jogo físico.`
-                : 'O moderador digita a palavra e a definição do dicionário ou das cartas do jogo.'}
-            </Typography>
-          </Box>
-        )}
+        <Box sx={{ mb: 2 }}>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 0.75 }}>
+            Quais cartas vocês vão usar?
+          </Typography>
+          <Stack gap={1} role="radiogroup" aria-label="Cartas">
+            {(
+              [
+                {
+                  value: 'app',
+                  title: 'Cartas do app',
+                  text:
+                    deckSize === 0
+                      ? 'Baralho ainda vazio.'
+                      : `O moderador sorteia entre ${deckSize ?? '…'} palavras, já com a definição. Não precisa do jogo físico.`,
+                  disabled: deckSize === 0,
+                },
+                {
+                  value: 'board',
+                  title: 'Cartas físicas / livre',
+                  text: 'O moderador digita a palavra (ou pergunta) e a resposta certa. Serve com as cartas do jogo, um dicionário ou para outros jogos de blefe, como perguntas muito difíceis.',
+                  disabled: false,
+                },
+              ] as const
+            ).map((opt) => {
+              const selected = deck === opt.value;
+              return (
+                <Box
+                  key={opt.value}
+                  component="button"
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  disabled={opt.disabled}
+                  onClick={() => setDeck(opt.value)}
+                  sx={{
+                    all: 'unset',
+                    boxSizing: 'border-box',
+                    width: '100%',
+                    cursor: opt.disabled ? 'default' : 'pointer',
+                    opacity: opt.disabled ? 0.5 : 1,
+                    p: 1.5,
+                    borderRadius: 3,
+                    bgcolor: selected ? colors.yellow : 'background.paper',
+                    border: `${selected ? 2 : 1}px solid ${selected ? colors.primaryStrong : 'rgba(7,27,207,0.18)'}`,
+                    '&:focus-visible': { outline: `3px solid ${colors.primaryWeak}` },
+                  }}
+                >
+                  <Typography fontWeight={700} sx={{ color: colors.primaryStrong }}>
+                    {selected ? '● ' : '○ '}
+                    {opt.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {opt.text}
+                  </Typography>
+                </Box>
+              );
+            })}
+          </Stack>
+        </Box>
         <Button fullWidth size="large" variant="contained" onClick={() => void createRoom()}>
           Criar sala nova
         </Button>

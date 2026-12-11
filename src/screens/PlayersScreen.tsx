@@ -182,7 +182,7 @@ function RoomSettingsSection() {
   return (
     <Section title="Regras da sala">
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-        Palavras
+        Cartas
       </Typography>
       <ToggleButtonGroup
         exclusive
@@ -193,10 +193,10 @@ function RoomSettingsSection() {
         aria-label="Origem das palavras"
       >
         <ToggleButton value="app" sx={{ textTransform: 'none', fontSize: '1rem' }}>
-          Baralho do app
+          Cartas do app
         </ToggleButton>
         <ToggleButton value="board" sx={{ textTransform: 'none', fontSize: '1rem' }}>
-          Dicionário / tabuleiro
+          Cartas físicas / livre
         </ToggleButton>
       </ToggleButtonGroup>
 

@@ -20,6 +20,11 @@ export interface RoomApi {
 
 const RoomContext = createContext<RoomApi | null>(null);
 
+/** Igual a useRoom, mas devolve null fora de uma sala. */
+export function useOptionalRoom(): RoomApi | null {
+  return useContext(RoomContext);
+}
+
 export function useRoom(): RoomApi {
   const ctx = useContext(RoomContext);
   if (!ctx) throw new Error('RoomProvider ausente');
