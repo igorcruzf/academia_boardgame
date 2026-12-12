@@ -5,6 +5,7 @@ import {
   Button,
   Divider,
   InputAdornment,
+  Link,
   Stack,
   TextField,
   Typography,
@@ -239,6 +240,11 @@ export default function HomeScreen() {
           </Button>
         </Stack>
       </Section>
+      <Typography variant="body2" color="text.secondary" textAlign="center" sx={{ mt: 3 }}>
+        <Link href="https://igorcruzf.github.io/" underline="hover" color="inherit">
+          ← Mais jogos na <b>Igoteca</b>
+        </Link>
+      </Typography>
     </Page>
   );
 }
