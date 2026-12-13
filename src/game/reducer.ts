@@ -9,6 +9,7 @@ import {
   RoomSettings,
   RoomState,
   Submission,
+  VotingMode,
 } from './types';
 
 /** Normaliza uma palavra para comparação (sem acento, minúscula, sem espaços extras). */
@@ -54,12 +55,18 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
 
   // Configurações da sala (última escrita vence, campo a campo)
   const settings: RoomSettings = { ...DEFAULT_SETTINGS, points: { ...DEFAULT_SETTINGS.points } };
+  // Linha do tempo do jeito de votar: cada rodada usa o que valia quando a leitura dela começou.
+  const votingChanges: { ts: number; voting: VotingMode }[] = [];
   const usedWords = new Set<string>();
   const usedCards = new Set<number>();
   for (const ev of sorted) {
     if (ev.type === 'settings_set') {
       if (ev.settings.deck) settings.deck = ev.settings.deck;
       if (typeof ev.settings.showTexts === 'boolean') settings.showTexts = ev.settings.showTexts;
+      if (ev.settings.voting === 'spoken' || ev.settings.voting === 'secret') {
+        settings.voting = ev.settings.voting;
+        votingChanges.push({ ts: ev.ts, voting: ev.settings.voting });
+      }
       if (ev.settings.points) settings.points = { ...settings.points, ...ev.settings.points };
     } else if (ev.type === 'word_set' && ev.word) {
       usedWords.add(normalizeWord(ev.word));
@@ -98,12 +105,19 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
       if (round) round.scores = { ...ev.scores };
     }
   }
+  const votingAt = (ts: number): VotingMode => {
+    let mode = DEFAULT_SETTINGS.voting;
+    for (const c of votingChanges) if (c.ts <= ts) mode = c.voting;
+    return mode;
+  };
+  const rules = { votingAt, current: settings.voting };
   // Moderador e palavra de cada rodada encerrada (para o histórico)
   for (const round of Array.from(closed.values())) {
     const summary = replayRound(
       roundEvents.filter((ev) => ev.round === round.number && ev.ts <= round.closedAt),
       game,
       round.number,
+      rules,
     );
     round.moderatorId = summary.moderatorId;
     round.word = summary.word;
@@ -118,6 +132,7 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
     roundEvents.filter((ev) => ev.round === currentNumber),
     game,
     currentNumber,
+    rules,
   );
   if (current.moderatorId && playersById[current.moderatorId]?.removed) {
     const removedId = current.moderatorId;
@@ -163,16 +178,24 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
   };
 }
 
-function emptyRound(game: number, number: number): CurrentRound {
-  return { game, number, word: '', submissions: {}, phase: 'writing', order: [], votes: {} };
+function emptyRound(game: number, number: number, voting: VotingMode = DEFAULT_SETTINGS.voting): CurrentRound {
+  return { game, number, word: '', submissions: {}, phase: 'writing', order: [], votes: {}, voting };
+}
+
+interface VotingRules {
+  /** Jeito de votar que valia num instante do log. */
+  votingAt: (ts: number) => VotingMode;
+  /** O que vale agora (para rodadas que ainda não chegaram à leitura). */
+  current: VotingMode;
 }
 
 function replayRound(
   events: Extract<GameEvent, { round: number }>[],
   game: number,
   number: number,
+  rules: VotingRules = { votingAt: () => DEFAULT_SETTINGS.voting, current: DEFAULT_SETTINGS.voting },
 ): CurrentRound {
-  const round = emptyRound(game, number);
+  const round = emptyRound(game, number, rules.current);
   const resetModeratorData = () => {
     // A definição falsa do moderador anterior e as marcações dele deixam de valer.
     for (const sub of Object.values(round.submissions)) {
@@ -184,6 +207,7 @@ function replayRound(
     round.phase = 'writing';
     round.order = [];
     round.votes = {};
+    round.voting = rules.current;
   };
 
   for (const ev of events) {
@@ -237,9 +261,14 @@ function replayRound(
           if (ev.phase === 'writing') {
             round.order = [];
             round.votes = {};
+            round.voting = rules.current;
           } else {
             if (round.phase === 'writing') {
               for (const sub of Object.values(round.submissions)) sub.late = false;
+              // O jeito de votar fica fixo do começo da leitura até o fim da rodada.
+              // O evento que abre a leitura traz o modo; logs antigos caem na linha do tempo das regras
+              // (que depende do relógio de cada celular).
+              round.voting = ev.voting === 'spoken' || ev.voting === 'secret' ? ev.voting : rules.votingAt(ev.ts);
             }
             if (ev.order.length || ev.phase === 'reading') round.order = [...ev.order];
           }
@@ -251,8 +280,13 @@ function replayRound(
         const allowed =
           (round.phase === 'reading' && (ev.by === ev.voter || byModerator)) ||
           (round.phase === 'revealed' && byModerator);
-        if (!allowed || ev.voter === round.moderatorId || ev.choice === ev.voter) break;
+        // No voto falado vale votar na própria definição (blefe, não dá ponto).
+        const selfOk = round.voting === 'spoken';
+        if (!allowed || ev.voter === round.moderatorId || (ev.choice === ev.voter && !selfOk)) break;
         if (round.submissions[ev.voter]?.close) break; // quem acertou a definição não vota
+        // No voto falado o voto é anunciado em voz alta: depois de votar o jogador não troca mais
+        // (dois toques rápidos não viram dois votos). O moderador ainda corrige.
+        if (round.voting === 'spoken' && !byModerator && round.votes[ev.voter] !== undefined) break;
         if (ev.choice === '') delete round.votes[ev.voter];
         else if (ev.choice === CORRECT_KEY || round.submissions[ev.choice]) round.votes[ev.voter] = ev.choice;
         break;

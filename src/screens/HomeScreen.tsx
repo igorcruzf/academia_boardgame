@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Box,
   Button,
+  Collapse,
   Divider,
   InputAdornment,
   Link,
@@ -10,16 +11,22 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { Edit as EditIcon, MeetingRoom as MeetingRoomIcon, ArrowForward as ArrowForwardIcon } from '@mui/icons-material';
+import {
+  Edit as EditIcon,
+  MeetingRoom as MeetingRoomIcon,
+  ArrowForward as ArrowForwardIcon,
+  ExpandMore as ExpandMoreIcon,
+  ExpandLess as ExpandLessIcon,
+} from '@mui/icons-material';
 import { Brand, Page, Section } from '../ui/common';
 import { storage } from '../storage';
 import { newRoomCode, normalizeCode, uuid } from '../game/ids';
 import { LIMITS } from '../game/validate';
 import { cryptoAvailable } from '../sync/crypto';
 import { deckWordCount, loadDeck } from '../game/deck';
-import { GameEvent, RoomSettings } from '../game/types';
+import { DEFAULT_SETTINGS, GameEvent, RoomSettings, SettingsPatch } from '../game/types';
 import { useFeedback } from '../ui/feedback';
-import { colors } from '../theme';
+import { ChoiceCards, ReadingAndPoints, VotingChoice } from './RulesFields';
 
 export default function HomeScreen() {
   const navigate = useNavigate();
@@ -31,6 +38,19 @@ export default function HomeScreen() {
   const [codeError, setCodeError] = useState('');
   const [deck, setDeck] = useState<RoomSettings['deck']>('app');
   const [deckSize, setDeckSize] = useState<number | null>(null);
+  // Regras escolhidas na criação: voto falado por padrão (como na mesa), o resto no padrão do app.
+  const [rules, setRules] = useState<Pick<RoomSettings, 'voting' | 'showTexts' | 'points'>>({
+    voting: 'spoken',
+    showTexts: DEFAULT_SETTINGS.showTexts,
+    points: { ...DEFAULT_SETTINGS.points },
+  });
+  const [moreRules, setMoreRules] = useState(false);
+  const patchRules = (patch: SettingsPatch) =>
+    setRules((r) => ({
+      voting: patch.voting ?? r.voting,
+      showTexts: patch.showTexts ?? r.showTexts,
+      points: { ...r.points, ...patch.points },
+    }));
   const { confirm } = useFeedback();
 
   useEffect(() => {
@@ -66,10 +86,16 @@ export default function HomeScreen() {
     const newCode = newRoomCode();
     const playerId = uuid();
     const now = Date.now();
-    // A sala nasce com o criador e a escolha de baralho já no log.
+    // A sala nasce com o criador e as regras escolhidas já no log.
     const initial: GameEvent[] = [
       { id: uuid(), ts: now, by: playerId, type: 'player_joined', playerId, name: trimmedName },
-      { id: uuid(), ts: now + 1, by: playerId, type: 'settings_set', settings: { deck } },
+      {
+        id: uuid(),
+        ts: now + 1,
+        by: playerId,
+        type: 'settings_set',
+        settings: { deck, voting: rules.voting, showTexts: rules.showTexts, points: { ...rules.points } },
+      },
     ];
     storage.saveEvents(newCode, initial);
     storage.setSession({ code: newCode, playerId, name: trimmedName });
@@ -150,60 +176,43 @@ export default function HomeScreen() {
           <Typography variant="body2" color="text.secondary" sx={{ mb: 0.75 }}>
             Quais cartas vocês vão usar?
           </Typography>
-          <Stack gap={1} role="radiogroup" aria-label="Cartas">
-            {(
-              [
-                {
-                  value: 'app',
-                  title: 'Cartas do app',
-                  text:
-                    deckSize === 0
-                      ? 'Baralho ainda vazio.'
-                      : `O moderador sorteia cartas com 5 palavras e as definições no verso (${deckSize ?? '…'} palavras). Não precisa do jogo físico.`,
-                  disabled: deckSize === 0,
-                },
-                {
-                  value: 'board',
-                  title: 'Cartas físicas / livre',
-                  text: 'O moderador digita a palavra (ou pergunta) e a resposta certa. Serve com as cartas do jogo, um dicionário ou para outros jogos de blefe, como perguntas muito difíceis.',
-                  disabled: false,
-                },
-              ] as const
-            ).map((opt) => {
-              const selected = deck === opt.value;
-              return (
-                <Box
-                  key={opt.value}
-                  component="button"
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  disabled={opt.disabled}
-                  onClick={() => setDeck(opt.value)}
-                  sx={{
-                    all: 'unset',
-                    boxSizing: 'border-box',
-                    width: '100%',
-                    cursor: opt.disabled ? 'default' : 'pointer',
-                    opacity: opt.disabled ? 0.5 : 1,
-                    p: 1.5,
-                    borderRadius: 3,
-                    bgcolor: selected ? colors.yellow : 'background.paper',
-                    border: `${selected ? 2 : 1}px solid ${selected ? colors.primaryStrong : 'rgba(7,27,207,0.18)'}`,
-                    '&:focus-visible': { outline: `3px solid ${colors.primaryWeak}` },
-                  }}
-                >
-                  <Typography fontWeight={700} sx={{ color: colors.primaryStrong }}>
-                    {selected ? '● ' : '○ '}
-                    {opt.title}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {opt.text}
-                  </Typography>
-                </Box>
-              );
-            })}
-          </Stack>
+          <ChoiceCards
+            label="Cartas"
+            value={deck}
+            onChange={setDeck}
+            options={[
+              {
+                value: 'app',
+                title: 'Cartas do app',
+                text:
+                  deckSize === 0
+                    ? 'Baralho ainda vazio.'
+                    : `O moderador sorteia cartas com 5 palavras e as definições no verso (${deckSize ?? '…'} palavras). Não precisa do jogo físico.`,
+                disabled: deckSize === 0,
+              },
+              {
+                value: 'board',
+                title: 'Cartas físicas / livre',
+                text: 'O moderador digita a palavra (ou pergunta) e a resposta certa. Serve com as cartas do jogo, um dicionário ou para outros jogos de blefe, como perguntas muito difíceis.',
+              },
+            ]}
+          />
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 2, mb: 0.75 }}>
+            Como vocês vão votar?
+          </Typography>
+          <VotingChoice value={rules.voting} onChange={(voting) => patchRules({ voting })} />
+          <Button
+            size="small"
+            sx={{ mt: 1 }}
+            onClick={() => setMoreRules((v) => !v)}
+            endIcon={moreRules ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+            aria-expanded={moreRules}
+          >
+            Leitura e pontuação
+          </Button>
+          <Collapse in={moreRules}>
+            <ReadingAndPoints rules={rules} onChange={patchRules} />
+          </Collapse>
         </Box>
         <Button fullWidth size="large" variant="contained" onClick={() => void createRoom()}>
           Criar sala nova

@@ -44,7 +44,8 @@ export type GameEvent =
       })
   /** Moderador marca a definição de um jogador como igual/muito próxima da verdadeira. */
   | (EventBase & RoundScoped & { type: 'submission_marked'; playerId: string; close: boolean })
-  | (EventBase & RoundScoped & { type: 'phase_set'; phase: Phase; order: string[] })
+  /** `voting`: jeito de votar da rodada, gravado quando a leitura começa (logs antigos não têm). */
+  | (EventBase & RoundScoped & { type: 'phase_set'; phase: Phase; order: string[]; voting?: VotingMode })
   /** Voto de `voter` (o próprio jogador, ou o moderador registrando por ele). */
   | (EventBase & RoundScoped & { type: 'vote_cast'; voter: string; choice: string })
   | (EventBase & { type: 'settings_set'; settings: SettingsPatch })
@@ -78,9 +79,18 @@ export interface PointRules {
   close: number;
 }
 
+/**
+ * spoken: voto falado na roda. A ordem é a da mesa (o app não sabe quem senta onde): cada um, na sua vez,
+ *   anuncia o voto em voz alta e toca na letra. Os votos ficam abertos na tela. Vale votar na própria
+ *   definição para blefar (não dá ponto).
+ * secret: cada um vota escondido no celular, a qualquer momento da leitura, e não vota na própria.
+ */
+export type VotingMode = 'spoken' | 'secret';
+
 export interface RoomSettings {
   /** De onde vêm as palavras: baralho embutido no app ou dicionário/tabuleiro físico. */
   deck: 'app' | 'board';
+  voting: VotingMode;
   /**
    * Mostrar o texto das definições no celular dos jogadores durante a leitura.
    * Desligado (padrão), o moderador lê em voz alta e os jogadores só veem as letras A, B, C…
@@ -90,8 +100,10 @@ export interface RoomSettings {
   points: PointRules;
 }
 
+// Salas antigas (sem `voting` no log) continuam no voto secreto; salas novas escolhem na criação.
 export const DEFAULT_SETTINGS: RoomSettings = {
   deck: 'app',
+  voting: 'secret',
   showTexts: false,
   points: { correct: 2, perVote: 1, moderatorNobody: 3, close: 3 },
 };
@@ -133,6 +145,11 @@ export interface CurrentRound {
   order: string[];
   /** Votos: id do votante -> chave da carta escolhida. */
   votes: Record<string, string>;
+  /**
+   * Jeito de votar desta rodada: fica fixo quando a leitura começa (mudar nas regras vale da próxima
+   * leitura em diante). Antes da leitura, acompanha as regras da sala.
+   */
+  voting: VotingMode;
 }
 
 export interface ClosedRound {

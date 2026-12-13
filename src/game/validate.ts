@@ -25,6 +25,7 @@ function isSettings(v: unknown): boolean {
   const s = v as Record<string, unknown>;
   if (s.deck !== undefined && s.deck !== 'app' && s.deck !== 'board') return false;
   if (s.showTexts !== undefined && typeof s.showTexts !== 'boolean') return false;
+  if (s.voting !== undefined && s.voting !== 'spoken' && s.voting !== 'secret') return false;
   if (s.points !== undefined) {
     if (!s.points || typeof s.points !== 'object') return false;
     const p = s.points as Record<string, unknown>;
@@ -70,7 +71,8 @@ export function isValidEvent(v: unknown): v is GameEvent {
         (e.phase === 'writing' || e.phase === 'reading' || e.phase === 'revealed') &&
         Array.isArray(e.order) &&
         e.order.length <= 100 &&
-        e.order.every(isId)
+        e.order.every(isId) &&
+        (e.voting === undefined || e.voting === 'spoken' || e.voting === 'secret')
       );
     case 'vote_cast':
       return roundOk && isId(e.voter) && isStr(e.choice, 64);

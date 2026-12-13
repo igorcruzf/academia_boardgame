@@ -187,6 +187,64 @@ describe('votação e pontuação automática', () => {
     expect(deriveState(events).current.votes).toEqual({ b: CORRECT_KEY, c: 'b', d: 'b' });
   });
 
+  it('voto falado: vale votar na própria (blefe, sem ponto)', () => {
+    const spoken = ev('a', { type: 'settings_set', settings: { voting: 'spoken' } }, 1);
+    const events = [spoken, ...readingRound(), vote('b', 'b', 'b'), vote('c', 'c', 'b')];
+    const s = deriveState(events);
+    expect(s.current.voting).toBe('spoken');
+    expect(s.current.votes).toEqual({ b: 'b', c: 'b' });
+    const scores = computeScores(s.current, ['a', 'b', 'c', 'd'], DEFAULT_SETTINGS.points);
+    // só o voto do Caio dá ponto para a Bia; ninguém acertou, então a moderadora leva os dela
+    expect(scores).toEqual({ a: DEFAULT_SETTINGS.points.moderatorNobody, b: DEFAULT_SETTINGS.points.perVote, c: 0, d: 0 });
+  });
+
+  it('o jeito de votar fica fixo da leitura até o fim da rodada; mudar vale da próxima leitura', () => {
+    const spoken = ev('a', { type: 'settings_set', settings: { voting: 'spoken' } }, 1);
+    const events = [spoken, ...readingRound(), vote('b', 'b', 'b')];
+    // trocar para secreto no meio da leitura não apaga o blefe já anunciado
+    events.push(ev('a', { type: 'settings_set', settings: { voting: 'secret' } }));
+    events.push(vote('c', 'c', 'c')); // ainda é voto falado nesta rodada
+    let s = deriveState(events);
+    expect(s.current.voting).toBe('spoken');
+    expect(s.settings.voting).toBe('secret');
+    expect(s.current.votes).toEqual({ b: 'b', c: 'c' });
+
+    // voltar para a escrita e ler de novo: agora vale o secreto
+    events.push(ev('a', { type: 'phase_set', game: 1, round: 1, phase: 'writing', order: [] }));
+    events.push(ev('a', { type: 'phase_set', game: 1, round: 1, phase: 'reading', order: ['b', CORRECT_KEY, 'c'] }));
+    events.push(vote('b', 'b', 'b'));
+    s = deriveState(events);
+    expect(s.current.voting).toBe('secret');
+    expect(s.current.votes).toEqual({});
+  });
+
+  it('o modo gravado no evento da leitura vale mesmo com relógio atrasado de outro celular', () => {
+    const events = [...readingRound()];
+    const reading = events[events.length - 1] as { voting?: string };
+    reading.voting = 'spoken';
+    // alguém com o relógio atrasado muda para secreto "antes" da leitura, chegando depois
+    events.push(ev('a', { type: 'settings_set', settings: { voting: 'secret' } }, 1));
+    events.push(vote('b', 'b', 'b'));
+    const s = deriveState(events);
+    expect(s.current.voting).toBe('spoken');
+    expect(s.current.votes).toEqual({ b: 'b' });
+  });
+
+  it('no voto falado o jogador não troca o voto, mas o moderador corrige', () => {
+    const events = [...readingRound()];
+    (events[events.length - 1] as { voting?: string }).voting = 'spoken';
+    events.push(vote('b', 'b', 'c'));
+    events.push(vote('b', 'b', CORRECT_KEY));
+    expect(deriveState(events).current.votes).toEqual({ b: 'c' });
+    events.push(vote('a', 'b', CORRECT_KEY)); // moderador corrige
+    expect(deriveState(events).current.votes).toEqual({ b: CORRECT_KEY });
+  });
+
+  it('valida o modo de votação', () => {
+    expect(isValidEvent({ id: 'x', ts: 1, by: 'a', type: 'settings_set', settings: { voting: 'spoken' } })).toBe(true);
+    expect(isValidEvent({ id: 'x', ts: 1, by: 'a', type: 'settings_set', settings: { voting: 'gritado' } })).toBe(false);
+  });
+
   it('recusa voto na própria definição, do moderador, de terceiros e fora da leitura', () => {
     const events = [
       ...readingRound(),
@@ -304,6 +362,7 @@ describe('configurações e palavras usadas', () => {
     const s = deriveState(events);
     expect(s.settings).toEqual({
       deck: 'board',
+      voting: 'secret', // sala sem a escolha no log fica no voto secreto, como antes
       showTexts: false,
       points: { correct: 3, perVote: 1, moderatorNobody: 2, close: 3 },
     });

@@ -200,11 +200,12 @@ function PlayerFlow() {
 }
 
 function DefinitionEditor() {
-  const { state, playerId, dispatch } = useRoom();
+  const { code, state, playerId, dispatch } = useRoom();
   const { toast } = useFeedback();
   const { current } = state;
   const mine = current.submissions[playerId];
-  const draftKey = `academia:v2:draft:${state.game}:${current.number}`;
+  // Rascunho por sala: sem o código, o texto de outra sala na mesma rodada voltava na sala nova.
+  const draftKey = `academia:v2:draft:${code}:${state.game}:${current.number}`;
   const [editRequested, setEditRequested] = useState(false);
   const [text, setText] = useState(() => sessionStorage.getItem(draftKey) ?? '');
   // Editando quando ainda não enviou, quando pediu para editar ou quando a palavra mudou.
@@ -213,6 +214,13 @@ function DefinitionEditor() {
   useEffect(() => {
     sessionStorage.setItem(draftKey, text);
   }, [draftKey, text]);
+
+  // Rascunhos sem o código da sala (versão anterior) não servem para nada: apaga.
+  useEffect(() => {
+    for (const k of Object.keys(sessionStorage)) {
+      if (/^academia:v2:draft:\d+:\d+$/.test(k)) sessionStorage.removeItem(k);
+    }
+  }, []);
 
   const startEditing = () => {
     if (mine && !text.trim()) setText(mine.definition);
@@ -285,11 +293,22 @@ function DefinitionEditor() {
 
 /** Quem já enviou definição (writing) ou votou (reading), sem mostrar o conteúdo. */
 export function SubmissionStatus({ mode = 'submissions' }: { mode?: 'submissions' | 'votes' }) {
-  const { state, playerId } = useRoom();
+  const { state, playerId, isModerator } = useRoom();
   const { current } = state;
+  // Voto falado: os votos ficam abertos (todo mundo ouviu). A ordem é a da mesa, não a do app.
+  const spoken = mode === 'votes' && current.voting === 'spoken';
+  const order = readingOrder(current);
   const others = state.players.filter(
     (p) => p.id !== current.moderatorId && !(mode === 'votes' && current.submissions[p.id]?.close),
   );
+  const voteLabel = (id: string) => {
+    const choice = current.votes[id];
+    if (!choice) return '';
+    const idx = order.indexOf(choice);
+    // Só o próprio e o moderador sabem que foi na própria definição; para os outros é só a letra.
+    const own = choice === id && (id === playerId || isModerator) ? ' (a própria)' : '';
+    return idx >= 0 ? ` · ${letter(idx)}${own}` : '';
+  };
   if (!others.length) return null;
   const done = (id: string) =>
     mode === 'votes' ? !!current.votes[id] : !!current.submissions[id] && !current.submissions[id].stale;
@@ -303,7 +322,7 @@ export function SubmissionStatus({ mode = 'submissions' }: { mode?: 'submissions
             <Chip
               key={p.id}
               icon={ok ? <CheckCircleIcon /> : <HourglassEmptyIcon />}
-              label={p.id === playerId ? `${p.name} (você)` : p.name}
+              label={`${p.id === playerId ? `${p.name} (você)` : p.name}${spoken ? voteLabel(p.id) : ''}`}
               color={ok ? 'success' : 'default'}
               variant={ok ? 'filled' : 'outlined'}
             />
@@ -325,14 +344,18 @@ function VotingForPlayers() {
   const myVote = current.votes[playerId];
   const mine = current.submissions[playerId];
   const showTexts = state.settings.showTexts;
+  const spoken = current.voting === 'spoken';
+  // Voto falado: depois de anunciado o voto fica (o moderador corrige se precisar).
+  const locked = spoken && !!myVote;
 
   const vote = (key: string) => {
+    if (locked) return;
     dispatch({
       type: 'vote_cast',
       game: state.game,
       round: current.number,
       voter: playerId,
-      choice: myVote === key ? '' : key,
+      choice: !spoken && myVote === key ? '' : key,
     });
   };
 
@@ -353,6 +376,22 @@ function VotingForPlayers() {
   return (
     <>
       <WordBanner word={current.word} placeholder="—" />
+      {spoken ? (
+        <Alert severity="info" icon={<HowToVoteIcon />}>
+          {myVote ? (
+            <>
+              Você votou na <strong>{letter(order.indexOf(myVote))}</strong>
+              {myVote === playerId ? ' (a sua: blefe!)' : ''}. Errou o toque? Peça para {name(current.moderatorId ?? '')}{' '}
+              corrigir.
+            </>
+          ) : (
+            <>
+              <strong>Voto falado na roda:</strong> quando chegar a sua vez na mesa, anuncie seu voto em voz alta e
+              toque na mesma letra. Vale votar na sua própria definição para blefar (não dá ponto).
+            </>
+          )}
+        </Alert>
+      ) : (
       <Alert severity="info" icon={<HowToVoteIcon />}>
         {showTexts ? (
           <>
@@ -366,6 +405,7 @@ function VotingForPlayers() {
           </>
         )}
       </Alert>
+      )}
       {myLetter >= 0 && (
         <Typography textAlign="center" color="text.secondary">
           A sua é a <strong>{letter(myLetter)}</strong> — faça cara de paisagem.
@@ -385,6 +425,7 @@ function VotingForPlayers() {
             key === CORRECT_KEY ? current.correct?.definition : current.submissions[key]?.definition;
           const isMine = key === playerId;
           const selected = myVote === key;
+          const off = (isMine && !spoken) || locked;
           return (
             <Box
               key={key}
@@ -393,14 +434,15 @@ function VotingForPlayers() {
               role="radio"
               aria-checked={selected}
               aria-label={`Definição ${letter(idx)}${isMine ? ' (sua)' : ''}`}
-              disabled={isMine}
+              disabled={off}
               onClick={() => vote(key)}
               sx={{
                 all: 'unset',
                 boxSizing: 'border-box',
                 display: 'block',
                 width: '100%',
-                cursor: isMine ? 'default' : 'pointer',
+                cursor: off ? 'default' : 'pointer',
+                opacity: locked && !selected ? 0.55 : 1,
                 p: 2,
                 borderRadius: 3,
                 textAlign: showTexts ? 'left' : 'center',
@@ -432,7 +474,7 @@ function VotingForPlayers() {
               ) : (
                 <>
                   <Typography
-                    sx={{ fontSize: '2.2rem', fontWeight: 700, lineHeight: 1.1, color: isMine ? 'text.disabled' : colors.primaryStrong }}
+                    sx={{ fontSize: '2.2rem', fontWeight: 700, lineHeight: 1.1, color: isMine && !spoken ? 'text.disabled' : colors.primaryStrong }}
                   >
                     {letter(idx)}
                   </Typography>
@@ -450,6 +492,7 @@ function VotingForPlayers() {
           Você não enviou definição nesta rodada, mas pode votar.
         </Typography>
       )}
+      {spoken && <SubmissionStatus mode="votes" />}
     </>
   );
 }

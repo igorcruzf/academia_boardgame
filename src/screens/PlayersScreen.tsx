@@ -8,10 +8,8 @@ import {
   DialogContent,
   DialogTitle,
   Divider,
-  FormControlLabel,
   IconButton,
   Stack,
-  Switch,
   TextField,
   ToggleButton,
   ToggleButtonGroup,
@@ -19,8 +17,9 @@ import {
 } from '@mui/material';
 import { PersonRemove as PersonRemoveIcon, Edit as EditIcon, IosShare as ShareIcon } from '@mui/icons-material';
 import { useRoom } from '../room/RoomContext';
-import { Page, ScoreStepper, Section } from '../ui/common';
-import { PointRules } from '../game/types';
+import { Page, Section } from '../ui/common';
+import { SettingsPatch } from '../game/types';
+import { ReadingAndPoints, VotingChoice } from './RulesFields';
 import { useFeedback } from '../ui/feedback';
 import { Session } from '../storage';
 import { LIMITS } from '../game/validate';
@@ -166,18 +165,7 @@ export default function PlayersScreen({
 function RoomSettingsSection() {
   const { state, dispatch } = useRoom();
   const { settings } = state;
-  const setPoints = (key: keyof PointRules, value: number) =>
-    dispatch({
-      type: 'settings_set',
-      settings: { points: { [key]: Math.max(0, Math.min(20, value)) } },
-    });
-
-  const rules: { key: keyof PointRules; label: string }[] = [
-    { key: 'correct', label: 'Acertou a definição verdadeira' },
-    { key: 'perVote', label: 'Por voto recebido no seu blefe' },
-    { key: 'close', label: 'Escreveu igual à verdadeira' },
-    { key: 'moderatorNobody', label: 'Moderador, se ninguém acertar' },
-  ];
+  const set = (patch: SettingsPatch) => dispatch({ type: 'settings_set', settings: patch });
 
   return (
     <Section title="Regras da sala">
@@ -189,7 +177,7 @@ function RoomSettingsSection() {
         fullWidth
         color="primary"
         value={settings.deck}
-        onChange={(_, v) => v && v !== settings.deck && dispatch({ type: 'settings_set', settings: { deck: v } })}
+        onChange={(_, v) => v && v !== settings.deck && set({ deck: v })}
         aria-label="Origem das palavras"
       >
         <ToggleButton value="app" sx={{ textTransform: 'none', fontSize: '1rem' }}>
@@ -200,36 +188,13 @@ function RoomSettingsSection() {
         </ToggleButton>
       </ToggleButtonGroup>
 
-      <FormControlLabel
-        sx={{ mt: 2, alignItems: 'flex-start' }}
-        control={
-          <Switch
-            checked={settings.showTexts}
-            onChange={(e) => dispatch({ type: 'settings_set', settings: { showTexts: e.target.checked } })}
-          />
-        }
-        label={
-          <Box sx={{ pt: 1 }}>
-            <Typography>Mostrar as definições no celular dos jogadores</Typography>
-            <Typography variant="body2" color="text.secondary">
-              Desligado, o moderador lê em voz alta e cada um só vê as letras para votar — o blefe continua no jeito
-              de ler, como no tabuleiro.
-            </Typography>
-          </Box>
-        }
-      />
-
       <Typography variant="body2" color="text.secondary" sx={{ mt: 2.5, mb: 1 }}>
-        Pontuação automática (o moderador ainda pode ajustar em cada rodada)
+        Votação (vale a partir da próxima leitura)
       </Typography>
-      <Stack divider={<Divider flexItem />} gap={1}>
-        {rules.map((r) => (
-          <Stack key={r.key} direction="row" alignItems="center" justifyContent="space-between" gap={1}>
-            <Typography sx={{ minWidth: 0 }}>{r.label}</Typography>
-            <ScoreStepper label={r.label} value={settings.points[r.key]} onChange={(v) => setPoints(r.key, v)} />
-          </Stack>
-        ))}
-      </Stack>
+      <VotingChoice value={settings.voting} onChange={(v) => v !== settings.voting && set({ voting: v })} />
+
+      <ReadingAndPoints rules={settings} onChange={set} />
     </Section>
   );
 }
+

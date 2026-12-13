@@ -189,7 +189,13 @@ function WritingPhase({ uiKey }: { uiKey: string }) {
       });
       if (!ok) return;
     }
-    dispatch({ type: 'phase_set', ...round, phase: 'reading', order: shuffle(readableKeys(current)) });
+    dispatch({
+      type: 'phase_set',
+      ...round,
+      phase: 'reading',
+      order: shuffle(readableKeys(current)),
+      voting: state.settings.voting,
+    });
   };
 
   const release = async () => {
@@ -790,6 +796,8 @@ function ReadingPhase({ uiKey }: { uiKey: string }) {
   );
   const closeIds = closeAuthors(current);
   const notVoted = voters.filter((p) => !current.votes[p.id]);
+  const spoken = current.voting === 'spoken';
+  const registerVote = (voter: string, key: string) => dispatch({ type: 'vote_cast', ...round, voter, choice: key });
 
   const go = (delta: number) => setIndex((i) => Math.min(Math.max(i + delta, 0), order.length - 1));
   const swipe = useSwipe(
@@ -840,9 +848,11 @@ function ReadingPhase({ uiKey }: { uiKey: string }) {
     <>
       <WordBanner word={current.word} placeholder="" />
       <Alert severity="info">
-        {state.settings.showTexts
-          ? 'Leia as definições em voz alta. Os jogadores também veem os textos e votam pelo celular.'
-          : 'Leia as definições em voz alta, com a letra de cada uma. Os jogadores só veem as letras e votam pelo celular.'}
+        {spoken
+          ? 'Leia as definições em voz alta, com a letra de cada uma. Depois, seguindo a roda a partir de quem está ao seu lado, cada um anuncia o voto em voz alta e toca na letra.'
+          : state.settings.showTexts
+            ? 'Leia as definições em voz alta. Os jogadores também veem os textos e votam pelo celular.'
+            : 'Leia as definições em voz alta, com a letra de cada uma. Os jogadores só veem as letras e votam pelo celular.'}
       </Alert>
       {closeIds.length > 0 && (
         <Alert severity="success">
@@ -952,6 +962,39 @@ function ReadingPhase({ uiKey }: { uiKey: string }) {
       )}
 
       <SubmissionStatus mode="votes" />
+
+      {spoken && voters.length > 0 && (
+        <Section title="Votos anunciados">
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+            Quem estiver sem celular: registre aqui o voto que a pessoa anunciou. Também serve para corrigir um toque
+            errado.
+          </Typography>
+          <Stack gap={1.25}>
+            {voters.map((p) => (
+              <TextField
+                key={p.id}
+                select
+                size="small"
+                label={`Voto de ${p.name}`}
+                value={current.votes[p.id] ?? ''}
+                onChange={(e) => registerVote(p.id, e.target.value)}
+              >
+                <MenuItem value="">
+                  <em>Não votou</em>
+                </MenuItem>
+                {order.map((key, i) => (
+                  <MenuItem key={key} value={key}>
+                    Definição {letter(i)}
+                    {/* autores só com "mostrar autores" ligado: o celular costuma ficar à vista na leitura */}
+                    {showAuthors &&
+                      (key === CORRECT_KEY ? ' (verdadeira)' : key === p.id ? ' (a própria)' : ` (${name(key)})`)}
+                  </MenuItem>
+                ))}
+              </TextField>
+            ))}
+          </Stack>
+        </Section>
+      )}
 
       <Button fullWidth size="large" variant="contained" startIcon={<VisibilityIcon />} onClick={() => void reveal()}>
         Revelar resultado
@@ -1077,7 +1120,7 @@ function RevealPhase({ uiKey }: { uiKey: string }) {
                       <em>Não votou</em>
                     </MenuItem>
                     {order
-                      .filter((key) => key !== p.id)
+                      .filter((key) => key !== p.id || current.voting === 'spoken')
                       .map((key) => (
                         <MenuItem key={key} value={key}>
                           Definição {letter(order.indexOf(key))}

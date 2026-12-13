@@ -16,7 +16,7 @@ Publicado em: https://igorcruzf.github.io/academia_boardgame
    aparece no celular de todos.
 5. Os jogadores enviam suas definições (podem editar até a leitura começar).
 6. O moderador **começa a leitura**: as definições aparecem numeradas, em ordem sorteada, e cada
-   jogador **vota tocando na definição** que acha verdadeira (dá para trocar o voto).
+   jogador **vota tocando na definição** que acha verdadeira (no voto falado, anunciando em voz alta na sua vez da roda).
 7. O moderador **revela o resultado** (todos veem autores e votos), confere a **pontuação
    calculada pelos votos**, ajusta se precisar e **encerra a rodada**.
 
@@ -54,7 +54,9 @@ Regras do manual que o app segue:
 - **Leitura em voz alta:** por padrão os jogadores só veem as letras A, B, C… e votam pelo celular depois de ouvir o moderador ler. Assim o blefe continua no jeito de ler. Dá para mostrar os textos no celular em *Sala → Regras da sala*.
 - **3 ou 4 jogadores:** o moderador também escreve uma definição falsa. Votos nela não dão ponto por voto; ele só ganha os +3 se ninguém acertar.
 - **Mais de uma definição certa:** a rodada é anulada. Cada autor ganha +3 e o mesmo moderador sorteia outra palavra.
-- Ninguém vota na própria definição.
+- **Jeito de votar** (escolhido ao criar a sala; dá para trocar em *Sala → Regras da sala*, vale a partir da próxima leitura):
+  - **Voto falado na roda** (padrão): seguindo a roda da mesa a partir de quem está ao lado do moderador, cada um anuncia o voto em voz alta e toca na letra. Os votos ficam abertos na tela e não dá para trocar (o moderador corrige um toque errado). Vale votar na própria definição para blefar — esse voto não dá ponto.
+  - **Voto secreto no celular:** cada um vota escondido, quando quiser, e pode trocar até o resultado. Ninguém vota na própria definição.
 
 Quem votou fora do app (levantando a mão) pode ter o voto registrado pelo moderador na tela de
 resultado, e qualquer pontuação pode ser ajustada antes de encerrar a rodada.
