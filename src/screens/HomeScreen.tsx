@@ -28,6 +28,16 @@ import { DEFAULT_SETTINGS, GameEvent, RoomSettings, SettingsPatch } from '../gam
 import { useFeedback } from '../ui/feedback';
 import { ChoiceCards, ReadingAndPoints, VotingChoice } from './RulesFields';
 
+/** Regras resumidas, para quem abre o site sem conhecer o jogo. */
+const HOW_TO: readonly string[] = [
+  'Cada pessoa abre o site no próprio celular e entra na mesma sala. Precisa de 3 ou mais.',
+  'A cada rodada alguém é o moderador: sorteia uma carta, escolhe uma das palavras difíceis e conta para a mesa só a palavra. A definição verdadeira fica com ele.',
+  'Cada jogador escreve em segredo, no celular, uma definição inventada que pareça de dicionário.',
+  'O moderador lê todas em voz alta, em ordem sorteada, com a verdadeira no meio.',
+  'Cada um vota na definição que acha que é a verdadeira, em voz alta na roda ou em segredo no celular, como a mesa escolheu ao criar a sala.',
+  `Acertar a verdadeira vale ${DEFAULT_SETTINGS.points.correct} pontos, e cada voto que o seu blefe receber vale ${DEFAULT_SETTINGS.points.perVote}. Escreveu igual à verdadeira? ${DEFAULT_SETTINGS.points.close} pontos. Se ninguém acertar, o moderador ganha ${DEFAULT_SETTINGS.points.moderatorNobody}. Dá para mudar esses valores em “Leitura e pontuação”.`,
+];
+
 export default function HomeScreen() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -45,6 +55,7 @@ export default function HomeScreen() {
     points: { ...DEFAULT_SETTINGS.points },
   });
   const [moreRules, setMoreRules] = useState(false);
+  const [howTo, setHowTo] = useState(false);
   const patchRules = (patch: SettingsPatch) =>
     setRules((r) => ({
       voting: patch.voting ?? r.voting,
@@ -249,6 +260,27 @@ export default function HomeScreen() {
           </Button>
         </Stack>
       </Section>
+
+      <Section>
+        <Button
+          fullWidth
+          onClick={() => setHowTo((v) => !v)}
+          endIcon={howTo ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+          aria-expanded={howTo}
+        >
+          Como se joga
+        </Button>
+        <Collapse in={howTo}>
+          <Box component="ol" sx={{ m: 0, mt: 1, pl: 3 }}>
+            {HOW_TO.map((step) => (
+              <Typography key={step} component="li" sx={{ mb: 1 }}>
+                {step}
+              </Typography>
+            ))}
+          </Box>
+        </Collapse>
+      </Section>
+
       <Typography variant="body2" color="text.secondary" textAlign="center" sx={{ mt: 3 }}>
         <Link href="https://igorcruzf.github.io/" underline="hover" color="inherit">
           ← Mais jogos na <b>Igoteca</b>
