@@ -15,7 +15,7 @@ import {
   ToggleButtonGroup,
   Typography,
 } from '@mui/material';
-import { PersonRemove as PersonRemoveIcon, Edit as EditIcon, IosShare as ShareIcon } from '@mui/icons-material';
+import { ManageAccounts as PassHostIcon, PersonRemove as PersonRemoveIcon, Edit as EditIcon, IosShare as ShareIcon } from '@mui/icons-material';
 import { useRoom } from '../room/RoomContext';
 import { Page, Section } from '../ui/common';
 import { SettingsPatch } from '../game/types';
@@ -24,6 +24,7 @@ import { useFeedback } from '../ui/feedback';
 import { Session } from '../storage';
 import { LIMITS } from '../game/validate';
 import { roomLink, shareRoom } from '../room/share';
+import { mesa, tableHost } from '../room/mesa';
 
 export default function PlayersScreen({
   session,
@@ -34,6 +35,8 @@ export default function PlayersScreen({
 }) {
   const { state, playerId, dispatch, code, isOnline, presenceReady } = useRoom();
   const { confirm, toast } = useFeedback();
+  // Organizar (levar a mesa para outro jogo) só existe com a Mesa da Igoteca.
+  const hostId = mesa() ? tableHost(state, isOnline, presenceReady)?.id : undefined;
   const [renaming, setRenaming] = useState(false);
   const [newName, setNewName] = useState(session.name);
 
@@ -90,6 +93,7 @@ export default function PlayersScreen({
               <Typography fontWeight={700} noWrap sx={{ flex: 1, minWidth: 0 }}>
                 {p.name}
               </Typography>
+              {hostId === p.id && <Chip size="small" variant="outlined" label="organiza" />}
               {state.current.moderatorId === p.id && <Chip size="small" color="primary" label="moderando" />}
               {p.id === playerId ? (
                 <>
@@ -99,9 +103,16 @@ export default function PlayersScreen({
                   </IconButton>
                 </>
               ) : (
-                <IconButton aria-label={`Remover ${p.name}`} onClick={() => void remove(p.id, p.name)}>
-                  <PersonRemoveIcon />
-                </IconButton>
+                <>
+                  {hostId === playerId && isOnline(p.id) && (
+                    <IconButton aria-label={`Passar a organização para ${p.name}`} title="Passar a organização" onClick={() => mesa()?.passa(p.id)}>
+                      <PassHostIcon />
+                    </IconButton>
+                  )}
+                  <IconButton aria-label={`Remover ${p.name}`} onClick={() => void remove(p.id, p.name)}>
+                    <PersonRemoveIcon />
+                  </IconButton>
+                </>
               )}
             </Stack>
           ))}

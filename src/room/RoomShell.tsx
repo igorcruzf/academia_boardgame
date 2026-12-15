@@ -16,7 +16,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import { MoreVert as MoreVertIcon, IosShare as ShareIcon, Logout as LogoutIcon, Style as StyleIcon, EmojiEvents as EmojiEventsIcon, Group as GroupIcon, Home as HomeIcon } from '@mui/icons-material';
+import { MoreVert as MoreVertIcon, IosShare as ShareIcon, Logout as LogoutIcon, Style as StyleIcon, EmojiEvents as EmojiEventsIcon, Group as GroupIcon, Home as HomeIcon, Casino as CasinoIcon } from '@mui/icons-material';
 import { useRoom } from './RoomContext';
 import { Session } from '../storage';
 import { Brand, Page, Section } from '../ui/common';
@@ -27,6 +27,7 @@ import ScoreScreen from '../screens/ScoreScreen';
 import PlayersScreen from '../screens/PlayersScreen';
 import { useRoomNotifications, useTyping, useWakeLock } from './effects';
 import { shareRoom } from './share';
+import { mesa, useTable } from './mesa';
 
 export default function RoomShell({
   session,
@@ -53,6 +54,7 @@ export default function RoomShell({
     }
   }, [state.playersById, playerId, session.name, dispatch]);
 
+  useTable(room);
   useWakeLock();
   useRoomNotifications();
   const typing = useTyping();
@@ -161,6 +163,14 @@ export default function RoomShell({
               </ListItemIcon>
               Convidar pessoas
             </MenuItem>
+            {mesa() && (
+              <MenuItem onClick={() => (setMenuAnchor(null), mesa()?.estante())}>
+                <ListItemIcon>
+                  <CasinoIcon fontSize="small" />
+                </ListItemIcon>
+                Trocar de jogo
+              </MenuItem>
+            )}
             <MenuItem onClick={() => (setMenuAnchor(null), navigate('/'))}>
               <ListItemIcon>
                 <HomeIcon fontSize="small" />

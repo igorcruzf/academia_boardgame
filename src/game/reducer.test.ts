@@ -397,3 +397,38 @@ describe('configurações e palavras usadas', () => {
     expect(deriveState(events).usedWords).toEqual(['abaco']);
   });
 });
+
+describe('troca de jogo', () => {
+  it('vale a última combinada, e dá para desistir', () => {
+    const go = ev('a', { type: 'table_moved', to: 'cifra', code: 'ABCD' });
+    expect(deriveState([...baseRoom(), go]).moved).toEqual({ id: go.id, ts: go.ts, by: 'a', to: 'cifra', code: 'ABCD' });
+    const back = ev('a', { type: 'table_moved', to: '', code: '' });
+    expect(deriveState([...baseRoom(), go, back]).moved).toBeUndefined();
+  });
+
+  it('guarda quem criou a sala, mesmo que outra pessoa mude as regras depois', () => {
+    const events = [
+      ...baseRoom(),
+      ev('b', { type: 'settings_set', settings: { voting: 'spoken' } }),
+      ev('a', { type: 'settings_set', settings: { voting: 'secret' } }),
+    ];
+    expect(deriveState(events).createdBy).toBe('b');
+  });
+
+  it('guarda para quem a organização foi passada', () => {
+    expect(deriveState(baseRoom()).hostPass).toBeUndefined();
+    const first = ev('a', { type: 'host_passed', playerId: 'b' });
+    const last = ev('b', { type: 'host_passed', playerId: 'c' });
+    expect(deriveState([...baseRoom(), last, first].sort((x, y) => x.ts - y.ts)).hostPass).toEqual({ id: last.id, by: 'b', to: 'c' });
+    expect(isValidEvent({ id: 'x', ts: 1, by: 'a', type: 'host_passed' })).toBe(false);
+  });
+
+  it('descarta destino estranho vindo da rede', () => {
+    const base = { id: 'x', ts: 1, by: 'a', type: 'table_moved' };
+    expect(isValidEvent({ ...base, to: 'cifra', code: 'ABCD' })).toBe(true);
+    expect(isValidEvent({ ...base, to: '', code: '' })).toBe(true);
+    expect(isValidEvent({ ...base, to: '../evil', code: 'ABCD' })).toBe(false);
+    expect(isValidEvent({ ...base, to: 'cifra', code: '"><b' })).toBe(false);
+    expect(isValidEvent({ ...base, to: 'cifra' })).toBe(false);
+  });
+});

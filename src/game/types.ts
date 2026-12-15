@@ -57,7 +57,11 @@ export type GameEvent =
         annulled?: boolean;
       })
   | (EventBase & RoundScoped & { type: 'scores_corrected'; scores: Record<string, number> })
-  | (EventBase & { type: 'game_reset'; game: number });
+  | (EventBase & { type: 'game_reset'; game: number })
+  /** A mesa vai para outro jogo da Igoteca (`to` vazio = desistiu). `code`: sala nova, vazio se for num celular só. */
+  | (EventBase & { type: 'table_moved'; to: string; code: string })
+  /** Quem organiza passou o papel para outra pessoa. */
+  | (EventBase & { type: 'host_passed'; playerId: string });
 
 export type EventType = GameEvent['type'];
 
@@ -178,6 +182,12 @@ export interface RoomState {
   usedWords: string[];
   /** Cartas do baralho do app que já saíram nesta sala. */
   usedCards: number[];
+  /** Quem criou a sala (o autor das primeiras regras no log). */
+  createdBy?: string;
+  /** Última troca de jogo combinada (undefined se não houve ou foi cancelada). */
+  moved?: { id: string; ts: number; by: string; to: string; code: string };
+  /** Última vez que a organização foi passada para alguém. */
+  hostPass?: { id: string; by: string; to: string };
   eventCount: number;
 }
 

@@ -5,6 +5,9 @@ import { HashRouter } from 'react-router-dom';
 import App from './App';
 import { theme } from './theme';
 import { FeedbackProvider } from './ui/feedback';
+import { arriveWithTable } from './room/mesa';
+
+arriveWithTable();
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>

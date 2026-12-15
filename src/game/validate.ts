@@ -47,6 +47,7 @@ export function isValidEvent(v: unknown): v is GameEvent {
     case 'player_joined':
       return isId(e.playerId) && isStr(e.name, LIMITS.name, 1);
     case 'player_removed':
+    case 'host_passed':
       return isId(e.playerId);
     case 'moderator_claimed':
       return roundOk && typeof e.takeover === 'boolean';
@@ -84,6 +85,8 @@ export function isValidEvent(v: unknown): v is GameEvent {
       return roundOk && isScores(e.scores);
     case 'game_reset':
       return isInt(e.game) && (e.game as number) >= 2;
+    case 'table_moved':
+      return isStr(e.to, 40) && /^[a-z0-9-]*$/.test(e.to) && isStr(e.code, 12) && /^[A-Z0-9]*$/.test(e.code);
     default:
       return false;
   }

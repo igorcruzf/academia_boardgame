@@ -59,8 +59,12 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
   const votingChanges: { ts: number; voting: VotingMode }[] = [];
   const usedWords = new Set<string>();
   const usedCards = new Set<number>();
+  let moved: RoomState['moved'];
+  let hostPass: RoomState['hostPass'];
+  let createdBy: string | undefined;
   for (const ev of sorted) {
     if (ev.type === 'settings_set') {
+      createdBy ??= ev.by;
       if (ev.settings.deck) settings.deck = ev.settings.deck;
       if (typeof ev.settings.showTexts === 'boolean') settings.showTexts = ev.settings.showTexts;
       if (ev.settings.voting === 'spoken' || ev.settings.voting === 'secret') {
@@ -72,6 +76,10 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
       usedWords.add(normalizeWord(ev.word));
     } else if (ev.type === 'deck_card_drawn') {
       usedCards.add(ev.card);
+    } else if (ev.type === 'table_moved') {
+      moved = ev.to ? { id: ev.id, ts: ev.ts, by: ev.by, to: ev.to, code: ev.code } : undefined;
+    } else if (ev.type === 'host_passed') {
+      hostPass = { id: ev.id, by: ev.by, to: ev.playerId };
     }
   }
 
@@ -174,6 +182,9 @@ export function deriveState(events: Iterable<GameEvent>): RoomState {
     settings,
     usedWords: [...usedWords],
     usedCards: [...usedCards],
+    createdBy,
+    moved,
+    hostPass,
     eventCount: sorted.length,
   };
 }
