@@ -4,8 +4,8 @@
 // - Arquivos com hash (/assets/): cache primeiro (nunca mudam).
 // - Fontes do Google: cache primeiro, atualizando em segundo plano.
 // Lista de arquivos do build, preenchida pelo vite.config.ts (vazia no modo dev).
-const ASSETS = ["assets/card-back-DSQtBQ1Z.webp","assets/crown-beNReG6s.png","assets/index-T_ezz213.js","assets/palavras-j57A1zRT.js","assets/RoomRoute-C5LYn4tL.js"];
-const CACHE = 'academia-v2-' + "3c6bfe88ff";
+const ASSETS = ["assets/card-back-DSQtBQ1Z.webp","assets/crown-beNReG6s.png","assets/index-BO_--ny1.js","assets/palavras-j57A1zRT.js","assets/RoomRoute-DS1suTNn.js"];
+const CACHE = 'academia-v2-' + "5524c2e14f";
 const BASE = new URL(self.registration.scope).pathname;
 
 self.addEventListener('install', (event) => {
